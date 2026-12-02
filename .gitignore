@@ -1,0 +1,19 @@
+# Office lock & temp files
+~$*
+*.tmp
+*.bak
+
+# Lock / OS / Python cache
+knowledge.lock
+.DS_Store
+Thumbs.db
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Secrets
+.env
+.env.*
+*.pem
+*.key

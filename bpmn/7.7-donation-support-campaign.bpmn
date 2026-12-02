@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+  xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI"
+  xmlns:dc="http://www.omg.org/spec/DD/20100524/DC"
+  xmlns:di="http://www.omg.org/spec/DD/20100524/DI"
+  xmlns:zeebe="http://camunda.org/schema/zeebe/1.0"
+  xmlns:modeler="http://camunda.org/schema/modeler/1.0"
+  id="Defs_Donation"
+  targetNamespace="http://bpmn.io/schema/bpmn"
+  modeler:executionPlatform="Camunda Cloud"
+  modeler:executionPlatformVersion="8.10.0">
+  <bpmn:collaboration id="Collab_Donation">
+    <bpmn:participant id="Pool_CommunityCoord" name="Community / Coordinator" processRef="Proc_CommunityCoord" />
+    <bpmn:participant id="Pool_AdminGov" name="Admin / Governance" processRef="Proc_AdminGov" />
+    <bpmn:participant id="Pool_Donor" name="Donor" processRef="Proc_Donor" />
+    <bpmn:participant id="Pool_SysDon" name="System" processRef="Proc_SysDon" />
+    <bpmn:participant id="Pool_CoordDeliver" name="Coordinator (Delivery)" processRef="Proc_CoordDeliver" />
+    <bpmn:messageFlow id="MFD_01" sourceRef="Task_CreateRequest" targetRef="MsgCatch_AdminValidate" />
+    <bpmn:messageFlow id="MFD_02" sourceRef="Task_ValidateOrg" targetRef="MsgCatch_DonorSelect" />
+    <bpmn:messageFlow id="MFD_03" sourceRef="Task_DonorContribute" targetRef="MsgCatch_SysRecord" />
+    <bpmn:messageFlow id="MFD_04" sourceRef="Task_SysRecord" targetRef="MsgCatch_CoordDeliver" />
+    <bpmn:messageFlow id="MFD_05" sourceRef="Task_DeliverService" targetRef="MsgCatch_SysImpact" />
+  </bpmn:collaboration>
+
+  <!-- Pool 1: Community/Coordinator -->
+  <bpmn:process id="Proc_CommunityCoord" name="Community / Coordinator" isExecutable="false">
+    <bpmn:startEvent id="Start_Community" name="Service or need identified">
+      <bpmn:outgoing>SFD_CC01</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:task id="Task_CreateRequest" name="Create verified service/need request">
+      <bpmn:incoming>SFD_CC01</bpmn:incoming>
+      <bpmn:outgoing>SFD_CC02</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="End_Community" name="Request submitted for governance review">
+      <bpmn:incoming>SFD_CC02</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="SFD_CC01" sourceRef="Start_Community" targetRef="Task_CreateRequest" />
+    <bpmn:sequenceFlow id="SFD_CC02" sourceRef="Task_CreateRequest" targetRef="End_Community" />
+  </bpmn:process>
+
+  <!-- Pool 2: Admin/Governance -->
+  <bpmn:process id="Proc_AdminGov" name="Admin / Governance" isExecutable="false">
+    <bpmn:startEvent id="MsgCatch_AdminValidate" name="Receive: Service request">
+      <bpmn:outgoing>SFD_AG01</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="MsgDef_AdminValidate" />
+    </bpmn:startEvent>
+    <bpmn:task id="Task_ValidateOrg" name="Validate organization/need; define permitted disclosure">
+      <bpmn:incoming>SFD_AG01</bpmn:incoming>
+      <bpmn:outgoing>SFD_AG02</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="End_AdminGov" name="Campaign validated and published">
+      <bpmn:incoming>SFD_AG02</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="SFD_AG01" sourceRef="MsgCatch_AdminValidate" targetRef="Task_ValidateOrg" />
+    <bpmn:sequenceFlow id="SFD_AG02" sourceRef="Task_ValidateOrg" targetRef="End_AdminGov" />
+  </bpmn:process>
+
+  <!-- Pool 3: Donor -->
+  <bpmn:process id="Proc_Donor" name="Donor" isExecutable="false">
+    <bpmn:startEvent id="MsgCatch_DonorSelect" name="Receive: Campaign notification">
+      <bpmn:outgoing>SFD_D01</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="MsgDef_DonorSelect" />
+    </bpmn:startEvent>
+    <bpmn:task id="Task_SelectCampaign" name="Select campaign and review permitted disclosure">
+      <bpmn:incoming>SFD_D01</bpmn:incoming>
+      <bpmn:outgoing>SFD_D02</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Task_DonorContribute" name="Make contribution (funds or in-kind)">
+      <bpmn:incoming>SFD_D02</bpmn:incoming>
+      <bpmn:outgoing>SFD_D03</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="End_Donor" name="Contribution recorded">
+      <bpmn:incoming>SFD_D03</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="SFD_D01" sourceRef="MsgCatch_DonorSelect" targetRef="Task_SelectCampaign" />
+    <bpmn:sequenceFlow id="SFD_D02" sourceRef="Task_SelectCampaign" targetRef="Task_DonorContribute" />
+    <bpmn:sequenceFlow id="SFD_D03" sourceRef="Task_DonorContribute" targetRef="End_Donor" />
+  </bpmn:process>
+
+  <!-- Pool 4: System -->
+  <bpmn:process id="Proc_SysDon" name="System" isExecutable="true">
+    <bpmn:startEvent id="MsgCatch_SysRecord" name="Receive: Contribution">
+      <bpmn:outgoing>SFD_S01</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="MsgDef_SysRecord" />
+    </bpmn:startEvent>
+    <bpmn:task id="Task_SysRecord" name="Record funds/restricted purpose; notify service coordinator">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="record-donation-notify-coordinator" retries="3" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>SFD_S01</bpmn:incoming>
+      <bpmn:outgoing>SFD_S02</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:intermediateCatchEvent id="MsgCatch_SysImpact" name="Receive: Delivery confirmation">
+      <bpmn:incoming>SFD_S02</bpmn:incoming>
+      <bpmn:outgoing>SFD_S03</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="MsgDef_SysImpact" />
+    </bpmn:intermediateCatchEvent>
+    <bpmn:task id="Task_RecordImpact" name="Record aggregate impact; update non-identifiable donor outcome dashboard">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="record-donation-impact" retries="3" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>SFD_S03</bpmn:incoming>
+      <bpmn:outgoing>SFD_S04</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="End_SysDon" name="Impact dashboard updated">
+      <bpmn:incoming>SFD_S04</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="SFD_S01" sourceRef="MsgCatch_SysRecord" targetRef="Task_SysRecord" />
+    <bpmn:sequenceFlow id="SFD_S02" sourceRef="Task_SysRecord" targetRef="MsgCatch_SysImpact" />
+    <bpmn:sequenceFlow id="SFD_S03" sourceRef="MsgCatch_SysImpact" targetRef="Task_RecordImpact" />
+    <bpmn:sequenceFlow id="SFD_S04" sourceRef="Task_RecordImpact" targetRef="End_SysDon" />
+  </bpmn:process>
+
+  <!-- Pool 5: Coordinator (Delivery) -->
+  <bpmn:process id="Proc_CoordDeliver" name="Coordinator (Delivery)" isExecutable="false">
+    <bpmn:startEvent id="MsgCatch_CoordDeliver" name="Receive: Funds confirmed notification">
+      <bpmn:outgoing>SFD_CD01</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="MsgDef_CoordDeliver" />
+    </bpmn:startEvent>
+    <bpmn:task id="Task_DeliverService" name="Deliver approved service/resource to beneficiary">
+      <bpmn:incoming>SFD_CD01</bpmn:incoming>
+      <bpmn:outgoing>SFD_CD02</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="End_CoordDeliver" name="Service delivered">
+      <bpmn:incoming>SFD_CD02</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="SFD_CD01" sourceRef="MsgCatch_CoordDeliver" targetRef="Task_DeliverService" />
+    <bpmn:sequenceFlow id="SFD_CD02" sourceRef="Task_DeliverService" targetRef="End_CoordDeliver" />
+  </bpmn:process>
+
+  <bpmndi:BPMNDiagram id="BPMNDiagram_Donation">
+    <bpmndi:BPMNPlane id="BPMNPlane_Donation" bpmnElement="Collab_Donation">
+      <bpmndi:BPMNShape id="SD_Pool_CC" bpmnElement="Pool_CommunityCoord" isHorizontal="true"><dc:Bounds x="120" y="60" width="1200" height="120" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SD_Start_CC" bpmnElement="Start_Community"><dc:Bounds x="182" y="102" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SD_CreateReq" bpmnElement="Task_CreateRequest"><dc:Bounds x="270" y="80" width="200" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SD_End_CC" bpmnElement="End_Community"><dc:Bounds x="522" y="102" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="ED_CC01" bpmnElement="SFD_CC01"><di:waypoint x="218" y="120" /><di:waypoint x="270" y="120" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ED_CC02" bpmnElement="SFD_CC02"><di:waypoint x="470" y="120" /><di:waypoint x="522" y="120" /></bpmndi:BPMNEdge>
+
+      <bpmndi:BPMNShape id="SD_Pool_AG" bpmnElement="Pool_AdminGov" isHorizontal="true"><dc:Bounds x="120" y="200" width="1200" height="120" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SD_MsgCatch_Admin" bpmnElement="MsgCatch_AdminValidate"><dc:Bounds x="352" y="242" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SD_ValidateOrg" bpmnElement="Task_ValidateOrg"><dc:Bounds x="440" y="220" width="200" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SD_End_AG" bpmnElement="End_AdminGov"><dc:Bounds x="692" y="242" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="ED_AG01" bpmnElement="SFD_AG01"><di:waypoint x="388" y="260" /><di:waypoint x="440" y="260" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ED_AG02" bpmnElement="SFD_AG02"><di:waypoint x="640" y="260" /><di:waypoint x="692" y="260" /></bpmndi:BPMNEdge>
+
+      <bpmndi:BPMNShape id="SD_Pool_Donor" bpmnElement="Pool_Donor" isHorizontal="true"><dc:Bounds x="120" y="340" width="1200" height="130" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SD_MsgCatch_Donor" bpmnElement="MsgCatch_DonorSelect"><dc:Bounds x="712" y="390" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SD_SelectCampaign" bpmnElement="Task_SelectCampaign"><dc:Bounds x="800" y="368" width="160" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SD_DonorContribute" bpmnElement="Task_DonorContribute"><dc:Bounds x="1010" y="368" width="160" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SD_End_Donor" bpmnElement="End_Donor"><dc:Bounds x="1222" y="390" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="ED_D01" bpmnElement="SFD_D01"><di:waypoint x="748" y="408" /><di:waypoint x="800" y="408" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ED_D02" bpmnElement="SFD_D02"><di:waypoint x="960" y="408" /><di:waypoint x="1010" y="408" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ED_D03" bpmnElement="SFD_D03"><di:waypoint x="1170" y="408" /><di:waypoint x="1222" y="408" /></bpmndi:BPMNEdge>
+
+      <bpmndi:BPMNShape id="SD_Pool_Sys" bpmnElement="Pool_SysDon" isHorizontal="true"><dc:Bounds x="120" y="490" width="1200" height="150" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SD_MsgCatch_Sys" bpmnElement="MsgCatch_SysRecord"><dc:Bounds x="1082" y="542" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SD_SysRecord" bpmnElement="Task_SysRecord"><dc:Bounds x="750" y="520" width="200" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SD_MsgCatch_SysImpact" bpmnElement="MsgCatch_SysImpact"><dc:Bounds x="1002" y="542" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SD_RecordImpact" bpmnElement="Task_RecordImpact"><dc:Bounds x="500" y="520" width="200" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SD_End_Sys" bpmnElement="End_SysDon"><dc:Bounds x="752" y="542" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="ED_S01" bpmnElement="SFD_S01"><di:waypoint x="1118" y="560" /><di:waypoint x="950" y="560" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ED_S02" bpmnElement="SFD_S02"><di:waypoint x="950" y="560" /><di:waypoint x="1002" y="560" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ED_S03" bpmnElement="SFD_S03"><di:waypoint x="1038" y="560" /><di:waypoint x="700" y="560" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ED_S04" bpmnElement="SFD_S04"><di:waypoint x="700" y="560" /><di:waypoint x="752" y="560" /></bpmndi:BPMNEdge>
+
+      <bpmndi:BPMNShape id="SD_Pool_CD" bpmnElement="Pool_CoordDeliver" isHorizontal="true"><dc:Bounds x="120" y="660" width="1200" height="120" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SD_MsgCatch_CD" bpmnElement="MsgCatch_CoordDeliver"><dc:Bounds x="772" y="702" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SD_DeliverService" bpmnElement="Task_DeliverService"><dc:Bounds x="860" y="680" width="180" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SD_End_CD" bpmnElement="End_CoordDeliver"><dc:Bounds x="1092" y="702" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="ED_CD01" bpmnElement="SFD_CD01"><di:waypoint x="808" y="720" /><di:waypoint x="860" y="720" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ED_CD02" bpmnElement="SFD_CD02"><di:waypoint x="1040" y="720" /><di:waypoint x="1092" y="720" /></bpmndi:BPMNEdge>
+
+      <!-- Message Flows -->
+      <bpmndi:BPMNEdge id="ED_MFD_01" bpmnElement="MFD_01"><di:waypoint x="370" y="180" /><di:waypoint x="370" y="242" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ED_MFD_02" bpmnElement="MFD_02"><di:waypoint x="730" y="320" /><di:waypoint x="730" y="390" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ED_MFD_03" bpmnElement="MFD_03"><di:waypoint x="1100" y="468" /><di:waypoint x="1100" y="542" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ED_MFD_04" bpmnElement="MFD_04"><di:waypoint x="850" y="600" /><di:waypoint x="850" y="630" /><di:waypoint x="790" y="630" /><di:waypoint x="790" y="702" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ED_MFD_05" bpmnElement="MFD_05"><di:waypoint x="950" y="680" /><di:waypoint x="950" y="645" /><di:waypoint x="1020" y="645" /><di:waypoint x="1020" y="578" /></bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

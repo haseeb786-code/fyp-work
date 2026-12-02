@@ -1,0 +1,255 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+  xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI"
+  xmlns:dc="http://www.omg.org/spec/DD/20100524/DC"
+  xmlns:di="http://www.omg.org/spec/DD/20100524/DI"
+  xmlns:zeebe="http://camunda.org/schema/zeebe/1.0"
+  xmlns:modeler="http://camunda.org/schema/modeler/1.0"
+  id="Defs_Screening"
+  targetNamespace="http://bpmn.io/schema/bpmn"
+  modeler:executionPlatform="Camunda Cloud"
+  modeler:executionPlatformVersion="8.10.0">
+  <bpmn:collaboration id="Collab_Screening">
+    <bpmn:participant id="Pool_ParentScreen" name="Parent / Patient" processRef="Proc_ParentScreen" />
+    <bpmn:participant id="Pool_AIScreen" name="AI Assistant" processRef="Proc_AIScreen" />
+    <bpmn:participant id="Pool_CoordScreen" name="Clinical Coordinator" processRef="Proc_CoordScreen" />
+    <bpmn:participant id="Pool_ExpertScreen" name="Clinical Expert" processRef="Proc_ExpertScreen" />
+    <bpmn:participant id="Pool_SysScreen" name="System" processRef="Proc_SysScreen" />
+    <bpmn:messageFlow id="MFS_01" sourceRef="Task_SubmitScreening" targetRef="MsgCatch_AIValidate" />
+    <bpmn:messageFlow id="MFS_02" sourceRef="Task_AISummarize" targetRef="MsgCatch_CoordQueue" />
+    <bpmn:messageFlow id="MFS_03" sourceRef="Task_BookAssessment" targetRef="MsgCatch_ExpertReview" />
+    <bpmn:messageFlow id="MFS_04" sourceRef="Task_RecordConclusion" targetRef="MsgCatch_SysReport" />
+  </bpmn:collaboration>
+
+  <!-- Lane 1: Parent/Patient -->
+  <bpmn:process id="Proc_ParentScreen" name="Parent / Patient" isExecutable="false">
+    <bpmn:startEvent id="Start_Screen" name="Authorized screening begins">
+      <bpmn:outgoing>SFS_P01</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:task id="Task_CompleteQuestionnaire" name="Complete authorized screening questionnaire">
+      <bpmn:incoming>SFS_P01</bpmn:incoming>
+      <bpmn:outgoing>SFS_P02</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Task_UploadObservations" name="Upload permitted observations and videos">
+      <bpmn:incoming>SFS_P02</bpmn:incoming>
+      <bpmn:outgoing>SFS_P03</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Task_SubmitScreening" name="Submit screening package">
+      <bpmn:incoming>SFS_P03</bpmn:incoming>
+      <bpmn:outgoing>SFS_P04</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="End_ParentScreen" name="Submission complete">
+      <bpmn:incoming>SFS_P04</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="SFS_P01" sourceRef="Start_Screen" targetRef="Task_CompleteQuestionnaire" />
+    <bpmn:sequenceFlow id="SFS_P02" sourceRef="Task_CompleteQuestionnaire" targetRef="Task_UploadObservations" />
+    <bpmn:sequenceFlow id="SFS_P03" sourceRef="Task_UploadObservations" targetRef="Task_SubmitScreening" />
+    <bpmn:sequenceFlow id="SFS_P04" sourceRef="Task_SubmitScreening" targetRef="End_ParentScreen" />
+  </bpmn:process>
+
+  <!-- Lane 2: AI Assistant -->
+  <bpmn:process id="Proc_AIScreen" name="AI Assistant" isExecutable="true">
+    <bpmn:startEvent id="MsgCatch_AIValidate" name="Receive: Screening submission">
+      <bpmn:outgoing>SFS_AI01</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="MsgDef_AIValidate" />
+    </bpmn:startEvent>
+    <bpmn:task id="Task_AIValidate" name="Validate completeness of submission">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="ai-validate-screening" retries="3" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>SFS_AI01</bpmn:incoming>
+      <bpmn:outgoing>SFS_AI02</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Task_AIScore" name="Calculate approved scoring only">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="ai-calculate-screening-score" retries="3" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>SFS_AI02</bpmn:incoming>
+      <bpmn:outgoing>SFS_AI03</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Task_AISummarize" name="Summarize evidence; flag missing or contradictory information">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="ai-summarize-evidence" retries="3" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>SFS_AI03</bpmn:incoming>
+      <bpmn:outgoing>SFS_AI04</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="End_AIScreen" name="AI summary ready">
+      <bpmn:incoming>SFS_AI04</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="SFS_AI01" sourceRef="MsgCatch_AIValidate" targetRef="Task_AIValidate" />
+    <bpmn:sequenceFlow id="SFS_AI02" sourceRef="Task_AIValidate" targetRef="Task_AIScore" />
+    <bpmn:sequenceFlow id="SFS_AI03" sourceRef="Task_AIScore" targetRef="Task_AISummarize" />
+    <bpmn:sequenceFlow id="SFS_AI04" sourceRef="Task_AISummarize" targetRef="End_AIScreen" />
+  </bpmn:process>
+
+  <!-- Lane 3: Clinical Coordinator -->
+  <bpmn:process id="Proc_CoordScreen" name="Clinical Coordinator" isExecutable="false">
+    <bpmn:startEvent id="MsgCatch_CoordQueue" name="Receive: AI summary">
+      <bpmn:outgoing>SFS_C01</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="MsgDef_CoordQueue" />
+    </bpmn:startEvent>
+    <bpmn:task id="Task_CheckQueue" name="Check coordination queue; request missing items">
+      <bpmn:incoming>SFS_C01</bpmn:incoming>
+      <bpmn:outgoing>SFS_C02</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Task_BookAssessment" name="Book clinical assessment with expert">
+      <bpmn:incoming>SFS_C02</bpmn:incoming>
+      <bpmn:outgoing>SFS_C03</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="End_CoordScreen" name="Assessment booked">
+      <bpmn:incoming>SFS_C03</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="SFS_C01" sourceRef="MsgCatch_CoordQueue" targetRef="Task_CheckQueue" />
+    <bpmn:sequenceFlow id="SFS_C02" sourceRef="Task_CheckQueue" targetRef="Task_BookAssessment" />
+    <bpmn:sequenceFlow id="SFS_C03" sourceRef="Task_BookAssessment" targetRef="End_CoordScreen" />
+  </bpmn:process>
+
+  <!-- Lane 4: Clinical Expert -->
+  <bpmn:process id="Proc_ExpertScreen" name="Clinical Expert" isExecutable="false">
+    <bpmn:startEvent id="MsgCatch_ExpertReview" name="Receive: Assessment booking">
+      <bpmn:outgoing>SFS_E01</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="MsgDef_ExpertReview" />
+    </bpmn:startEvent>
+    <bpmn:task id="Task_ReviewHistory" name="Review history, screening results and observations">
+      <bpmn:incoming>SFS_E01</bpmn:incoming>
+      <bpmn:outgoing>SFS_E02</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Task_ConductAssessment" name="Conduct clinical assessment; document findings">
+      <bpmn:incoming>SFS_E02</bpmn:incoming>
+      <bpmn:outgoing>SFS_E03</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="GW_SufficientEvidence" name="Sufficient evidence for clinical decision?" default="SFS_EvidenceNo">
+      <bpmn:incoming>SFS_E03</bpmn:incoming>
+      <bpmn:outgoing>SFS_EvidenceYes</bpmn:outgoing>
+      <bpmn:outgoing>SFS_EvidenceNo</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="Task_RequestAdditional" name="Request additional assessment or referral">
+      <bpmn:incoming>SFS_EvidenceNo</bpmn:incoming>
+      <bpmn:outgoing>SFS_E04</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Task_RecordConclusion" name="Record diagnostic conclusion or differential assessment per professional protocol">
+      <bpmn:incoming>SFS_EvidenceYes</bpmn:incoming>
+      <bpmn:incoming>SFS_E04</bpmn:incoming>
+      <bpmn:outgoing>SFS_E05</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="End_ExpertScreen" name="Diagnosis recorded">
+      <bpmn:incoming>SFS_E05</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="SFS_E01" sourceRef="MsgCatch_ExpertReview" targetRef="Task_ReviewHistory" />
+    <bpmn:sequenceFlow id="SFS_E02" sourceRef="Task_ReviewHistory" targetRef="Task_ConductAssessment" />
+    <bpmn:sequenceFlow id="SFS_E03" sourceRef="Task_ConductAssessment" targetRef="GW_SufficientEvidence" />
+    <bpmn:sequenceFlow id="SFS_EvidenceYes" name="Yes" sourceRef="GW_SufficientEvidence" targetRef="Task_RecordConclusion">
+      <bpmn:conditionExpression>=sufficientEvidence = true</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="SFS_EvidenceNo" name="No" sourceRef="GW_SufficientEvidence" targetRef="Task_RequestAdditional" />
+    <bpmn:sequenceFlow id="SFS_E04" sourceRef="Task_RequestAdditional" targetRef="Task_RecordConclusion" />
+    <bpmn:sequenceFlow id="SFS_E05" sourceRef="Task_RecordConclusion" targetRef="End_ExpertScreen" />
+  </bpmn:process>
+
+  <!-- Lane 5: System -->
+  <bpmn:process id="Proc_SysScreen" name="System" isExecutable="true">
+    <bpmn:startEvent id="MsgCatch_SysReport" name="Receive: Diagnostic conclusion">
+      <bpmn:outgoing>SFS_S01</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="MsgDef_SysReport" />
+    </bpmn:startEvent>
+    <bpmn:task id="Task_GenerateDraft" name="Generate report draft">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="generate-report-draft" retries="3" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>SFS_S01</bpmn:incoming>
+      <bpmn:outgoing>SFS_S02</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Task_ClinicianApproveReport" name="Clinician edits and approves report">
+      <bpmn:incoming>SFS_S02</bpmn:incoming>
+      <bpmn:outgoing>SFS_S03</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Task_ShareReport" name="Share approved report with authorized patient/guardian">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="share-report" retries="3" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>SFS_S03</bpmn:incoming>
+      <bpmn:outgoing>SFS_S04</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="End_SysScreen" name="Diagnostic episode closed / care-plan episode opened">
+      <bpmn:incoming>SFS_S04</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="SFS_S01" sourceRef="MsgCatch_SysReport" targetRef="Task_GenerateDraft" />
+    <bpmn:sequenceFlow id="SFS_S02" sourceRef="Task_GenerateDraft" targetRef="Task_ClinicianApproveReport" />
+    <bpmn:sequenceFlow id="SFS_S03" sourceRef="Task_ClinicianApproveReport" targetRef="Task_ShareReport" />
+    <bpmn:sequenceFlow id="SFS_S04" sourceRef="Task_ShareReport" targetRef="End_SysScreen" />
+  </bpmn:process>
+
+  <bpmndi:BPMNDiagram id="BPMNDiagram_Screening">
+    <bpmndi:BPMNPlane id="BPMNPlane_Screening" bpmnElement="Collab_Screening">
+      <!-- Pool: Parent/Patient -->
+      <bpmndi:BPMNShape id="S_Pool_ParentScreen" bpmnElement="Pool_ParentScreen" isHorizontal="true"><dc:Bounds x="120" y="60" width="1400" height="130" /><bpmndi:BPMNLabel /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Start_Screen" bpmnElement="Start_Screen"><dc:Bounds x="182" y="107" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="155" y="149" width="90" height="27" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_CompleteQ" bpmnElement="Task_CompleteQuestionnaire"><dc:Bounds x="270" y="85" width="150" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_UploadObs" bpmnElement="Task_UploadObservations"><dc:Bounds x="470" y="85" width="150" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_SubmitScreen" bpmnElement="Task_SubmitScreening"><dc:Bounds x="670" y="85" width="150" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_End_ParentScreen" bpmnElement="End_ParentScreen"><dc:Bounds x="872" y="107" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="845" y="149" width="90" height="27" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="E_SFS_P01" bpmnElement="SFS_P01"><di:waypoint x="218" y="125" /><di:waypoint x="270" y="125" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_SFS_P02" bpmnElement="SFS_P02"><di:waypoint x="420" y="125" /><di:waypoint x="470" y="125" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_SFS_P03" bpmnElement="SFS_P03"><di:waypoint x="620" y="125" /><di:waypoint x="670" y="125" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_SFS_P04" bpmnElement="SFS_P04"><di:waypoint x="820" y="125" /><di:waypoint x="872" y="125" /></bpmndi:BPMNEdge>
+
+      <!-- Pool: AI Assistant -->
+      <bpmndi:BPMNShape id="S_Pool_AIScreen" bpmnElement="Pool_AIScreen" isHorizontal="true"><dc:Bounds x="120" y="210" width="1400" height="130" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_MsgCatch_AIValidate" bpmnElement="MsgCatch_AIValidate"><dc:Bounds x="742" y="257" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_AIValidate" bpmnElement="Task_AIValidate"><dc:Bounds x="830" y="235" width="150" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_AIScore" bpmnElement="Task_AIScore"><dc:Bounds x="1030" y="235" width="150" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_AISummarize" bpmnElement="Task_AISummarize"><dc:Bounds x="1230" y="235" width="150" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_End_AIScreen" bpmnElement="End_AIScreen"><dc:Bounds x="1432" y="257" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="E_SFS_AI01" bpmnElement="SFS_AI01"><di:waypoint x="778" y="275" /><di:waypoint x="830" y="275" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_SFS_AI02" bpmnElement="SFS_AI02"><di:waypoint x="980" y="275" /><di:waypoint x="1030" y="275" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_SFS_AI03" bpmnElement="SFS_AI03"><di:waypoint x="1180" y="275" /><di:waypoint x="1230" y="275" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_SFS_AI04" bpmnElement="SFS_AI04"><di:waypoint x="1380" y="275" /><di:waypoint x="1432" y="275" /></bpmndi:BPMNEdge>
+
+      <!-- Pool: Clinical Coordinator -->
+      <bpmndi:BPMNShape id="S_Pool_CoordScreen" bpmnElement="Pool_CoordScreen" isHorizontal="true"><dc:Bounds x="120" y="360" width="1400" height="130" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_MsgCatch_CoordQueue" bpmnElement="MsgCatch_CoordQueue"><dc:Bounds x="1302" y="407" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_CheckQueue" bpmnElement="Task_CheckQueue"><dc:Bounds x="850" y="385" width="160" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_BookAssessment" bpmnElement="Task_BookAssessment"><dc:Bounds x="1060" y="385" width="160" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_End_CoordScreen" bpmnElement="End_CoordScreen"><dc:Bounds x="1272" y="407" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="E_SFS_C01" bpmnElement="SFS_C01"><di:waypoint x="1338" y="425" /><di:waypoint x="1010" y="425" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_SFS_C02" bpmnElement="SFS_C02"><di:waypoint x="1010" y="425" /><di:waypoint x="1060" y="425" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_SFS_C03" bpmnElement="SFS_C03"><di:waypoint x="1220" y="425" /><di:waypoint x="1272" y="425" /></bpmndi:BPMNEdge>
+
+      <!-- Pool: Clinical Expert -->
+      <bpmndi:BPMNShape id="S_Pool_ExpertScreen" bpmnElement="Pool_ExpertScreen" isHorizontal="true"><dc:Bounds x="120" y="510" width="1400" height="180" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_MsgCatch_ExpertReview" bpmnElement="MsgCatch_ExpertReview"><dc:Bounds x="182" y="582" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_ReviewHistory" bpmnElement="Task_ReviewHistory"><dc:Bounds x="270" y="560" width="150" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_ConductAssessment" bpmnElement="Task_ConductAssessment"><dc:Bounds x="470" y="560" width="160" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_GW_SufficientEvidence" bpmnElement="GW_SufficientEvidence" isMarkerVisible="true"><dc:Bounds x="685" y="575" width="50" height="50" /><bpmndi:BPMNLabel><dc:Bounds x="660" y="535" width="100" height="40" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_RequestAdditional" bpmnElement="Task_RequestAdditional"><dc:Bounds x="670" y="655" width="160" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_RecordConclusion" bpmnElement="Task_RecordConclusion"><dc:Bounds x="870" y="560" width="160" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_End_ExpertScreen" bpmnElement="End_ExpertScreen"><dc:Bounds x="1082" y="582" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="E_SFS_E01" bpmnElement="SFS_E01"><di:waypoint x="218" y="600" /><di:waypoint x="270" y="600" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_SFS_E02" bpmnElement="SFS_E02"><di:waypoint x="420" y="600" /><di:waypoint x="470" y="600" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_SFS_E03" bpmnElement="SFS_E03"><di:waypoint x="630" y="600" /><di:waypoint x="685" y="600" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_SFS_EvidenceYes" bpmnElement="SFS_EvidenceYes"><di:waypoint x="735" y="600" /><di:waypoint x="870" y="600" /><bpmndi:BPMNLabel><dc:Bounds x="787" y="582" width="24" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_SFS_EvidenceNo" bpmnElement="SFS_EvidenceNo"><di:waypoint x="710" y="625" /><di:waypoint x="710" y="655" /><bpmndi:BPMNLabel><dc:Bounds x="716" y="634" width="17" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_SFS_E04" bpmnElement="SFS_E04"><di:waypoint x="830" y="695" /><di:waypoint x="950" y="695" /><di:waypoint x="950" y="640" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_SFS_E05" bpmnElement="SFS_E05"><di:waypoint x="1030" y="600" /><di:waypoint x="1082" y="600" /></bpmndi:BPMNEdge>
+
+      <!-- Pool: System -->
+      <bpmndi:BPMNShape id="S_Pool_SysScreen" bpmnElement="Pool_SysScreen" isHorizontal="true"><dc:Bounds x="120" y="710" width="1400" height="130" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_MsgCatch_SysReport" bpmnElement="MsgCatch_SysReport"><dc:Bounds x="182" y="757" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_GenerateDraft" bpmnElement="Task_GenerateDraft"><dc:Bounds x="270" y="735" width="150" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_ClinicianApproveReport" bpmnElement="Task_ClinicianApproveReport"><dc:Bounds x="470" y="735" width="160" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_ShareReport" bpmnElement="Task_ShareReport"><dc:Bounds x="680" y="735" width="150" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_End_SysScreen" bpmnElement="End_SysScreen"><dc:Bounds x="882" y="757" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="E_SFS_S01" bpmnElement="SFS_S01"><di:waypoint x="218" y="775" /><di:waypoint x="270" y="775" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_SFS_S02" bpmnElement="SFS_S02"><di:waypoint x="420" y="775" /><di:waypoint x="470" y="775" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_SFS_S03" bpmnElement="SFS_S03"><di:waypoint x="630" y="775" /><di:waypoint x="680" y="775" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_SFS_S04" bpmnElement="SFS_S04"><di:waypoint x="830" y="775" /><di:waypoint x="882" y="775" /></bpmndi:BPMNEdge>
+
+      <!-- Message Flows -->
+      <bpmndi:BPMNEdge id="E_MFS_01" bpmnElement="MFS_01"><di:waypoint x="745" y="165" /><di:waypoint x="745" y="195" /><di:waypoint x="760" y="195" /><di:waypoint x="760" y="257" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_MFS_02" bpmnElement="MFS_02"><di:waypoint x="1305" y="235" /><di:waypoint x="1305" y="190" /><di:waypoint x="1320" y="190" /><di:waypoint x="1320" y="407" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_MFS_03" bpmnElement="MFS_03"><di:waypoint x="1140" y="465" /><di:waypoint x="1140" y="490" /><di:waypoint x="200" y="490" /><di:waypoint x="200" y="582" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_MFS_04" bpmnElement="MFS_04"><di:waypoint x="1000" y="640" /><di:waypoint x="1000" y="685" /><di:waypoint x="200" y="685" /><di:waypoint x="200" y="757" /></bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>
