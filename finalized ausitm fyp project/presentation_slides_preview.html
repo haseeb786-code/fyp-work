@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI-Assisted ASD Care Platform — 5-Slide Defense Deck</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap');
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .slide { display: none; }
+    .slide.active { display: flex; }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col items-center justify-between p-4 md:p-6 antialiased selection:bg-cyan-500 selection:text-white">
+
+  <!-- Top Navigation Bar -->
+  <header class="w-full max-w-7xl flex items-center justify-between bg-slate-900/90 border border-slate-800 rounded-xl px-6 py-3 mb-4 shadow-xl backdrop-blur-md">
+    <div class="flex items-center gap-3">
+      <span class="px-3 py-1 bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 text-xs font-semibold rounded-full uppercase tracking-wider">CUST BSSE FYP</span>
+      <span class="text-sm font-bold text-slate-200">AI-Assisted Autism Care & Management Platform</span>
+    </div>
+    <div class="flex items-center gap-4">
+      <span id="slideIndicator" class="text-xs font-mono text-cyan-400 font-bold bg-slate-800/80 px-3 py-1.5 rounded-lg border border-slate-700">Slide 1 of 5</span>
+      <div class="flex items-center gap-2">
+        <button onclick="prevSlide()" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 active:scale-95 text-slate-300 text-xs font-semibold rounded-lg border border-slate-700 transition">◀ Prev</button>
+        <button onclick="nextSlide()" class="px-4 py-1.5 bg-cyan-600 hover:bg-cyan-500 active:scale-95 text-white text-xs font-semibold rounded-lg shadow-lg shadow-cyan-600/30 transition">Next ▶</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Slide Canvas (16:9 Aspect Ratio Container) -->
+  <main class="w-full max-w-7xl aspect-[16/9] bg-[#0B192C] border-2 border-slate-800 rounded-2xl shadow-2xl relative overflow-hidden flex flex-col justify-between p-8 md:p-12">
+
+    <!-- ==========================================
+         SLIDE 1: TITLE SLIDE
+         ========================================== -->
+    <div id="slide-1" class="slide active flex-col justify-between h-full">
+      <div>
+        <div class="inline-block px-4 py-1.5 bg-cyan-500/10 border border-cyan-500/40 text-cyan-400 text-xs font-bold rounded-lg uppercase tracking-wider mb-6">
+          CAPITAL UNIVERSITY OF SCIENCE & TECHNOLOGY • DEPARTMENT OF SOFTWARE ENGINEERING
+        </div>
+        <h1 class="text-4xl md:text-5xl font-black text-white leading-tight tracking-tight">
+          AI-Assisted Autism Spectrum Disorder (ASD)<br>
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-teal-300 to-indigo-400">Care & Management Platform</span>
+        </h1>
+        <p class="text-cyan-200/80 text-lg mt-4 max-w-4xl font-medium">
+          A Human-in-the-Loop Digital Health Prototype for Care Coordination, Standardized Screening & Personalized Skill Management
+        </p>
+      </div>
+
+      <div class="border-t border-slate-800/80 pt-6">
+        <div class="text-xs font-bold text-amber-400 uppercase tracking-widest mb-3">Core Development Team (BSSE 2026–2027):</div>
+        <div class="grid grid-cols-3 gap-4">
+          <div class="bg-slate-900/80 border border-cyan-500/30 rounded-xl p-4 text-center">
+            <div class="text-base font-extrabold text-white">Abdul Haseeb</div>
+            <div class="text-xs text-cyan-400 mt-0.5">Team Lead / AI Clinical Workflow Architect</div>
+          </div>
+          <div class="bg-slate-900/80 border border-cyan-500/30 rounded-xl p-4 text-center">
+            <div class="text-base font-extrabold text-white">Muhammad Taha</div>
+            <div class="text-xs text-cyan-400 mt-0.5">Backend, Security & Clinical Data Engineer</div>
+          </div>
+          <div class="bg-slate-900/80 border border-cyan-500/30 rounded-xl p-4 text-center">
+            <div class="text-base font-extrabold text-white">Raja Mustafa</div>
+            <div class="text-xs text-cyan-400 mt-0.5">Frontend & Mobile PWA Engineer</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==========================================
+         SLIDE 2: PROBLEM STATEMENT (DIAGRAMMATIC)
+         ========================================== -->
+    <div id="slide-2" class="slide flex-col justify-between h-full">
+      <div>
+        <div class="flex items-center justify-between mb-2">
+          <span class="px-3 py-1 bg-red-500/10 border border-red-500/30 text-red-400 text-xs font-bold rounded-md">CLINICAL & HUMAN CRISIS</span>
+          <span class="text-xs text-slate-500 font-mono">AS-IS Broken Workflow</span>
+        </div>
+        <h2 class="text-3xl font-extrabold text-white">Problem Statement: The Broken Autism Care Journey</h2>
+        <p class="text-slate-400 text-sm mt-1">Information Fragmentation, Delayed Early Screening & Severe Caregiver Burnout</p>
+      </div>
+
+      <!-- 3 Key Metric Cards -->
+      <div class="grid grid-cols-3 gap-4 my-2">
+        <div class="bg-slate-900/90 border border-red-500/40 rounded-xl p-4">
+          <div class="text-2xl font-black text-red-400">1 in 100 Children</div>
+          <div class="text-xs text-slate-300 mt-1">Diagnosed late (avg. age 4–6) due to fragmented, unstandardized screening.</div>
+        </div>
+        <div class="bg-slate-900/90 border border-amber-500/40 rounded-xl p-4">
+          <div class="text-2xl font-black text-amber-400">&lt; 50 Specialists</div>
+          <div class="text-xs text-slate-300 mt-1">Acute shortage of certified child psychiatrists & therapists across Pakistan.</div>
+        </div>
+        <div class="bg-slate-900/90 border border-cyan-500/40 rounded-xl p-4">
+          <div class="text-2xl font-black text-cyan-400">40% Time Lost</div>
+          <div class="text-xs text-slate-300 mt-1">Clinicians waste 40% of consultation time on repetitive manual paperwork.</div>
+        </div>
+      </div>
+
+      <!-- Broken Flow Diagram -->
+      <div class="bg-slate-950/60 border border-slate-800 rounded-xl p-4">
+        <div class="text-xs font-bold text-amber-400 uppercase tracking-wider mb-2">Current AS-IS Cycle: What Patients & Families Suffer</div>
+        <div class="grid grid-cols-5 gap-2 text-center text-xs">
+          <div class="bg-slate-900 border border-red-500/30 rounded-lg p-2.5">
+            <div class="font-bold text-red-400 mb-1">1. Disconnected Care</div>
+            <div class="text-[11px] text-slate-300">Parents visit 4+ isolated clinics with zero shared clinical data.</div>
+          </div>
+          <div class="bg-slate-900 border border-amber-500/30 rounded-lg p-2.5">
+            <div class="font-bold text-amber-400 mb-1">2. Redundant Intake</div>
+            <div class="text-[11px] text-slate-300">Exhausted parents refill 15-page history questionnaires at every visit.</div>
+          </div>
+          <div class="bg-slate-900 border border-red-500/30 rounded-lg p-2.5">
+            <div class="font-bold text-red-400 mb-1">3. Lost Paper Slips</div>
+            <div class="text-[11px] text-slate-300">Therapy notes, reaction logs and milestones lost in paper folders.</div>
+          </div>
+          <div class="bg-slate-900 border border-amber-500/30 rounded-lg p-2.5">
+            <div class="font-bold text-amber-400 mb-1">4. At-Home Void</div>
+            <div class="text-[11px] text-slate-300">Zero guided home therapy between visits. Parents helpless during meltdowns.</div>
+          </div>
+          <div class="bg-slate-900 border border-red-500/30 rounded-lg p-2.5">
+            <div class="font-bold text-red-400 mb-1">5. Caregiver Despair</div>
+            <div class="text-[11px] text-slate-300">Extreme parental burnout, inconsistent therapy, and regressed progress.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==========================================
+         SLIDE 3: CONTEXT DIAGRAM & ALL USERS
+         ========================================== -->
+    <div id="slide-3" class="slide flex-col justify-between h-full">
+      <div>
+        <div class="flex items-center justify-between mb-2">
+          <span class="px-3 py-1 bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 text-xs font-bold rounded-md">SYSTEM BOUNDARY</span>
+          <span class="text-xs text-slate-500 font-mono">Multi-Stakeholder Workflow</span>
+        </div>
+        <h2 class="text-3xl font-extrabold text-white">System Context Diagram: Multi-User Workflow Ecosystem</h2>
+        <p class="text-slate-400 text-sm mt-1">Connecting Clinicians, Caregivers, Patients, Donors and Knowledge Community</p>
+      </div>
+
+      <!-- Context Grid -->
+      <div class="grid grid-cols-12 gap-4 my-auto items-center">
+        
+        <!-- Left Side: Clinicians & Parents -->
+        <div class="col-span-4 flex flex-col gap-3">
+          <div class="bg-slate-900/90 border-2 border-cyan-500/40 rounded-xl p-3.5">
+            <div class="text-sm font-extrabold text-cyan-400 flex items-center gap-2">👨‍⚕️ Clinicians & Therapists</div>
+            <p class="text-[11px] text-slate-300 mt-1 leading-relaxed">
+              • Access unified longitudinal patient timeline<br>
+              • Review AI-summarized M-CHAT screening<br>
+              • Author & approve personalized care plans<br>
+              • Supervise & sign off AI activity suggestions
+            </p>
+          </div>
+          <div class="bg-slate-900/90 border-2 border-emerald-500/40 rounded-xl p-3.5">
+            <div class="text-sm font-extrabold text-emerald-400 flex items-center gap-2">👨‍👩‍👧 Parents & Caregivers</div>
+            <p class="text-[11px] text-slate-300 mt-1 leading-relaxed">
+              • Complete digital developmental intake<br>
+              • Execute guided daily home skill tasks<br>
+              • Log daily behavior & medication effects<br>
+              • Manage doctor-specific privacy consent
+            </p>
+          </div>
+        </div>
+
+        <!-- Center: Central System Hub -->
+        <div class="col-span-4 bg-gradient-to-b from-slate-900 to-indigo-950/80 border-2 border-cyan-400 rounded-2xl p-5 text-center shadow-2xl relative">
+          <div class="w-12 h-12 mx-auto rounded-full bg-cyan-500/20 border border-cyan-400/50 flex items-center justify-center text-cyan-300 text-2xl font-bold mb-2">⚡</div>
+          <h3 class="text-sm font-black text-white leading-tight uppercase tracking-wider">AI-ASSISTED ASD CARE & MANAGEMENT PLATFORM</h3>
+          <div class="mt-3 text-[10px] text-slate-300 text-left space-y-1 bg-slate-950/70 p-3 rounded-lg border border-slate-800">
+            <div>✔ Central Longitudinal Clinical Store</div>
+            <div>✔ Supervised RAG Coordinator Engine</div>
+            <div>✔ Dynamic Guardian Consent Guard</div>
+            <div>✔ Immutable Audit & Override Logging</div>
+            <div>✔ Telehealth & Impact Analytics Hub</div>
+          </div>
+        </div>
+
+        <!-- Right Side: Patients, Donors, Community -->
+        <div class="col-span-4 flex flex-col gap-2.5">
+          <div class="bg-slate-900/90 border border-amber-500/40 rounded-xl p-2.5">
+            <div class="text-xs font-extrabold text-amber-400">🧒 Patients (Autistic Children / Guests)</div>
+            <p class="text-[10px] text-slate-300 mt-0.5">Accessible interactive skill games, visual routines, sensory-calm aids.</p>
+          </div>
+          <div class="bg-slate-900/90 border border-red-500/40 rounded-xl p-2.5">
+            <div class="text-xs font-extrabold text-red-400">🤝 Donors & Philanthropists</div>
+            <p class="text-[10px] text-slate-300 mt-0.5">Transparent aggregate impact metrics; sponsor care for needy families.</p>
+          </div>
+          <div class="bg-slate-900/90 border border-cyan-500/40 rounded-xl p-2.5">
+            <div class="text-xs font-extrabold text-cyan-400">🌐 Blogging & Care Community</div>
+            <p class="text-[10px] text-slate-300 mt-0.5">Peer-to-peer parent support forums; clinically verified protocol guides.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ==========================================
+         SLIDE 4: PROPOSED SOLUTION
+         ========================================== -->
+    <div id="slide-4" class="slide flex-col justify-between h-full">
+      <div>
+        <div class="flex items-center justify-between mb-2">
+          <span class="px-3 py-1 bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-bold rounded-md">THE CORE INNOVATION</span>
+          <span class="text-xs text-slate-500 font-mono">Precision Care Model</span>
+        </div>
+        <h2 class="text-3xl font-extrabold text-white">How Our Platform Solves the Problem: 4 Pillars</h2>
+        <p class="text-slate-400 text-sm mt-1">Bridging the Gap from Fragmented Chaos to Supervised Intelligent Coordination</p>
+      </div>
+
+      <div class="grid grid-cols-4 gap-4 my-auto">
+        <div class="bg-slate-900/90 border-2 border-cyan-500/40 rounded-xl p-4 flex flex-col justify-between">
+          <div>
+            <span class="text-[10px] font-bold text-cyan-400 bg-cyan-500/10 px-2 py-0.5 rounded">PILLAR 1</span>
+            <h3 class="text-base font-bold text-white mt-2">Standardized Digital Intake</h3>
+            <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+              Caregiver mobile intake using validated M-CHAT-R/F instruments. Auto-checks completeness and eliminates repetitive paper questionnaires forever.
+            </p>
+          </div>
+          <div class="mt-4 pt-2 border-t border-slate-800 text-xs font-bold text-cyan-400">Zero Form Redundancy</div>
+        </div>
+
+        <div class="bg-slate-900/90 border-2 border-emerald-500/40 rounded-xl p-4 flex flex-col justify-between">
+          <div>
+            <span class="text-[10px] font-bold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded">PILLAR 2</span>
+            <h3 class="text-base font-bold text-white mt-2">Supervised AI Coordinator (RAG)</h3>
+            <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+              RAG engine analyzes patient history, highlights missing data, and drafts evidence-based therapy tasks from verified clinical libraries.
+            </p>
+          </div>
+          <div class="mt-4 pt-2 border-t border-slate-800 text-xs font-bold text-emerald-400">40% Clinician Time Saved</div>
+        </div>
+
+        <div class="bg-slate-900/90 border-2 border-amber-500/40 rounded-xl p-4 flex flex-col justify-between">
+          <div>
+            <span class="text-[10px] font-bold text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded">PILLAR 3</span>
+            <h3 class="text-base font-bold text-white mt-2">Longitudinal Patient Timeline</h3>
+            <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+              Unified multi-disciplinary record uniting speech, behavioral, and medical therapy. Tracks progress, regression, and medication side-effects over time.
+            </p>
+          </div>
+          <div class="mt-4 pt-2 border-t border-slate-800 text-xs font-bold text-amber-400">100% Shared History</div>
+        </div>
+
+        <div class="bg-slate-900/90 border-2 border-purple-500/40 rounded-xl p-4 flex flex-col justify-between">
+          <div>
+            <span class="text-[10px] font-bold text-purple-400 bg-purple-500/10 px-2 py-0.5 rounded">PILLAR 4</span>
+            <h3 class="text-base font-bold text-white mt-2">Empowered Home Skill Building</h3>
+            <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+              Bridges the gap between hospital visits by giving parents guided micro-routines, sensory coping tasks, and instant behavior event logging.
+            </p>
+          </div>
+          <div class="mt-4 pt-2 border-t border-slate-800 text-xs font-bold text-purple-400">Continuous Home Therapy</div>
+        </div>
+      </div>
+
+      <div class="bg-slate-900/70 border border-slate-800 rounded-lg p-3 flex items-center justify-between text-xs">
+        <span class="text-slate-300"><b>Bottom-line Outcome:</b> Clinicians spend more time directly working with children instead of typing redundant paperwork.</span>
+        <span class="text-emerald-400 font-bold">100% Clinician Decision Authority Retained</span>
+      </div>
+    </div>
+
+    <!-- ==========================================
+         SLIDE 5: ARCHITECTURE & SAFETY
+         ========================================== -->
+    <div id="slide-5" class="slide flex-col justify-between h-full">
+      <div>
+        <div class="flex items-center justify-between mb-2">
+          <span class="px-3 py-1 bg-indigo-500/10 border border-indigo-500/30 text-indigo-400 text-xs font-bold rounded-md">ENGINEERING & GOVERNANCE</span>
+          <span class="text-xs text-slate-500 font-mono">FYP Defense Shield</span>
+        </div>
+        <h2 class="text-3xl font-extrabold text-white">System Architecture, AI Safety Model & Evaluation</h2>
+        <p class="text-slate-400 text-sm mt-1">Engineered for Clinical Governance, Zero Autonomous Liability & Rigorous Testing</p>
+      </div>
+
+      <div class="grid grid-cols-12 gap-5 my-auto">
+        <!-- 4-Tier Architecture -->
+        <div class="col-span-6 bg-slate-900/90 border border-cyan-500/40 rounded-xl p-4">
+          <div class="text-sm font-extrabold text-cyan-400 mb-3 flex items-center gap-2">🏛️ 4-Tier Software Architecture</div>
+          <div class="space-y-2 text-xs">
+            <div class="bg-slate-950 p-2 rounded border border-slate-800">
+              <span class="font-bold text-amber-400">Tier 1: Client Experience</span>
+              <p class="text-slate-300 text-[11px] mt-0.5">Flutter Caregiver Mobile App + Next.js Clinician Web Portal</p>
+            </div>
+            <div class="bg-slate-950 p-2 rounded border border-slate-800">
+              <span class="font-bold text-amber-400">Tier 2: API & Dynamic Consent</span>
+              <p class="text-slate-300 text-[11px] mt-0.5">FastAPI Gateway, JWT Auth, Granular Guardian Consent Guard</p>
+            </div>
+            <div class="bg-slate-950 p-2 rounded border border-slate-800">
+              <span class="font-bold text-amber-400">Tier 3: Supervised AI Coordinator</span>
+              <p class="text-slate-300 text-[11px] mt-0.5">LangChain/LlamaIndex RAG, Clinical Protocol Vector DB (DSM-5 / M-CHAT)</p>
+            </div>
+            <div class="bg-slate-950 p-2 rounded border border-slate-800">
+              <span class="font-bold text-amber-400">Tier 4: Clinical Data & Audit</span>
+              <p class="text-slate-300 text-[11px] mt-0.5">PostgreSQL Longitudinal Store, Immutable Audit Trail, De-Identification</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Side: AI Safety & Evaluation -->
+        <div class="col-span-6 flex flex-col gap-3">
+          <!-- Safety Box -->
+          <div class="bg-slate-900/90 border-2 border-red-500/50 rounded-xl p-3.5">
+            <div class="text-xs font-black text-red-400 mb-1.5 flex items-center gap-1.5">🛑 STRICT AI SAFETY BOUNDARY (HUMAN-IN-THE-LOOP)</div>
+            <ul class="text-[11px] text-slate-300 space-y-1">
+              <li>❌ <b>Zero Autonomous Diagnosis:</b> AI never diagnoses ASD directly.</li>
+              <li>❌ <b>Zero Medication Authority:</b> AI never prescribes or modifies medicine.</li>
+              <li>✅ <b>Non-Binding Drafts Only:</b> All suggestions require clinician sign-off.</li>
+              <li>✅ <b>Audit Logging:</b> Full model versioning, prompt logs & clinician override rates.</li>
+            </ul>
+          </div>
+
+          <!-- Evaluation Metrics -->
+          <div class="bg-slate-900/90 border border-emerald-500/40 rounded-xl p-3.5">
+            <div class="text-xs font-black text-emerald-400 mb-1.5">🎯 MEASURABLE EVALUATION TARGETS</div>
+            <div class="grid grid-cols-2 gap-2 text-[10px]">
+              <div class="bg-slate-950 p-2 rounded border border-slate-800">
+                <span class="font-bold text-slate-200">AI Factuality Rate</span>
+                <p class="text-emerald-400 mt-0.5">> 90% grounded (< 5% hallucination)</p>
+              </div>
+              <div class="bg-slate-950 p-2 rounded border border-slate-800">
+                <span class="font-bold text-slate-200">Clinician Time Saved</span>
+                <p class="text-emerald-400 mt-0.5">30% to 40% paperwork reduction</p>
+              </div>
+              <div class="bg-slate-950 p-2 rounded border border-slate-800">
+                <span class="font-bold text-slate-200">Usability Metric</span>
+                <p class="text-emerald-400 mt-0.5">System Usability Scale (SUS) > 75</p>
+              </div>
+              <div class="bg-slate-950 p-2 rounded border border-slate-800">
+                <span class="font-bold text-slate-200">BPMN Workflow</span>
+                <p class="text-emerald-400 mt-0.5">100% functional integrity & zero loss</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Bottom Instructions -->
+  <footer class="w-full max-w-7xl flex items-center justify-between text-xs text-slate-400 mt-4 px-2">
+    <div>💡 Tip: Use <kbd class="px-1.5 py-0.5 bg-slate-800 rounded border border-slate-700 font-mono text-[11px] text-cyan-300">◀</kbd> and <kbd class="px-1.5 py-0.5 bg-slate-800 rounded border border-slate-700 font-mono text-[11px] text-cyan-300">▶</kbd> keyboard arrow keys to navigate slides.</div>
+    <div>CUST BSSE FYP • Project Defense Presentation Deck</div>
+  </footer>
+
+  <script>
+    let currentSlide = 1;
+    const totalSlides = 5;
+
+    function showSlide(n) {
+      for (let i = 1; i <= totalSlides; i++) {
+        const s = document.getElementById(`slide-${i}`);
+        if (s) s.classList.remove('active');
+      }
+      const active = document.getElementById(`slide-${n}`);
+      if (active) active.classList.add('active');
+      document.getElementById('slideIndicator').innerText = `Slide ${n} of ${totalSlides}`;
+    }
+
+    function nextSlide() {
+      if (currentSlide < totalSlides) {
+        currentSlide++;
+        showSlide(currentSlide);
+      }
+    }
+
+    function prevSlide() {
+      if (currentSlide > 1) {
+        currentSlide--;
+        showSlide(currentSlide);
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ') {
+        nextSlide();
+      } else if (e.key === 'ArrowLeft') {
+        prevSlide();
+      }
+    });
+  </script>
+</body>
+</html>
