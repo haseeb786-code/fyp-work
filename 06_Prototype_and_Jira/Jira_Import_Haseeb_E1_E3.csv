@@ -1,0 +1,34 @@
+Issue Type,Issue ID,Parent ID,Summary,Description / Acceptance Criteria,Assignee,Priority,Start Date,Due Date,Labels
+Epic,E1,,E1: Community — In-App Moderated Peer-Support Space,"As a parent or caretaker, I want an in-app moderated peer-support community space without exposing clinical records.",Abdul Haseeb,High,2026-11-16,2026-12-03,"midterm-v2,community"
+Story,E1-US1,E1,Post or Reply in the Community Space,"AC1: Clean post/reply publishes with alias & topic only, zero PHI. AC2: Length validation blocks invalid lengths (post 10-1000, reply 3-300).",Abdul Haseeb,High,2026-11-16,2026-12-03,"midterm-v2,E1-US1-UI1"
+Sub-task,E1-US1-TC1,E1-US1,TC: Clean post publishes immediately with zero PHI,Verify valid post without clinical keywords publishes with display alias & topic only.,Abdul Haseeb,Medium,2026-11-28,2026-12-03,test-case
+Sub-task,E1-US1-TC2,E1-US1,TC: Short body (<10 chars) blocked,Verify composer rejects 4-char body with inline validation error.,Abdul Haseeb,Medium,2026-11-28,2026-12-03,test-case
+Story,E1-US2,E1,Hold Posts That Contain Clinical Details,AC1: Clinical keyword triggers Pending Review + author notice. AC2: Everyday terms like 'therapist' publish immediately.,Abdul Haseeb,High,2026-11-16,2026-12-03,"midterm-v2,E1-US2-UI1"
+Sub-task,E1-US2-TC1,E1-US2,TC: Post with medicine name & dosage held in Pending Review,Verify 'risperidone 0.5 mg' is held in Pending Review and hidden from feed.,Abdul Haseeb,Medium,2026-11-28,2026-12-03,test-case
+Sub-task,E1-US2-TC2,E1-US2,TC: Non-clinical 'therapist' post publishes immediately,Verify everyday non-clinical mention is not held.,Abdul Haseeb,Medium,2026-11-28,2026-12-03,test-case
+Story,E1-US3,E1,Review Held and Reported Posts,AC1: Approve/Remove with mandatory reason logs audit entry. AC2: Empty reason rejected.,Abdul Haseeb,High,2026-11-18,2026-12-03,"midterm-v2,E1-US3-UI1"
+Sub-task,E1-US3-TC1,E1-US3,TC: Remove held post with reason and audit,Verify moderator removal hides post and logs audit row.,Abdul Haseeb,Medium,2026-11-29,2026-12-03,test-case
+Sub-task,E1-US3-TC2,E1-US3,TC: Moderation rejected when reason is blank,Verify 'Reason is required' blocks decision.,Abdul Haseeb,Medium,2026-11-29,2026-12-03,test-case
+Epic,E2,,E2: Other Practices & Support Services (incl. Genetic/Marriage Counsellors),"Consent-scoped referrals, goal-linked plans, and session outcomes with hereditary/consanguinity explanation.",Abdul Haseeb,High,2026-11-16,2026-12-03,"midterm-v2,other-practices"
+Story,E2-US1,E2,View a Consent-Scoped Referral,AC1: Active consent shows shared goals & in-scope history only. AC2: Revoked consent shows Consent Required.,Abdul Haseeb,High,2026-11-16,2026-12-03,"midterm-v2,E2-US1-UI1"
+Sub-task,E2-US1-TC1,E2-US1,TC: Active consent shows consented fields only,Verify out-of-scope Rx/billing hidden.,Abdul Haseeb,Medium,2026-11-29,2026-12-03,test-case
+Sub-task,E2-US1-TC2,E2-US1,TC: Revoked consent blocks clinical view,Verify Consent Required notice replaces clinical fields.,Abdul Haseeb,Medium,2026-11-29,2026-12-03,test-case
+Story,E2-US2,E2,Accept or Decline Referral and Build a Linked Plan,AC1: Decline requires reason. AC2: Accept unlocks Linked Plan Builder requiring shared goal selection.,Abdul Haseeb,High,2026-11-18,2026-12-03,"midterm-v2,E2-US2-UI1"
+Sub-task,E2-US2-TC1,E2-US2,TC: Declining referral requires reason,Verify blank decline fails; valid reason sets Declined.,Abdul Haseeb,Medium,2026-11-29,2026-12-03,test-case
+Sub-task,E2-US2-TC2,E2-US2,TC: Accepting enables goal-linked plan,Verify plan save blocked without goal and succeeds with G1.,Abdul Haseeb,Medium,2026-11-29,2026-12-03,test-case
+Story,E2-US3,E2,Log a Session Outcome and Cause Explanation,AC1: Mandatory notes + optional hereditary/consanguinity cause explanation reach shared timeline. AC2: Escalation alerts physician.,Abdul Haseeb,High,2026-11-20,2026-12-03,"midterm-v2,E2-US3-UI1"
+Sub-task,E2-US3-TC1,E2-US3,TC: Outcome + cause explanation + escalation alert,Verify shared timeline entry & escalation badge.,Abdul Haseeb,Medium,2026-11-30,2026-12-03,test-case
+Sub-task,E2-US3-TC2,E2-US3,TC: Empty outcome notes rejected,Verify 'Outcome notes are required' blocks save.,Abdul Haseeb,Medium,2026-11-30,2026-12-03,test-case
+Epic,E3,,E3: Researchers — Governed De-Identified Data Access,"IRB request, governance review, de-identified aggregate cohort query (<5 suppression), and time-bounded audit.",Abdul Haseeb,High,2026-11-16,2026-12-03,"midterm-v2,researchers"
+Story,E3-US1,E3,Submit a Data-Access Request,AC1: Valid IRB request logged as Pending Governance Review. AC2: Missing IRB or past expiry rejected.,Abdul Haseeb,High,2026-11-18,2026-12-03,"midterm-v2,E3-US1-UI1"
+Sub-task,E3-US1-TC1,E3-US1,TC: Missing IRB ID or past expiry rejected,Verify inline rejection without request creation.,Abdul Haseeb,Medium,2026-11-30,2026-12-03,test-case
+Sub-task,E3-US1-TC2,E3-US1,TC: Valid IRB request enters Pending Governance Review,Verify request appears in Governance queue.,Abdul Haseeb,Medium,2026-11-30,2026-12-03,test-case
+Story,E3-US2,E3,Review and Decide on a Data-Access Request,AC1: Governance approve sets end date & logs audit. AC2: Reject requires reason.,Abdul Haseeb,High,2026-11-20,2026-12-03,"midterm-v2,E3-US2-UI1"
+Sub-task,E3-US2-TC1,E3-US2,TC: Governance approve sets end date,Verify Approved status & audit row.,Abdul Haseeb,Medium,2026-12-01,2026-12-03,test-case
+Sub-task,E3-US2-TC2,E3-US2,TC: Governance reject requires reason,Verify empty reason blocked; valid reason sets Rejected.,Abdul Haseeb,Medium,2026-12-01,2026-12-03,test-case
+Story,E3-US3,E3,Query a De-Identified Cohort,"AC1: Consented aggregates only, zero PII. AC2: Groups <5 masked as Suppressed (<5), raw export disabled.",Abdul Haseeb,High,2026-11-22,2026-12-03,"midterm-v2,E3-US3-UI1"
+Sub-task,E3-US3-TC1,E3-US3,TC: Small group (<5) masked as Suppressed (<5),Verify n=2 subgroup shows Suppressed (<5).,Abdul Haseeb,Medium,2026-12-01,2026-12-03,test-case
+Sub-task,E3-US3-TC2,E3-US3,TC: Only consented aggregate records (40/50) shown,Verify aggregate count=40 & raw export disabled.,Abdul Haseeb,Medium,2026-12-01,2026-12-03,test-case
+Story,E3-US4,E3,Enforce Time-Bounded Access and Audit Queries,AC1: Active queries log to Audit Log. AC2: Expired access blocks queries with Access Expired.,Abdul Haseeb,High,2026-11-24,2026-12-03,"midterm-v2,E3-US4-UI1"
+Sub-task,E3-US4-TC1,E3-US4,TC: Active queries logged to Audit Log,"Verify researcher ID, filters, count, timestamp logged.",Abdul Haseeb,Medium,2026-12-02,2026-12-03,test-case
+Sub-task,E3-US4-TC2,E3-US4,TC: Expired access blocks query,Verify Access Expired banner & Blocked audit row.,Abdul Haseeb,Medium,2026-12-02,2026-12-03,test-case

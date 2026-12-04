@@ -19,16 +19,16 @@ This file is automatically loaded by Antigravity whenever this `fyp` workspace i
 - **Privacy & Consent:** Zero-trust guardian OTP consent gating, AES-256 at rest / TLS 1.3 in transit, and automated de-identification stripping 18 HIPAA identifiers for donor/research analytics.
 
 ## 3. Repository & Document Map
-- `finalized ausitm fyp project/`
-  - `AUTISM_FYP_MASTER_DEFENSE_PLAYBOOK.md` — Deep technical defense Q&A, Slide 7 correction, architecture & GTM/monetization.
-  - `ASD_Business_Vision_v1.0.docx` — Business vision & product scope.
-  - `AI-Assisted ASD Care & Management Platform.pptx` & `AI_Autism_Care_Platform_FYP_Defense.pptx` — Defense slide decks.
-  - `presentation_slides_preview.html`, `generate_ppt.py`, `extracted_slide_images/` — Slide generation & assets.
-- `bpmn/` — 7 enterprise BPMN 2.0 clinical & governance workflows (`7.1` Patient Registration & Intake through `7.7` Donation & Support Campaign), `index.html`, `render_diagrams.py`, `generate_word.py`, `diagrams/`.
-- `ASD_BPMN_Presentation_Scripts_3Min.md` — Master 3-minute script + individual 3-minute scripts per BPMN process.
-- `ASD_Enterprise_Architect_Viewer.html` — Interactive enterprise architecture / BPMN viewer.
-- `Clinical_Platform_OrgStructure_BPMN.docx` — Organizational structure & BPMN documentation.
-- `mad lab/`, `sem projects/` — Coursework / semester project reference files.
+- `01_Proposal_and_Requirements/` — Chapter 3 Requirements (`Chapter3_Requirements_AbdulHaseeb_BSE233195.docx`), `epics.docx`, and `archive/` (earlier drafts).
+- `02_Vision_and_Business/` — `ASD_Business_Vision_v1.0.docx`, `vision_final.docx`, `last_vision_draft.docx`, `final_business_statement.png`.
+- `03_Presentations_and_Defense/` — `AUTISM_FYP_MASTER_DEFENSE_PLAYBOOK.md`, defense PPTX decks, `ASD_BPMN_Presentation_Scripts_3Min.md`, `generate_ppt.py`, `presentation_slides_preview.html`.
+- `04_Diagrams_and_Architecture/`
+  - `Architecture_and_Context/` — System Architecture & Business Context diagrams (`.png`, `.svg`, `.html`).
+  - `BPMN_Workflows/` — 7 enterprise BPMN 2.0 clinical & governance workflows (`7.1`–`7.7`), `ASD_Enterprise_Architect_Viewer.html`, `Clinical_Platform_OrgStructure_BPMN.docx`, `bpmn_diagrams.docx`, `org_structure.docx`, scripts, and `diagrams/`.
+- `05_Images_and_Media/` — `Slide_Extracted_Images/` and `WhatsApp_Reference_Images/`.
+- `06_Prototype_and_Jira/` — Interactive `prototype/` (`index.html` + `screenshots/`), `Jira_F3AAA_Haseeb_Created_Keys.md`, `Jira_Import_Haseeb_E1_E3.csv`, `prototype_verification_log.txt`, `README_Midterm_Checklist.md`.
+- `07_Coursework_and_Labs/` — `mad_lab/` and `sem_projects/` reference guidelines.
+- `08_Antigravity_Chats/` — Categorized quick-link index (`README.md`) pointing to `.agents/context/chats/`.
 
 ## 4. Jira & Confluence Workspace
 - **Site:** `https://fyp-001.atlassian.net`

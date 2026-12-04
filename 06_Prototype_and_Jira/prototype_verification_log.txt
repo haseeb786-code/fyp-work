@@ -1,0 +1,25 @@
+PLAYWRIGHT END-TO-END VERIFICATION LOG
+Target: C:\Users\haseeb\Desktop\ASD_FYP_Haseeb_Midterm_Package\prototype\index.html
+Total Test Cases Passed: 20 / 20
+Console / Page Errors: 0
+
+E1-US1-TC1: PASS - Clean post published immediately with alias & topic only
+E1-US1-TC2: PASS - Short post (<10 chars) blocked with validation error
+E1-US2-TC2: PASS - Everyday mention 'therapist' published immediately without hold
+E1-US2-TC1: PASS - Post with 'risperidone 0.5 mg' held in Pending Review
+E1-US3-TC2: PASS - Moderation decision rejected when reason is empty
+E1-US3-TC1: PASS - Removed post with reason and wrote Moderation Audit Log entry
+E2-US1-TC1: PASS - Active consent shows consented context & shared goals only
+E2-US1-TC2: PASS - Revoked consent blocks clinical details with 'Consent Required'
+E2-US2-TC1: PASS - Declining without reason rejected; valid reason required
+E2-US2-TC2: PASS - Accepted referral; rejected plan without goal; saved plan with goal G1
+E2-US3-TC2: PASS - Empty session outcome notes rejected
+E2-US3-TC1: PASS - Outcome & consanguinity cause explanation logged with escalation alert
+E3-US1-TC1: PASS - IRB request missing IRB Approval ID rejected
+E3-US1-TC2: PASS - Valid IRB request created in Pending Governance Review
+E3-US2-TC2: PASS - Governance reject blocked without reason; succeeded with reason
+E3-US2-TC1: PASS - Governance approved pending request with access end date
+E3-US3-TC2: PASS - Query returned 40 consented aggregate records with raw export disabled
+E3-US3-TC1: PASS - Small group (n=2) masked as Suppressed (<5)
+E3-US4-TC1: PASS - Active researcher queries written to Query Audit Log
+E3-US4-TC2: PASS - Expired access blocked query with Access Expired notice and audit log entry
