@@ -1,0 +1,489 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg style="font-family:Segoe UI, Arial, sans-serif; width:100vw; height:100vh;" viewBox="0 0 1640 1080" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <filter id="softShadow" x="-6%" y="-6%" width="112%" height="116%">
+        <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#0f2942" flood-opacity="0.06"/>
+      </filter>
+      <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M0 1.5 L9 5 L0 8.5z" fill="#1d4ed8"/>
+      </marker>
+      <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M0 1.5 L9 5 L0 8.5z" fill="#475569"/>
+      </marker>
+      <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M0 1.5 L9 5 L0 8.5z" fill="#b91c1c"/>
+      </marker>
+    </defs>
+
+    <!-- White Canvas -->
+    <rect width="1640" height="1080" fill="#ffffff"/>
+
+    <!-- Top Title Header -->
+    <rect x="24" y="16" width="1592" height="52" rx="10" fill="#0f2942"/>
+    <circle cx="54" cy="42" r="14" fill="#1d4ed8"/>
+    <path d="M54 35 v14 M47 42 h14" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/>
+    <text x="80" y="38" font-size="16" font-weight="700" fill="#ffffff" letter-spacing="0.3">END-TO-END SYSTEM ARCHITECTURE — AI-ASSISTED ASD CARE &amp; MANAGEMENT PLATFORM</text>
+    <text x="80" y="56" font-size="11" fill="#cbd5e1">4-Tier Clinical Architecture · Stakeholder Features → FastAPI &amp; Zero-Trust Consent → BPMN + Two-Tier AI (HITL) → AES-256 DB, De-ID &amp; Audit</text>
+    <rect x="1386" y="28" width="212" height="28" rx="6" fill="#1e3a5f" stroke="#3b82f6"/>
+    <text x="1492" y="46" text-anchor="middle" font-size="11" font-weight="700" fill="#eff6ff">FYP 36 · CUST Islamabad</text>
+
+    <!-- =================================================================== -->
+    <!-- 4 TIER COLUMN BACKGROUNDS & HEADERS                                 -->
+    <!-- =================================================================== -->
+
+    <!-- Tier 1 Background -->
+    <rect x="24" y="80" width="424" height="946" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+    <rect x="24" y="80" width="424" height="40" rx="12" fill="#0f2942"/>
+    <rect x="24" y="104" width="424" height="16" fill="#0f2942"/>
+    <text x="236" y="105" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">TIER 1 · STAKEHOLDERS &amp; CLIENT EXPERIENCE</text>
+
+    <!-- Tier 2 Background -->
+    <rect x="492" y="80" width="308" height="946" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+    <rect x="492" y="80" width="308" height="40" rx="12" fill="#1d4ed8"/>
+    <rect x="492" y="104" width="308" height="16" fill="#1d4ed8"/>
+    <text x="646" y="105" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">TIER 2 · API, AUTH &amp; CONSENT</text>
+
+    <!-- Tier 3 Background -->
+    <rect x="844" y="80" width="376" height="946" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+    <rect x="844" y="80" width="376" height="40" rx="12" fill="#0f2942"/>
+    <rect x="844" y="104" width="376" height="16" fill="#0f2942"/>
+    <text x="1032" y="105" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">TIER 3 · WORKFLOWS &amp; AI ENGINE</text>
+
+    <!-- Tier 4 Background -->
+    <rect x="1264" y="80" width="352" height="946" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+    <rect x="1264" y="80" width="352" height="40" rx="12" fill="#334155"/>
+    <rect x="1264" y="104" width="352" height="16" fill="#334155"/>
+    <text x="1440" y="105" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">TIER 4 · DATA, PRIVACY &amp; AUDIT</text>
+
+    <!-- =================================================================== -->
+    <!-- TIER 1: ALL 10 STAKEHOLDERS & THEIR END-TO-END FEATURES             -->
+    <!-- =================================================================== -->
+
+    <!-- 1. Parents & Caretakers -->
+    <g class="stakeholder-row" onclick="toggleFocus(this)" filter="url(#softShadow)">
+      <rect x="36" y="134" width="400" height="78" rx="9" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.6"/>
+      <rect x="46" y="153" width="40" height="40" rx="9" fill="#eff6ff"/>
+      <circle cx="62" cy="167" r="4" fill="#1d4ed8"/>
+      <path d="M55 182 c0-4 3-7 7-7 s7 3 7 7" fill="#1d4ed8"/>
+      <circle cx="74" cy="171" r="3" fill="#0f2942"/>
+      <path d="M69 182 c0-3 2-5 5-5 s5 2 5 5" fill="#0f2942"/>
+      <text x="96" y="153" font-size="12" font-weight="700" fill="#0f2942">1. Parents &amp; Caretakers</text>
+      <rect x="328" y="141" width="96" height="17" rx="8.5" fill="#eff6ff"/>
+      <text x="376" y="153" text-anchor="middle" font-size="9" font-weight="700" fill="#1d4ed8">Flutter App</text>
+      <text x="96" y="171" font-size="10" fill="#334155">• Register child, M-CHAT-R/F screening &amp; OTP consent</text>
+      <text x="96" y="187" font-size="10" fill="#334155">• Log daily tasks, meds, meltdowns &amp; request aid</text>
+      <text x="96" y="203" font-size="9.5" font-weight="600" fill="#1d4ed8">Gets: Signed Care Plans, Home Tasks &amp; Progress Alerts</text>
+    </g>
+
+    <!-- 2. Physician / Specialist -->
+    <g class="stakeholder-row" onclick="toggleFocus(this)" filter="url(#softShadow)">
+      <rect x="36" y="222" width="400" height="78" rx="9" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.6"/>
+      <rect x="46" y="241" width="40" height="40" rx="9" fill="#eff6ff"/>
+      <circle cx="66" cy="255" r="5" fill="none" stroke="#0f2942" stroke-width="1.8"/>
+      <path d="M58 273 c0-4.5 3.5-8 8-8 s8 3.5 8 8" fill="none" stroke="#0f2942" stroke-width="1.8"/>
+      <path d="M66 251 v8 M62 255 h8" stroke="#1d4ed8" stroke-width="1.8" stroke-linecap="round"/>
+      <text x="96" y="241" font-size="12" font-weight="700" fill="#0f2942">2. Physician / Specialist</text>
+      <rect x="328" y="229" width="96" height="17" rx="8.5" fill="#eff6ff"/>
+      <text x="376" y="241" text-anchor="middle" font-size="9" font-weight="700" fill="#1d4ed8">Next.js Portal</text>
+      <text x="96" y="259" font-size="10" fill="#334155">• Diagnose ASD, set shared care plan &amp; prescribe meds</text>
+      <text x="96" y="275" font-size="10" fill="#334155">• Sign off AI drafts (HITL) &amp; initiate onward referrals</text>
+      <text x="96" y="291" font-size="9.5" font-weight="600" fill="#1d4ed8">Gets: 1-Page AI Summaries, Med Trends &amp; Adverse Alerts</text>
+    </g>
+
+    <!-- 3. Therapist / Counselor -->
+    <g class="stakeholder-row" onclick="toggleFocus(this)" filter="url(#softShadow)">
+      <rect x="36" y="310" width="400" height="78" rx="9" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.6"/>
+      <rect x="46" y="329" width="40" height="40" rx="9" fill="#eff6ff"/>
+      <path d="M56 340 h20 a3 3 0 0 1 3 3 v9 a3 3 0 0 1-3 3 h-11 l-4 4 v-4 h-5 a3 3 0 0 1-3-3 v-9 a3 3 0 0 1 3-3 z" fill="none" stroke="#1d4ed8" stroke-width="1.8"/>
+      <circle cx="61" cy="347.5" r="1.5" fill="#0f2942"/><circle cx="66" cy="347.5" r="1.5" fill="#0f2942"/><circle cx="71" cy="347.5" r="1.5" fill="#0f2942"/>
+      <text x="96" y="329" font-size="12" font-weight="700" fill="#0f2942">3. Therapist / Counselor (ABA/OT/Speech)</text>
+      <rect x="348" y="317" width="76" height="17" rx="8.5" fill="#eff6ff"/>
+      <text x="386" y="329" text-anchor="middle" font-size="9" font-weight="700" fill="#1d4ed8">Next.js</text>
+      <text x="96" y="347" font-size="10" fill="#334155">• Approve AI therapy plans &amp; assign home exercises</text>
+      <text x="96" y="363" font-size="10" fill="#334155">• Log session outcomes &amp; escalate severe meltdowns</text>
+      <text x="96" y="379" font-size="9.5" font-weight="600" fill="#1d4ed8">Gets: AI Therapy Options, Goal Context &amp; Trigger Flags</text>
+    </g>
+
+    <!-- 4. Pharmacist -->
+    <g class="stakeholder-row" onclick="toggleFocus(this)" filter="url(#softShadow)">
+      <rect x="36" y="398" width="400" height="78" rx="9" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.6"/>
+      <rect x="46" y="417" width="40" height="40" rx="9" fill="#eff6ff"/>
+      <rect x="59" y="429" width="14" height="19" rx="2" fill="none" stroke="#0f2942" stroke-width="1.8"/>
+      <rect x="62" y="425" width="8" height="4" rx="1" fill="#1d4ed8"/>
+      <path d="M66 435 v7 M62.5 438.5 h7" stroke="#1d4ed8" stroke-width="1.8" stroke-linecap="round"/>
+      <text x="96" y="417" font-size="12" font-weight="700" fill="#0f2942">4. Pharmacist</text>
+      <rect x="328" y="405" width="96" height="17" rx="8.5" fill="#eff6ff"/>
+      <text x="376" y="417" text-anchor="middle" font-size="9" font-weight="700" fill="#1d4ed8">Pharmacy View</text>
+      <text x="96" y="435" font-size="10" fill="#334155">• Dispense prescribed meds &amp; log refill completion</text>
+      <text x="96" y="451" font-size="10" fill="#334155">• Flag dose mismatches, allergies or stock shortages</text>
+      <text x="96" y="467" font-size="9.5" font-weight="600" fill="#1d4ed8">Gets: Scoped Active Rx Orders (No Therapy Notes)</text>
+    </g>
+
+    <!-- 5. Partner Practices & Support Services -->
+    <g class="stakeholder-row" onclick="toggleFocus(this)" filter="url(#softShadow)">
+      <rect x="36" y="486" width="400" height="78" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6"/>
+      <rect x="46" y="505" width="40" height="40" rx="9" fill="#f1f5f9"/>
+      <rect x="56" y="516" width="20" height="18" rx="2" fill="none" stroke="#0f2942" stroke-width="1.8"/>
+      <path d="M66 520 v8 M62 524 h8" stroke="#1d4ed8" stroke-width="1.8" stroke-linecap="round"/>
+      <text x="96" y="505" font-size="12" font-weight="700" fill="#0f2942">5. Partner Practices (Rehab &amp; Special Ed)</text>
+      <rect x="348" y="493" width="76" height="17" rx="8.5" fill="#f1f5f9"/>
+      <text x="386" y="505" text-anchor="middle" font-size="9" font-weight="700" fill="#475569">Portal</text>
+      <text x="96" y="523" font-size="10" fill="#334155">• Accept onward clinical referrals &amp; align care goals</text>
+      <text x="96" y="539" font-size="10" fill="#334155">• Record external rehab &amp; special-ed progress updates</text>
+      <text x="96" y="555" font-size="9.5" font-weight="600" fill="#475569">Gets: Consented Referral Packet &amp; Shared Goal Plan</text>
+    </g>
+
+    <!-- 6. Community & Schools -->
+    <g class="stakeholder-row" onclick="toggleFocus(this)" filter="url(#softShadow)">
+      <rect x="36" y="574" width="400" height="78" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6"/>
+      <rect x="46" y="593" width="40" height="40" rx="9" fill="#f1f5f9"/>
+      <circle cx="60" cy="609" r="3.5" fill="#0f2942"/><circle cx="72" cy="609" r="3.5" fill="#1d4ed8"/>
+      <path d="M54 622 c0-3.5 2.5-6 6-6 s6 2.5 6 6 M66 622 c0-3.5 2.5-6 6-6 s6 2.5 6 6" fill="none" stroke="#0f2942" stroke-width="1.7" stroke-linecap="round"/>
+      <text x="96" y="593" font-size="12" font-weight="700" fill="#0f2942">6. Community &amp; Schools (Montessori)</text>
+      <rect x="348" y="581" width="76" height="17" rx="8.5" fill="#f1f5f9"/>
+      <text x="386" y="593" text-anchor="middle" font-size="9" font-weight="700" fill="#475569">Referral</text>
+      <text x="96" y="611" font-size="10" fill="#334155">• Refer suspected early delays via 5-min screening</text>
+      <text x="96" y="627" font-size="10" fill="#334155">• Share classroom behavioral notes with caregiver link</text>
+      <text x="96" y="643" font-size="9.5" font-weight="600" fill="#475569">Gets: Role-Safe Classroom Tips &amp; Awareness Guides</text>
+    </g>
+
+    <!-- 7. Clinical Coordinator & Admin -->
+    <g class="stakeholder-row" onclick="toggleFocus(this)" filter="url(#softShadow)">
+      <rect x="36" y="662" width="400" height="78" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6"/>
+      <rect x="46" y="681" width="40" height="40" rx="9" fill="#f1f5f9"/>
+      <circle cx="66" cy="701" r="5.5" fill="none" stroke="#0f2942" stroke-width="1.9"/>
+      <path d="M66 691 v3 M66 708 v3 M56 701 h3 M73 701 h3" stroke="#1d4ed8" stroke-width="1.9" stroke-linecap="round"/>
+      <text x="96" y="681" font-size="12" font-weight="700" fill="#0f2942">7. Clinical Coordinator &amp; Admin</text>
+      <rect x="328" y="669" width="96" height="17" rx="8.5" fill="#f1f5f9"/>
+      <text x="376" y="681" text-anchor="middle" font-size="9" font-weight="700" fill="#475569">Admin Desk</text>
+      <text x="96" y="699" font-size="10" fill="#334155">• Manage intake triage, bookings &amp; stale-referral follow-ups</text>
+      <text x="96" y="715" font-size="10" fill="#334155">• Verify aid eligibility, clinic onboarding &amp; RBAC roles</text>
+      <text x="96" y="731" font-size="9.5" font-weight="600" fill="#475569">Gets: Adherence Dashboards, SLA Alerts &amp; Delivery Logs</text>
+    </g>
+
+    <!-- 8. Ethics Board & Data Steward -->
+    <g class="stakeholder-row" onclick="toggleFocus(this)" filter="url(#softShadow)">
+      <rect x="36" y="750" width="400" height="78" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6"/>
+      <rect x="46" y="769" width="40" height="40" rx="9" fill="#f1f5f9"/>
+      <path d="M66 778 l8.5 3.5 v5.5 c0 5-3.5 9-8.5 11 c-5-2-8.5-6-8.5-11 v-5.5 z" fill="none" stroke="#0f2942" stroke-width="1.8"/>
+      <path d="M62.5 789 l2.5 2.5 l5-5.5" fill="none" stroke="#1d4ed8" stroke-width="1.8" stroke-linecap="round"/>
+      <text x="96" y="769" font-size="12" font-weight="700" fill="#0f2942">8. Ethics Board &amp; Data Steward</text>
+      <rect x="328" y="757" width="96" height="17" rx="8.5" fill="#f1f5f9"/>
+      <text x="376" y="769" text-anchor="middle" font-size="9" font-weight="700" fill="#475569">Governance</text>
+      <text x="96" y="787" font-size="10" fill="#334155">• Review IRB research ethics, consent &amp; campaign compliance</text>
+      <text x="96" y="803" font-size="10" fill="#334155">• Gate de-identified cohort exports &amp; monitor AI safety</text>
+      <text x="96" y="819" font-size="9.5" font-weight="600" fill="#475569">Gets: Append-Only Audit Trails &amp; AI Override Metrics</text>
+    </g>
+
+    <!-- 9. Researchers -->
+    <g class="stakeholder-row" onclick="toggleFocus(this)" filter="url(#softShadow)">
+      <rect x="36" y="838" width="400" height="78" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6"/>
+      <rect x="46" y="857" width="40" height="40" rx="9" fill="#f1f5f9"/>
+      <rect x="56" y="878" width="4" height="8" rx="1" fill="#0f2942"/>
+      <rect x="64" y="872" width="4" height="14" rx="1" fill="#1d4ed8"/>
+      <rect x="72" y="866" width="4" height="20" rx="1" fill="#0f2942"/>
+      <text x="96" y="857" font-size="12" font-weight="700" fill="#0f2942">9. Academic &amp; Clinical Researchers</text>
+      <rect x="328" y="845" width="96" height="17" rx="8.5" fill="#f1f5f9"/>
+      <text x="376" y="857" text-anchor="middle" font-size="9" font-weight="700" fill="#475569">Research View</text>
+      <text x="96" y="875" font-size="10" fill="#334155">• Submit IRB study protocols &amp; cohort queries</text>
+      <text x="96" y="891" font-size="10" fill="#334155">• Analyze population ASD trends &amp; therapy efficacy</text>
+      <text x="96" y="907" font-size="9.5" font-weight="600" fill="#475569">Gets: Steward-Approved 18-ID Stripped Cohorts (Zero PHI)</text>
+    </g>
+
+    <!-- 10. Donor / NGO Sponsor -->
+    <g class="stakeholder-row" onclick="toggleFocus(this)" filter="url(#softShadow)">
+      <rect x="36" y="926" width="400" height="78" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6"/>
+      <rect x="46" y="945" width="40" height="40" rx="9" fill="#f1f5f9"/>
+      <path d="M66 974 c-6-4-10-8-10-12.5 a5 5 0 0 1 10-1.5 a5 5 0 0 1 10 1.5 c0 4.5-4 8.5-10 12.5 z" fill="none" stroke="#1d4ed8" stroke-width="1.8"/>
+      <text x="96" y="945" font-size="12" font-weight="700" fill="#0f2942">10. Donor / NGO Sponsor</text>
+      <rect x="328" y="933" width="96" height="17" rx="8.5" fill="#f1f5f9"/>
+      <text x="376" y="945" text-anchor="middle" font-size="9" font-weight="700" fill="#475569">Impact Portal</text>
+      <text x="96" y="963" font-size="10" fill="#334155">• Browse verified cases &amp; fund therapy micro-donations</text>
+      <text x="96" y="979" font-size="10" fill="#334155">• Sponsor underprivileged child therapy packages</text>
+      <text x="96" y="995" font-size="9.5" font-weight="600" fill="#475569">Gets: Anonymized Impact Metrics (#ASD-xxx · Zero PHI)</text>
+    </g>
+
+    <!-- =================================================================== -->
+    <!-- TIER 2: API GATEWAY, AUTH & ZERO-TRUST CONSENT ENGINE               -->
+    <!-- =================================================================== -->
+
+    <!-- 2A: Unified Client Presentation Layer -->
+    <g filter="url(#softShadow)">
+      <rect x="506" y="136" width="280" height="156" rx="10" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.6"/>
+      <rect x="506" y="136" width="280" height="30" rx="10" fill="#eff6ff"/>
+      <rect x="506" y="152" width="280" height="14" fill="#eff6ff"/>
+      <text x="520" y="156" font-size="11.5" font-weight="700" fill="#1d4ed8">Client Interface &amp; Offline Edge</text>
+      <text x="520" y="184" font-size="10.2" font-weight="600" fill="#0f2942">• Flutter Cross-Platform App</text>
+      <text x="530" y="199" font-size="9.5" fill="#475569">Offline-first SQLite queue for home logs</text>
+      <text x="520" y="220" font-size="10.2" font-weight="600" fill="#0f2942">• Next.js Clinical &amp; Admin Web</text>
+      <text x="530" y="235" font-size="9.5" fill="#475569">Approval desk, timelines &amp; triage queues</text>
+      <text x="520" y="256" font-size="10.2" font-weight="600" fill="#0f2942">• Scoped External Web Views</text>
+      <text x="530" y="271" font-size="9.5" fill="#475569">Pharmacy, Rehab, Research &amp; Donor UIs</text>
+    </g>
+
+    <!-- 2B: FastAPI Gateway & RBAC -->
+    <g filter="url(#softShadow)">
+      <rect x="506" y="310" width="280" height="196" rx="10" fill="#ffffff" stroke="#0f2942" stroke-width="1.6"/>
+      <rect x="506" y="310" width="280" height="30" rx="10" fill="#0f2942"/>
+      <rect x="506" y="326" width="280" height="14" fill="#0f2942"/>
+      <text x="520" y="330" font-size="11.5" font-weight="700" fill="#ffffff">FastAPI Gateway &amp; RBAC Guard</text>
+      <text x="520" y="358" font-size="10.2" font-weight="600" fill="#0f2942">• TLS 1.3 &amp; JWT Session Auth</text>
+      <text x="530" y="373" font-size="9.5" fill="#475569">REST APIs, rate limits &amp; input validation</text>
+      <text x="520" y="394" font-size="10.2" font-weight="600" fill="#0f2942">• Least-Privilege Role Isolation</text>
+      <text x="530" y="409" font-size="9.5" fill="#475569">Pharmacist ≠ therapy; Therapist ≠ Rx details</text>
+      <text x="520" y="430" font-size="10.2" font-weight="600" fill="#0f2942">• Provider-Patient Relationship Check</text>
+      <text x="530" y="445" font-size="9.5" fill="#475569">Organization &amp; episode boundary lock</text>
+      <text x="520" y="466" font-size="10.2" font-weight="600" fill="#0f2942">• Break-Glass Emergency Audit</text>
+      <text x="530" y="481" font-size="9.5" fill="#475569">Forced justification on urgent override</text>
+    </g>
+
+    <!-- 2C: Dynamic Guardian Consent Engine -->
+    <g filter="url(#softShadow)">
+      <rect x="506" y="524" width="280" height="196" rx="10" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.6"/>
+      <rect x="506" y="524" width="280" height="30" rx="10" fill="#eff6ff"/>
+      <rect x="506" y="540" width="280" height="14" fill="#eff6ff"/>
+      <text x="520" y="544" font-size="11.5" font-weight="700" fill="#1d4ed8">Zero-Trust Guardian Consent Engine</text>
+      <text x="520" y="572" font-size="10.2" font-weight="600" fill="#0f2942">• OTP-Verified Consent Tickets</text>
+      <text x="530" y="587" font-size="9.5" fill="#475569">No doctor sees PHI without active OTP</text>
+      <text x="520" y="608" font-size="10.2" font-weight="600" fill="#0f2942">• Granular Scope &amp; Revocation</text>
+      <text x="530" y="623" font-size="9.5" fill="#475569">Parents toggle log/provider access anytime</text>
+      <text x="520" y="644" font-size="10.2" font-weight="600" fill="#0f2942">• Consent-Aware Research Opt-In</text>
+      <text x="530" y="659" font-size="9.5" fill="#475569">Gates eligibility for cohort extraction</text>
+      <text x="520" y="680" font-size="10.2" font-weight="600" fill="#0f2942">• Child Subject Isolation</text>
+      <text x="530" y="695" font-size="9.5" fill="#475569">Child with ASD = protected care center</text>
+    </g>
+
+    <!-- 2D: Notifications, Reminders & External Bus -->
+    <g filter="url(#softShadow)">
+      <rect x="506" y="738" width="280" height="266" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6"/>
+      <rect x="506" y="738" width="280" height="30" rx="10" fill="#f1f5f9"/>
+      <rect x="506" y="754" width="280" height="14" fill="#f1f5f9"/>
+      <text x="520" y="758" font-size="11.5" font-weight="700" fill="#334155">Control Loops, Alerts &amp; External Bus</text>
+      <text x="520" y="788" font-size="10.2" font-weight="600" fill="#0f2942">• Task &amp; Medication Reminders</text>
+      <text x="530" y="803" font-size="9.5" fill="#475569">Auto-alerts on missed home doses/tasks</text>
+      <text x="520" y="828" font-size="10.2" font-weight="600" fill="#0f2942">• Stale-Referral Escalation Timer</text>
+      <text x="530" y="843" font-size="9.5" fill="#475569">Re-routes silent referrals to coordinator</text>
+      <text x="520" y="868" font-size="10.2" font-weight="600" fill="#0f2942">• Adverse Medicine Pattern Alert</text>
+      <text x="530" y="883" font-size="9.5" fill="#475569">Flags threshold-breaching reactions to MD</text>
+      <text x="520" y="908" font-size="10.2" font-weight="600" fill="#0f2942">• OTP SMS &amp; Payment Gateway</text>
+      <text x="530" y="923" font-size="9.5" fill="#475569">2FA verification + micro-donation rails</text>
+      <text x="520" y="948" font-size="10.2" font-weight="600" fill="#0f2942">• Revenue &amp; SaaS Metering</text>
+      <text x="530" y="963" font-size="9.5" fill="#475569">Freemium · Clinic SaaS · 5% Donor Fee</text>
+    </g>
+
+    <!-- =================================================================== -->
+    <!-- TIER 3: BPMN ORCHESTRATION, TWO-TIER AI & HITL SAFETY FIREWALL      -->
+    <!-- =================================================================== -->
+
+    <!-- 3A: 7 BPMN 2.0 Workflows -->
+    <g filter="url(#softShadow)">
+      <rect x="860" y="136" width="344" height="224" rx="10" fill="#ffffff" stroke="#0f2942" stroke-width="1.6"/>
+      <rect x="860" y="136" width="344" height="30" rx="10" fill="#0f2942"/>
+      <rect x="860" y="152" width="344" height="14" fill="#0f2942"/>
+      <text x="874" y="156" font-size="11.5" font-weight="700" fill="#ffffff">BPMN 2.0 Service Orchestrator (7.1–7.7)</text>
+      <text x="874" y="185" font-size="10" fill="#0f2942"><tspan font-weight="700" fill="#1d4ed8">7.1</tspan> Patient Registration, Consent &amp; AI Triage</text>
+      <text x="874" y="208" font-size="10" fill="#0f2942"><tspan font-weight="700" fill="#1d4ed8">7.2</tspan> Early Screening → Coordinator → Clinical Report</text>
+      <text x="874" y="231" font-size="10" fill="#0f2942"><tspan font-weight="700" fill="#1d4ed8">7.3</tspan> Personalized Therapy Plan &amp; Home Skill Tasks</text>
+      <text x="874" y="254" font-size="10" fill="#0f2942"><tspan font-weight="700" fill="#1d4ed8">7.4</tspan> Behavioral Event Detection &amp; Escalation Gate</text>
+      <text x="874" y="277" font-size="10" fill="#0f2942"><tspan font-weight="700" fill="#1d4ed8">7.5</tspan> Medication Prescription, Adherence &amp; Trend Loop</text>
+      <text x="874" y="300" font-size="10" fill="#0f2942"><tspan font-weight="700" fill="#475569">7.6</tspan> IRB Protocol → Ethics → De-ID Research Cohort</text>
+      <text x="874" y="323" font-size="10" fill="#0f2942"><tspan font-weight="700" fill="#475569">7.7</tspan> Need Verification → Donor Fund → Impact View</text>
+      <rect x="874" y="334" width="316" height="18" rx="4" fill="#eff6ff"/>
+      <text x="1032" y="346.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1d4ed8">End-to-End Closed-Loop: Plan → Do → Record → Check → Decide</text>
+    </g>
+
+    <!-- 3B: Tier 1 AI (ML Classifier) -->
+    <g filter="url(#softShadow)">
+      <rect x="860" y="376" width="344" height="146" rx="10" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.6"/>
+      <rect x="860" y="376" width="344" height="30" rx="10" fill="#eff6ff"/>
+      <rect x="860" y="392" width="344" height="14" fill="#eff6ff"/>
+      <text x="874" y="396" font-size="11.5" font-weight="700" fill="#1d4ed8">AI Tier 1 · Behavioral Screening Classifier</text>
+      <text x="874" y="424" font-size="10" fill="#334155">• <tspan font-weight="700" fill="#0f2942">Model:</tspan> XGBoost / Random Forest (Non-Invasive ML)</text>
+      <text x="874" y="443" font-size="10" fill="#334155">• <tspan font-weight="700" fill="#0f2942">Input:</tspan> Validated M-CHAT-R/F (20 Clinical Features)</text>
+      <text x="874" y="462" font-size="10" fill="#334155">• <tspan font-weight="700" fill="#0f2942">Output:</tspan> Low (0–2) · Moderate (3–7) · High (8–20) Risk</text>
+      <text x="874" y="481" font-size="10" fill="#334155">• <tspan font-weight="700" fill="#0f2942">Targets:</tspan> ROC-AUC &gt; 0.93 · Recall / Sensitivity &gt; 95%</text>
+      <rect x="874" y="494" width="316" height="18" rx="4" fill="#f8fafc" stroke="#e2e8f0"/>
+      <text x="1032" y="506.5" text-anchor="middle" font-size="9.2" font-weight="600" fill="#475569">Replaces expensive sMRI with free smartphone behavioral screening</text>
+    </g>
+
+    <!-- 3C: Tier 2 AI (Supervised Clinical RAG) -->
+    <g filter="url(#softShadow)">
+      <rect x="860" y="538" width="344" height="202" rx="10" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.6"/>
+      <rect x="860" y="538" width="344" height="30" rx="10" fill="#eff6ff"/>
+      <rect x="860" y="554" width="344" height="14" fill="#eff6ff"/>
+      <text x="874" y="558" font-size="11.5" font-weight="700" fill="#1d4ed8">AI Tier 2 · Supervised Clinical RAG Engine</text>
+      <text x="874" y="586" font-size="10" fill="#334155">• <tspan font-weight="700" fill="#0f2942">Stack:</tspan> LangChain / LlamaIndex (T = 0.1 Grounded)</text>
+      <text x="874" y="606" font-size="10" fill="#334155">• <tspan font-weight="700" fill="#0f2942">Pre-Visit Prep:</tspan> Drafts 1-page longitudinal MD summary</text>
+      <text x="874" y="626" font-size="10" fill="#334155">• <tspan font-weight="700" fill="#0f2942">Therapy Assist:</tspan> Ranks ABA / Speech options w/ citations</text>
+      <text x="874" y="646" font-size="10" fill="#334155">• <tspan font-weight="700" fill="#0f2942">Pattern Watch:</tspan> Meltdown triggers &amp; med trend detection</text>
+      <text x="874" y="666" font-size="10" fill="#334155">• <tspan font-weight="700" fill="#0f2942">Quality Targets:</tspan> Factuality &gt; 90% · Hallucination &lt; 5%</text>
+      <rect x="874" y="684" width="316" height="44" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
+      <text x="1032" y="702" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f2942">Labelled Draft + Evidence Citations + Uncertainty Note</text>
+      <text x="1032" y="718" text-anchor="middle" font-size="9.2" fill="#475569">Saves clinicians 30–40% (~15 min) of intake prep per patient</text>
+    </g>
+
+    <!-- 3D: IMMUTABLE AI SAFETY FIREWALL (HITL) -->
+    <g filter="url(#softShadow)">
+      <rect x="860" y="756" width="344" height="248" rx="10" fill="#fef2f2" stroke="#b91c1c" stroke-width="2.2"/>
+      <rect x="860" y="756" width="344" height="34" rx="10" fill="#b91c1c"/>
+      <rect x="860" y="774" width="344" height="16" fill="#b91c1c"/>
+      <text x="1032" y="778" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">IMMUTABLE AI SAFETY FIREWALL (HITL GATE)</text>
+
+      <rect x="876" y="804" width="312" height="48" rx="7" fill="#ffffff" stroke="#fecaca"/>
+      <text x="888" y="823" font-size="10.2" font-weight="700" fill="#991b1b">✕ Zero Autonomous Clinical Authority</text>
+      <text x="888" y="839" font-size="9.5" fill="#475569">AI CANNOT diagnose ASD, prescribe meds, or close cases.</text>
+
+      <rect x="876" y="862" width="312" height="58" rx="7" fill="#ffffff" stroke="#fecaca"/>
+      <text x="888" y="881" font-size="10.2" font-weight="700" fill="#0f2942">✓ Mandatory Human Clinician Sign-Off</text>
+      <text x="888" y="897" font-size="9.5" fill="#475569">Every screening triage, care plan &amp; therapy draft requires</text>
+      <text x="888" y="910" font-size="9.5" fill="#475569">named MD / Therapist review before reaching caregivers.</text>
+
+      <rect x="876" y="930" width="312" height="58" rx="7" fill="#ffffff" stroke="#fecaca"/>
+      <text x="888" y="949" font-size="10.2" font-weight="700" fill="#0f2942">✓ Legal Classification &amp; Telemetry</text>
+      <text x="888" y="965" font-size="9.5" fill="#475569">Clinical Decision Support Tool · Logs model version,</text>
+      <text x="888" y="978" font-size="9.5" fill="#475569">prompt hash, citation IDs &amp; clinician override rate.</text>
+    </g>
+
+    <!-- =================================================================== -->
+    <!-- TIER 4: CLINICAL DATA, VECTOR DB, DE-IDENTIFICATION & AUDIT LEDGER  -->
+    <!-- =================================================================== -->
+
+    <!-- 4A: PostgreSQL Clinical Store -->
+    <g filter="url(#softShadow)">
+      <rect x="1280" y="136" width="320" height="248" rx="10" fill="#ffffff" stroke="#0f2942" stroke-width="1.6"/>
+      <rect x="1280" y="136" width="320" height="30" rx="10" fill="#0f2942"/>
+      <rect x="1280" y="152" width="320" height="14" fill="#0f2942"/>
+      <text x="1294" y="156" font-size="11.5" font-weight="700" fill="#ffffff">PostgreSQL Store (AES-256 at Rest)</text>
+      <text x="1294" y="186" font-size="10.2" font-weight="600" fill="#0f2942">• Child Longitudinal Profile</text>
+      <text x="1304" y="201" font-size="9.5" fill="#475569">Developmental history, screening scores, episodes</text>
+      <text x="1294" y="224" font-size="10.2" font-weight="600" fill="#0f2942">• Shared Care Plans &amp; Referrals</text>
+      <text x="1304" y="239" font-size="9.5" fill="#475569">MD goals, therapist plans, rehab hand-offs</text>
+      <text x="1294" y="262" font-size="10.2" font-weight="600" fill="#0f2942">• Daily Execution &amp; Behavioral Logs</text>
+      <text x="1304" y="277" font-size="9.5" fill="#475569">Home tasks, meltdowns, classroom observations</text>
+      <text x="1294" y="300" font-size="10.2" font-weight="600" fill="#0f2942">• Prescriptions &amp; Dispensing Records</text>
+      <text x="1304" y="315" font-size="9.5" fill="#475569">Active Rx, adherence logs, stock/dose flags</text>
+      <text x="1294" y="338" font-size="10.2" font-weight="600" fill="#0f2942">• Aid Campaigns &amp; Consent Tickets</text>
+      <text x="1304" y="353" font-size="9.5" fill="#475569">OTP consent scopes &amp; restricted donor funds</text>
+    </g>
+
+    <!-- 4B: Clinical Vector Store -->
+    <g filter="url(#softShadow)">
+      <rect x="1280" y="400" width="320" height="168" rx="10" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.6"/>
+      <rect x="1280" y="400" width="320" height="30" rx="10" fill="#eff6ff"/>
+      <rect x="1280" y="416" width="320" height="14" fill="#eff6ff"/>
+      <text x="1294" y="420" font-size="11.5" font-weight="700" fill="#1d4ed8">Clinical Vector DB (ChromaDB / Pinecone)</text>
+      <text x="1294" y="448" font-size="10" fill="#334155">• DSM-5 &amp; ICD-11 ASD Diagnostic Criteria</text>
+      <text x="1294" y="468" font-size="10" fill="#334155">• Evidence-Based ABA, Speech &amp; OT Guidelines</text>
+      <text x="1294" y="488" font-size="10" fill="#334155">• Pediatric Developmental Milestone Library</text>
+      <text x="1294" y="508" font-size="10" fill="#334155">• Verified Protocol IDs for Mandatory Citations</text>
+      <rect x="1294" y="524" width="292" height="30" rx="5" fill="#f8fafc" stroke="#e2e8f0"/>
+      <text x="1440" y="543" text-anchor="middle" font-size="9.5" font-weight="600" fill="#0f2942">Read-Only Grounded Corpus · Zero Patient PHI</text>
+    </g>
+
+    <!-- 4C: HIPAA De-Identification Engine -->
+    <g filter="url(#softShadow)">
+      <rect x="1280" y="584" width="320" height="196" rx="10" fill="#ffffff" stroke="#334155" stroke-width="1.6"/>
+      <rect x="1280" y="584" width="320" height="30" rx="10" fill="#334155"/>
+      <rect x="1280" y="600" width="320" height="14" fill="#334155"/>
+      <text x="1294" y="604" font-size="11.5" font-weight="700" fill="#ffffff">HIPAA De-Identification &amp; Cohort Engine</text>
+      <text x="1294" y="634" font-size="10.2" font-weight="600" fill="#0f2942">• 18 HIPAA Identifier Stripping</text>
+      <text x="1304" y="649" font-size="9.5" fill="#475569">Hashes names, DOB, CNIC, phone &amp; address</text>
+      <text x="1294" y="672" font-size="10.2" font-weight="600" fill="#0f2942">• Pseudonymized Donor Impact View</text>
+      <text x="1304" y="687" font-size="9.5" fill="#475569">Outputs e.g. "#ASD-982: 12 sessions done"</text>
+      <text x="1294" y="710" font-size="10.2" font-weight="600" fill="#0f2942">• IRB &amp; Steward Gated Research Sets</text>
+      <text x="1304" y="725" font-size="9.5" fill="#475569">Controlled cohorts under executed DUA</text>
+      <rect x="1294" y="742" width="292" height="24" rx="5" fill="#f1f5f9"/>
+      <text x="1440" y="758" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f2942">Patient PHI NEVER Fed to Public LLM Training</text>
+    </g>
+
+    <!-- 4D: Immutable Audit Ledger -->
+    <g filter="url(#softShadow)">
+      <rect x="1280" y="796" width="320" height="208" rx="10" fill="#ffffff" stroke="#0f2942" stroke-width="1.6"/>
+      <rect x="1280" y="796" width="320" height="30" rx="10" fill="#0f2942"/>
+      <rect x="1280" y="812" width="320" height="14" fill="#0f2942"/>
+      <text x="1294" y="816" font-size="11.5" font-weight="700" fill="#ffffff">Immutable Append-Only Audit Ledger</text>
+      <text x="1294" y="846" font-size="10" fill="#334155">• <tspan font-weight="700" fill="#0f2942">Every PHI Read/Write:</tspan> Actor ID, Role, Timestamp</text>
+      <text x="1294" y="868" font-size="10" fill="#334155">• <tspan font-weight="700" fill="#0f2942">Every AI Invocation:</tspan> Model Version, Input Hash</text>
+      <text x="1294" y="890" font-size="10" fill="#334155">• <tspan font-weight="700" fill="#0f2942">Every HITL Sign-Off:</tspan> Approver &amp; Approval State</text>
+      <text x="1294" y="912" font-size="10" fill="#334155">• <tspan font-weight="700" fill="#0f2942">Every Research Export:</tspan> Ethics &amp; Steward Ticket</text>
+      <text x="1294" y="934" font-size="10" fill="#334155">• <tspan font-weight="700" fill="#0f2942">Every Consent Change:</tspan> OTP Grant / Revocation</text>
+      <rect x="1294" y="952" width="292" height="38" rx="6" fill="#eff6ff" stroke="#bfdbfe"/>
+      <text x="1440" y="968" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1d4ed8">Tamper-Evident Regulatory &amp; Clinical</text>
+      <text x="1440" y="982" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1d4ed8">Accountability Trail</text>
+    </g>
+
+    <!-- =================================================================== -->
+    <!-- END-TO-END ROUTING ARROWS ACROSS TIERS (IN THE 44px GUTTERS)        -->
+    <!-- =================================================================== -->
+
+    <!-- Tier 1 -> Tier 2 (Stakeholders to Client & API Layer) -->
+    <!-- Direct Care 1-4 (Blue) -->
+    <path d="M436 173 L498 173" fill="none" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#arr-blue)" marker-start="url(#arr-blue)"/>
+    <path d="M436 261 L498 261" fill="none" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#arr-blue)" marker-start="url(#arr-blue)"/>
+    <path d="M436 349 L498 349" fill="none" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#arr-blue)" marker-start="url(#arr-blue)"/>
+    <path d="M436 437 L498 437" fill="none" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#arr-blue)" marker-start="url(#arr-blue)"/>
+    <!-- Support/Ops/Governance/Research/Donor 5-10 (Slate) -->
+    <path d="M436 525 L498 525" fill="none" stroke="#475569" stroke-width="1.7" marker-end="url(#arr-slate)" marker-start="url(#arr-slate)"/>
+    <path d="M436 613 L498 613" fill="none" stroke="#475569" stroke-width="1.7" marker-end="url(#arr-slate)" marker-start="url(#arr-slate)"/>
+    <path d="M436 701 L498 701" fill="none" stroke="#475569" stroke-width="1.7" marker-end="url(#arr-slate)" marker-start="url(#arr-slate)"/>
+    <path d="M436 789 L498 789" fill="none" stroke="#475569" stroke-width="1.7" marker-end="url(#arr-slate)" marker-start="url(#arr-slate)"/>
+    <path d="M436 877 L498 877" fill="none" stroke="#475569" stroke-width="1.7" marker-end="url(#arr-slate)" marker-start="url(#arr-slate)"/>
+    <path d="M436 965 L498 965" fill="none" stroke="#475569" stroke-width="1.7" marker-end="url(#arr-slate)" marker-start="url(#arr-slate)"/>
+
+    <!-- Vertical Spine in Tier 1-2 Gutter to link all 10 into Gateway -->
+    <line x1="470" y1="173" x2="470" y2="965" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="3 3"/>
+
+    <!-- Tier 2 -> Tier 3 Connections (Gutter x=786..860) -->
+    <!-- Client/Gateway -> BPMN Orchestrator -->
+    <path d="M786 248 L852 248" fill="none" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arr-blue)" marker-start="url(#arr-blue)"/>
+    <rect x="789" y="226" width="60" height="16" rx="4" fill="#ffffff" stroke="#bfdbfe"/>
+    <text x="819" y="237" text-anchor="middle" font-size="8.2" font-weight="700" fill="#1d4ed8">Authorized</text>
+
+    <!-- Gateway/Consent -> Tier 1 & Tier 2 AI -->
+    <path d="M786 449 L852 449" fill="none" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arr-blue)"/>
+    <path d="M786 639 L852 639" fill="none" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arr-blue)"/>
+
+    <!-- HITL Sign-Off Return Path from Firewall (3D) back to Tier 2 Alerts/Clients -->
+    <path d="M856 870 L792 870" fill="none" stroke="#b91c1c" stroke-width="2.2" marker-end="url(#arr-red)"/>
+    <rect x="789" y="846" width="60" height="18" rx="4" fill="#fef2f2" stroke="#fca5a5"/>
+    <text x="819" y="858" text-anchor="middle" font-size="8.2" font-weight="700" fill="#b91c1c">HITL Gate</text>
+
+    <!-- Tier 3 Internal Vertical Flow: BPMN -> Tier 1/2 AI -> HITL Gate -->
+    <path d="M1032 360 L1032 372" fill="none" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+    <path d="M1032 522 L1032 534" fill="none" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+    <path d="M1032 740 L1032 752" fill="none" stroke="#b91c1c" stroke-width="2" marker-end="url(#arr-red)"/>
+
+    <!-- Tier 3 -> Tier 4 Connections (Gutter x=1204..1280) -->
+    <!-- BPMN -> PostgreSQL Store -->
+    <path d="M1204 248 L1272 248" fill="none" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arr-blue)" marker-start="url(#arr-blue)"/>
+    <rect x="1208" y="226" width="60" height="16" rx="4" fill="#ffffff" stroke="#bfdbfe"/>
+    <text x="1238" y="237" text-anchor="middle" font-size="8.2" font-weight="700" fill="#1d4ed8">Care Data</text>
+
+    <!-- RAG Engine <-> Vector DB -->
+    <path d="M1204 590 L1242 590 L1242 484 L1272 484" fill="none" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arr-blue)" marker-start="url(#arr-blue)"/>
+    <rect x="1210" y="518" width="58" height="16" rx="4" fill="#ffffff" stroke="#bfdbfe"/>
+    <text x="1239" y="529" text-anchor="middle" font-size="8.2" font-weight="700" fill="#1d4ed8">RAG Cite</text>
+
+    <!-- PostgreSQL -> HIPAA De-ID Pipeline (Clean Right Rail, Bypassing Vector DB) -->
+    <path d="M1600 320 L1608 320 L1608 680 L1602 680" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+
+    <!-- BPMN 7.6/7.7 -> De-ID Engine -->
+    <path d="M1204 682 L1272 682" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr-slate)" marker-start="url(#arr-slate)"/>
+    <rect x="1208" y="660" width="60" height="16" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="1238" y="671" text-anchor="middle" font-size="8.2" font-weight="700" fill="#475569">Zero-PHI</text>
+
+    <!-- HITL Gate -> Immutable Audit Ledger -->
+    <path d="M1204 900 L1272 900" fill="none" stroke="#b91c1c" stroke-width="2" marker-end="url(#arr-red)"/>
+    <rect x="1208" y="878" width="60" height="16" rx="4" fill="#fef2f2" stroke="#fca5a5"/>
+    <text x="1238" y="889" text-anchor="middle" font-size="8.2" font-weight="700" fill="#b91c1c">Audit Log</text>
+
+    <!-- Bottom Legend Strip -->
+    <rect x="24" y="1038" width="1592" height="30" rx="7" fill="#f8fafc" stroke="#e2e8f0"/>
+    <circle cx="52" cy="1053" r="5" fill="#1d4ed8"/>
+    <text x="64" y="1057" font-size="10.5" fill="#334155">Direct Clinical Care Flow (TLS 1.3 + OTP Consent)</text>
+    <circle cx="380" cy="1053" r="5" fill="#475569"/>
+    <text x="392" y="1057" font-size="10.5" fill="#334155">Operations, Governance, De-Identified Research &amp; Donor Flow</text>
+    <circle cx="805" cy="1053" r="5" fill="#b91c1c"/>
+    <text x="817" y="1057" font-size="10.5" font-weight="700" fill="#991b1b">Immutable HITL Safety Firewall (No Autonomous Diagnosis or Prescribing)</text>
+    <text x="1310" y="1057" font-size="10" font-weight="600" fill="#0f2942">Click any stakeholder row to highlight</text>
+  </svg>

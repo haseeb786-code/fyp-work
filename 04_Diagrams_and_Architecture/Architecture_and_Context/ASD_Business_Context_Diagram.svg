@@ -1,0 +1,323 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg style="font-family:Segoe UI, Arial, sans-serif; width:100vw; height:100vh;" viewBox="0 0 1440 940" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <filter id="cardShadow" x="-8%" y="-8%" width="116%" height="122%">
+        <feDropShadow dx="0" dy="3" stdDeviation="6" flood-color="#0f2942" flood-opacity="0.06"/>
+      </filter>
+      <filter id="hubShadow" x="-8%" y="-8%" width="116%" height="122%">
+        <feDropShadow dx="0" dy="8" stdDeviation="16" flood-color="#0f2942" flood-opacity="0.14"/>
+      </filter>
+
+      <marker id="arr-primary" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M0 1.5 L9 5 L0 8.5z" fill="#1d4ed8"/>
+      </marker>
+      <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M0 1.5 L9 5 L0 8.5z" fill="#475569"/>
+      </marker>
+    </defs>
+
+    <!-- Pure Clean Canvas -->
+    <rect width="1440" height="940" fill="#ffffff"/>
+
+    <!-- Subtle Architectural Orbital Ring -->
+    <ellipse cx="720" cy="470" rx="485" ry="318" fill="none" stroke="#e2e8f0" stroke-width="1.5" stroke-dasharray="5 6"/>
+
+    <!-- Minimal Header -->
+    <text x="720" y="32" text-anchor="middle" font-size="17.5" font-weight="700" fill="#0f2942" letter-spacing="0.4">BUSINESS CONTEXT DIAGRAM — AI-ASSISTED ASD CARE &amp; MANAGEMENT PLATFORM</text>
+    <text x="720" y="50" text-anchor="middle" font-size="11.5" fill="#64748b">Stakeholder Roles, Features &amp; System Boundary · FYP 36 (CUST)</text>
+
+    <!-- =================================================================== -->
+    <!-- BIDIRECTIONAL FLOW LINES & LABELS                                   -->
+    <!-- =================================================================== -->
+
+    <!-- 1. Parents (Top-Left) -->
+    <g class="flow" data-id="parents">
+      <line x1="390" y1="200" x2="555" y2="360" stroke="#1d4ed8" stroke-width="1.8" marker-start="url(#arr-primary)" marker-end="url(#arr-primary)"/>
+      <rect x="398" y="266" width="148" height="24" rx="12" fill="#ffffff" stroke="#bfdbfe"/>
+      <text x="472" y="282" text-anchor="middle" font-size="10" font-weight="600" fill="#1e40af">Intake &amp; Logs ⇄ Care Plan</text>
+    </g>
+
+    <!-- 2. Physician (Top-Center) -->
+    <g class="flow" data-id="physician">
+      <line x1="720" y1="188" x2="720" y2="338" stroke="#1d4ed8" stroke-width="1.8" marker-start="url(#arr-primary)" marker-end="url(#arr-primary)"/>
+      <rect x="635" y="248" width="170" height="24" rx="12" fill="#ffffff" stroke="#bfdbfe"/>
+      <text x="720" y="264" text-anchor="middle" font-size="10" font-weight="600" fill="#1e40af">AI Summary ⇄ Diagnosis &amp; Rx</text>
+    </g>
+
+    <!-- 3. Therapist (Top-Right) -->
+    <g class="flow" data-id="therapist">
+      <line x1="1050" y1="200" x2="885" y2="360" stroke="#1d4ed8" stroke-width="1.8" marker-start="url(#arr-primary)" marker-end="url(#arr-primary)"/>
+      <rect x="893" y="266" width="148" height="24" rx="12" fill="#ffffff" stroke="#bfdbfe"/>
+      <text x="967" y="282" text-anchor="middle" font-size="10" font-weight="600" fill="#1e40af">AI Options ⇄ Therapy Plan</text>
+    </g>
+
+    <!-- 4. Pharmacist (Upper-Right) -->
+    <g class="flow" data-id="pharmacist">
+      <line x1="1152" y1="348" x2="904" y2="424" stroke="#1d4ed8" stroke-width="1.8" marker-start="url(#arr-primary)" marker-end="url(#arr-primary)"/>
+      <rect x="960" y="373" width="136" height="24" rx="12" fill="#ffffff" stroke="#bfdbfe"/>
+      <text x="1028" y="389" text-anchor="middle" font-size="10" font-weight="600" fill="#1e40af">Rx Order ⇄ Dispensing</text>
+    </g>
+
+    <!-- 5. Partner Practices (Lower-Right) -->
+    <g class="flow" data-id="partners">
+      <line x1="1152" y1="564" x2="904" y2="510" stroke="#475569" stroke-width="1.8" marker-start="url(#arr-slate)" marker-end="url(#arr-slate)"/>
+      <rect x="960" y="524" width="136" height="24" rx="12" fill="#ffffff" stroke="#cbd5e1"/>
+      <text x="1028" y="540" text-anchor="middle" font-size="10" font-weight="600" fill="#334155">Referrals ⇄ Outcomes</text>
+    </g>
+
+    <!-- 6. Donor / NGO (Bottom-Right) -->
+    <g class="flow" data-id="donor">
+      <line x1="1050" y1="720" x2="885" y2="582" stroke="#475569" stroke-width="1.8" marker-start="url(#arr-slate)" marker-end="url(#arr-slate)"/>
+      <rect x="898" y="639" width="138" height="24" rx="12" fill="#ffffff" stroke="#cbd5e1"/>
+      <text x="967" y="655" text-anchor="middle" font-size="10" font-weight="600" fill="#334155">Funding ⇄ Impact Data</text>
+    </g>
+
+    <!-- 7. Researchers (Bottom-Center) -->
+    <g class="flow" data-id="researcher">
+      <line x1="720" y1="738" x2="720" y2="588" stroke="#475569" stroke-width="1.8" marker-start="url(#arr-slate)" marker-end="url(#arr-slate)"/>
+      <rect x="635" y="650" width="170" height="24" rx="12" fill="#ffffff" stroke="#cbd5e1"/>
+      <text x="720" y="666" text-anchor="middle" font-size="10" font-weight="600" fill="#334155">IRB Protocol ⇄ De-ID Cohort</text>
+    </g>
+
+    <!-- 8. Ethics & Data Steward (Bottom-Left) -->
+    <g class="flow" data-id="ethics">
+      <line x1="390" y1="720" x2="555" y2="582" stroke="#475569" stroke-width="1.8" marker-start="url(#arr-slate)" marker-end="url(#arr-slate)"/>
+      <rect x="401" y="639" width="142" height="24" rx="12" fill="#ffffff" stroke="#cbd5e1"/>
+      <text x="472" y="655" text-anchor="middle" font-size="10" font-weight="600" fill="#334155">Audits ⇄ Release Gate</text>
+    </g>
+
+    <!-- 9. Community & Schools (Lower-Left) -->
+    <g class="flow" data-id="community">
+      <line x1="288" y1="564" x2="536" y2="510" stroke="#475569" stroke-width="1.8" marker-start="url(#arr-slate)" marker-end="url(#arr-slate)"/>
+      <rect x="342" y="524" width="140" height="24" rx="12" fill="#ffffff" stroke="#cbd5e1"/>
+      <text x="412" y="540" text-anchor="middle" font-size="10" font-weight="600" fill="#334155">Observations ⇄ Referrals</text>
+    </g>
+
+    <!-- 10. Coordinator & Admin (Upper-Left) -->
+    <g class="flow" data-id="admin">
+      <line x1="288" y1="348" x2="536" y2="424" stroke="#475569" stroke-width="1.8" marker-start="url(#arr-slate)" marker-end="url(#arr-slate)"/>
+      <rect x="344" y="373" width="136" height="24" rx="12" fill="#ffffff" stroke="#cbd5e1"/>
+      <text x="412" y="389" text-anchor="middle" font-size="10" font-weight="600" fill="#334155">Queues ⇄ Governance</text>
+    </g>
+
+    <!-- =================================================================== -->
+    <!-- CENTRAL SYSTEM BOUNDARY                                             -->
+    <!-- =================================================================== -->
+    <g id="hub" filter="url(#hubShadow)">
+      <rect x="538" y="355" width="364" height="230" rx="20" fill="#ffffff" stroke="#0f2942" stroke-width="2.5"/>
+      <rect x="538" y="355" width="364" height="74" rx="20" fill="#0f2942"/>
+      <rect x="538" y="403" width="364" height="26" fill="#0f2942"/>
+
+      <!-- Subject of Care Badge -->
+      <rect x="618" y="341" width="204" height="24" rx="12" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+      <text x="720" y="357" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f2942">Subject of Care: Child with ASD</text>
+
+      <!-- Platform Emblem Logo -->
+      <circle cx="578" cy="396" r="18" fill="#1d4ed8"/>
+      <path d="M578 387 v18 M569 396 h18" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+      <circle cx="578" cy="396" r="13" fill="none" stroke="#93c5fd" stroke-width="1.2"/>
+
+      <text x="606" y="393" font-size="14" font-weight="700" fill="#ffffff">AI-Assisted ASD Care Platform</text>
+      <text x="606" y="411" font-size="10.5" fill="#cbd5e1">Central Care &amp; Coordination System</text>
+
+      <!-- 4 Core System Capabilities -->
+      <rect x="556" y="445" width="156" height="58" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+      <rect x="566" y="459" width="30" height="30" rx="8" fill="#eff6ff"/>
+      <path d="M575 468 h12 v14 h-12 z M578 473 h6 M578 477 h6" fill="none" stroke="#1d4ed8" stroke-width="1.7" stroke-linecap="round"/>
+      <text x="604" y="471" font-size="11" font-weight="700" fill="#0f2942">Shared Record</text>
+      <text x="604" y="486" font-size="9.5" fill="#64748b">Unified Care Plan</text>
+
+      <rect x="728" y="445" width="156" height="58" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+      <rect x="738" y="459" width="30" height="30" rx="8" fill="#eff6ff"/>
+      <circle cx="753" cy="474" r="6" fill="none" stroke="#1d4ed8" stroke-width="1.8"/>
+      <path d="M753 464 v4 M753 480 v4 M743 474 h4 M759 474 h4" stroke="#1d4ed8" stroke-width="1.8" stroke-linecap="round"/>
+      <text x="776" y="471" font-size="11" font-weight="700" fill="#0f2942">Two-Tier AI</text>
+      <text x="776" y="486" font-size="9.5" fill="#64748b">ML + Clinical RAG</text>
+
+      <rect x="556" y="513" width="156" height="58" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+      <rect x="566" y="527" width="30" height="30" rx="8" fill="#eff6ff"/>
+      <path d="M581 534 l7 3 v5 c0 4-3 7-7 9 c-4-2-7-5-7-9 v-5 z" fill="none" stroke="#1d4ed8" stroke-width="1.7"/>
+      <path d="M578 542 l2 2 l4-4" fill="none" stroke="#1d4ed8" stroke-width="1.7" stroke-linecap="round"/>
+      <text x="604" y="539" font-size="11" font-weight="700" fill="#0f2942">HITL Gate</text>
+      <text x="604" y="554" font-size="9.5" fill="#64748b">Clinician Sign-Off</text>
+
+      <rect x="728" y="513" width="156" height="58" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+      <rect x="738" y="527" width="30" height="30" rx="8" fill="#eff6ff"/>
+      <rect x="746" y="540" width="14" height="10" rx="2" fill="none" stroke="#1d4ed8" stroke-width="1.7"/>
+      <path d="M749 540 v-3 a4 4 0 0 1 8 0 v3" fill="none" stroke="#1d4ed8" stroke-width="1.7"/>
+      <text x="776" y="539" font-size="11" font-weight="700" fill="#0f2942">Zero-Trust</text>
+      <text x="776" y="554" font-size="9.5" fill="#64748b">OTP &amp; HIPAA De-ID</text>
+    </g>
+
+    <!-- =================================================================== -->
+    <!-- 10 STAKEHOLDER CARDS WITH ICONS + CONCISE ACTIONS & FEATURES        -->
+    <!-- =================================================================== -->
+
+    <!-- 1. PARENTS & CARETAKERS (Top-Left: x=205, y=78, w=248, h=122) -->
+    <g class="actor" data-id="parents" onclick="focusActor('parents')" filter="url(#cardShadow)">
+      <rect x="205" y="78" width="248" height="122" rx="12" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.8"/>
+      <rect x="217" y="90" width="44" height="44" rx="10" fill="#eff6ff"/>
+      <circle cx="234" cy="105" r="4.5" fill="#1d4ed8"/>
+      <path d="M226 122 c0-4.5 3.5-8 8-8 s8 3.5 8 8" fill="#1d4ed8"/>
+      <circle cx="248" cy="109" r="3.5" fill="#0f2942"/>
+      <path d="M242 122 c0-3.5 2.2-6 5.5-6 s5.5 2.5 5.5 6" fill="#0f2942"/>
+      <text x="271" y="107" font-size="12.5" font-weight="700" fill="#0f2942">Parents &amp; Caretakers</text>
+      <rect x="271" y="114" width="74" height="16" rx="8" fill="#eff6ff"/>
+      <text x="308" y="125.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1d4ed8">Mobile App</text>
+      <line x1="217" y1="141" x2="441" y2="141" stroke="#f1f5f9"/>
+      <text x="219" y="157" font-size="10.2" fill="#334155">• Register &amp; M-CHAT Screening</text>
+      <text x="219" y="173" font-size="10.2" fill="#334155">• Log Tasks, Meds &amp; Meltdowns</text>
+      <text x="219" y="189" font-size="10.2" fill="#334155">• OTP Consent &amp; Care Plan View</text>
+    </g>
+
+    <!-- 2. PHYSICIAN / SPECIALIST (Top-Center: x=596, y=66, w=248, h=122) -->
+    <g class="actor" data-id="physician" onclick="focusActor('physician')" filter="url(#cardShadow)">
+      <rect x="596" y="66" width="248" height="122" rx="12" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.8"/>
+      <rect x="608" y="78" width="44" height="44" rx="10" fill="#eff6ff"/>
+      <circle cx="630" cy="93" r="5.5" fill="none" stroke="#0f2942" stroke-width="2"/>
+      <path d="M621 113 c0-5 4-9 9-9 s9 4 9 9" fill="none" stroke="#0f2942" stroke-width="2" stroke-linecap="round"/>
+      <path d="M630 89 v8 M626 93 h8" stroke="#1d4ed8" stroke-width="2" stroke-linecap="round"/>
+      <text x="662" y="95" font-size="12.5" font-weight="700" fill="#0f2942">Physician / Specialist</text>
+      <rect x="662" y="102" width="88" height="16" rx="8" fill="#eff6ff"/>
+      <text x="706" y="113.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1d4ed8">Clinician Portal</text>
+      <line x1="608" y1="129" x2="832" y2="129" stroke="#f1f5f9"/>
+      <text x="610" y="145" font-size="10.2" fill="#334155">• Review AI Case Summaries (HITL)</text>
+      <text x="610" y="161" font-size="10.2" fill="#334155">• Diagnose &amp; Build Care Plans</text>
+      <text x="610" y="177" font-size="10.2" fill="#334155">• Prescribe Meds &amp; Track Alerts</text>
+    </g>
+
+    <!-- 3. THERAPIST / COUNSELOR (Top-Right: x=987, y=78, w=248, h=122) -->
+    <g class="actor" data-id="therapist" onclick="focusActor('therapist')" filter="url(#cardShadow)">
+      <rect x="987" y="78" width="248" height="122" rx="12" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.8"/>
+      <rect x="999" y="90" width="44" height="44" rx="10" fill="#eff6ff"/>
+      <path d="M1010 103 h22 a3.5 3.5 0 0 1 3.5 3.5 v10 a3.5 3.5 0 0 1-3.5 3.5 h-13 l-5 4 v-4 h-4 a3.5 3.5 0 0 1-3.5-3.5 v-10 a3.5 3.5 0 0 1 3.5-3.5 z" fill="none" stroke="#1d4ed8" stroke-width="2"/>
+      <circle cx="1016" cy="111.5" r="1.7" fill="#0f2942"/>
+      <circle cx="1021" cy="111.5" r="1.7" fill="#0f2942"/>
+      <circle cx="1026" cy="111.5" r="1.7" fill="#0f2942"/>
+      <text x="1053" y="107" font-size="12.5" font-weight="700" fill="#0f2942">Therapist / Counselor</text>
+      <rect x="1053" y="114" width="88" height="16" rx="8" fill="#eff6ff"/>
+      <text x="1097" y="125.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1d4ed8">Clinician Portal</text>
+      <line x1="999" y1="141" x2="1223" y2="141" stroke="#f1f5f9"/>
+      <text x="1001" y="157" font-size="10.2" fill="#334155">• Approve ABA &amp; Speech Plans</text>
+      <text x="1001" y="173" font-size="10.2" fill="#334155">• Assign Home Skill Exercises</text>
+      <text x="1001" y="189" font-size="10.2" fill="#334155">• Track Sessions &amp; Escalations</text>
+    </g>
+
+    <!-- 4. PHARMACIST (Upper-Right: x=1152, y=278, w=248, h=122) -->
+    <g class="actor" data-id="pharmacist" onclick="focusActor('pharmacist')" filter="url(#cardShadow)">
+      <rect x="1152" y="278" width="248" height="122" rx="12" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.8"/>
+      <rect x="1164" y="290" width="44" height="44" rx="10" fill="#eff6ff"/>
+      <rect x="1178" y="303" width="16" height="22" rx="2.5" fill="none" stroke="#0f2942" stroke-width="1.9"/>
+      <rect x="1181" y="299" width="10" height="4" rx="1" fill="#1d4ed8"/>
+      <path d="M1186 309 v9 M1181.5 313.5 h9" stroke="#1d4ed8" stroke-width="2" stroke-linecap="round"/>
+      <text x="1218" y="307" font-size="12.5" font-weight="700" fill="#0f2942">Pharmacist</text>
+      <rect x="1218" y="314" width="84" height="16" rx="8" fill="#eff6ff"/>
+      <text x="1260" y="325.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1d4ed8">Pharmacy View</text>
+      <line x1="1164" y1="341" x2="1388" y2="341" stroke="#f1f5f9"/>
+      <text x="1166" y="357" font-size="10.2" fill="#334155">• View Active Prescriptions</text>
+      <text x="1166" y="373" font-size="10.2" fill="#334155">• Log Dispensed Medications</text>
+      <text x="1166" y="389" font-size="10.2" fill="#334155">• Flag Dose &amp; Stock Issues</text>
+    </g>
+
+    <!-- 5. PARTNER PRACTICES (Lower-Right: x=1152, y=510, w=248, h=122) -->
+    <g class="actor" data-id="partners" onclick="focusActor('partners')" filter="url(#cardShadow)">
+      <rect x="1152" y="510" width="248" height="122" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8"/>
+      <rect x="1164" y="522" width="44" height="44" rx="10" fill="#f1f5f9"/>
+      <rect x="1175" y="534" width="22" height="20" rx="2" fill="none" stroke="#0f2942" stroke-width="1.9"/>
+      <path d="M1186 539 v9 M1181.5 543.5 h9" stroke="#1d4ed8" stroke-width="2" stroke-linecap="round"/>
+      <line x1="1172" y1="554" x2="1200" y2="554" stroke="#0f2942" stroke-width="1.9" stroke-linecap="round"/>
+      <text x="1218" y="539" font-size="12.5" font-weight="700" fill="#0f2942">Partner Practices</text>
+      <rect x="1218" y="546" width="96" height="16" rx="8" fill="#f1f5f9"/>
+      <text x="1266" y="557.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">Rehab &amp; Special Ed</text>
+      <line x1="1164" y1="573" x2="1388" y2="573" stroke="#f1f5f9"/>
+      <text x="1166" y="589" font-size="10.2" fill="#334155">• Receive Onward Referrals</text>
+      <text x="1166" y="605" font-size="10.2" fill="#334155">• Align Shared Rehab Goals</text>
+      <text x="1166" y="621" font-size="10.2" fill="#334155">• Report Session Outcomes</text>
+    </g>
+
+    <!-- 6. DONOR / NGO SPONSOR (Bottom-Right: x=987, y=720, w=248, h=122) -->
+    <g class="actor" data-id="donor" onclick="focusActor('donor')" filter="url(#cardShadow)">
+      <rect x="987" y="720" width="248" height="122" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8"/>
+      <rect x="999" y="732" width="44" height="44" rx="10" fill="#f1f5f9"/>
+      <path d="M1021 765 c-7-4.8-11-9-11-14 a5.5 5.5 0 0 1 11-1.7 a5.5 5.5 0 0 1 11 1.7 c0 5-4 9.2-11 14 z" fill="none" stroke="#1d4ed8" stroke-width="2"/>
+      <path d="M1021 750 v7 M1017.5 753.5 h7" stroke="#0f2942" stroke-width="1.8" stroke-linecap="round"/>
+      <text x="1053" y="749" font-size="12.5" font-weight="700" fill="#0f2942">Donor / NGO Sponsor</text>
+      <rect x="1053" y="756" width="80" height="16" rx="8" fill="#f1f5f9"/>
+      <text x="1093" y="767.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">Impact Portal</text>
+      <line x1="999" y1="783" x2="1223" y2="783" stroke="#f1f5f9"/>
+      <text x="1001" y="799" font-size="10.2" fill="#334155">• Browse Verified Campaigns</text>
+      <text x="1001" y="815" font-size="10.2" fill="#334155">• Sponsor Therapy Sessions</text>
+      <text x="1001" y="831" font-size="10.2" fill="#334155">• Track Anonymous Impact</text>
+    </g>
+
+    <!-- 7. RESEARCHERS (Bottom-Center: x=596, y=738, w=248, h=122) -->
+    <g class="actor" data-id="researcher" onclick="focusActor('researcher')" filter="url(#cardShadow)">
+      <rect x="596" y="738" width="248" height="122" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8"/>
+      <rect x="608" y="750" width="44" height="44" rx="10" fill="#f1f5f9"/>
+      <rect x="619" y="774" width="4.5" height="9" rx="1" fill="#0f2942"/>
+      <rect x="627" y="767" width="4.5" height="16" rx="1" fill="#1d4ed8"/>
+      <rect x="635" y="761" width="4.5" height="22" rx="1" fill="#0f2942"/>
+      <line x1="616" y1="784" x2="643" y2="784" stroke="#475569" stroke-width="1.6" stroke-linecap="round"/>
+      <text x="662" y="767" font-size="12.5" font-weight="700" fill="#0f2942">Researchers</text>
+      <rect x="662" y="774" width="90" height="16" rx="8" fill="#f1f5f9"/>
+      <text x="707" y="785.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">Research Portal</text>
+      <line x1="608" y1="801" x2="832" y2="801" stroke="#f1f5f9"/>
+      <text x="610" y="817" font-size="10.2" fill="#334155">• Submit IRB Study Protocols</text>
+      <text x="610" y="833" font-size="10.2" fill="#334155">• Query 18-ID Stripped Cohorts</text>
+      <text x="610" y="849" font-size="10.2" fill="#334155">• Analyze Outcome &amp; AI Trends</text>
+    </g>
+
+    <!-- 8. ETHICS & DATA STEWARD (Bottom-Left: x=205, y=720, w=248, h=122) -->
+    <g class="actor" data-id="ethics" onclick="focusActor('ethics')" filter="url(#cardShadow)">
+      <rect x="205" y="720" width="248" height="122" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8"/>
+      <rect x="217" y="732" width="44" height="44" rx="10" fill="#f1f5f9"/>
+      <path d="M239 742 l9.5 4 v6.5 c0 5.5-4 10-9.5 12 c-5.5-2-9.5-6.5-9.5-12 v-6.5 z" fill="none" stroke="#0f2942" stroke-width="2"/>
+      <path d="M235 753.5 l3 3 l5.5-6" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="271" y="749" font-size="12.5" font-weight="700" fill="#0f2942">Ethics &amp; Data Steward</text>
+      <rect x="271" y="756" width="74" height="16" rx="8" fill="#f1f5f9"/>
+      <text x="308" y="767.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">Governance</text>
+      <line x1="217" y1="783" x2="441" y2="783" stroke="#f1f5f9"/>
+      <text x="219" y="799" font-size="10.2" fill="#334155">• Review IRB &amp; Consent Basis</text>
+      <text x="219" y="815" font-size="10.2" fill="#334155">• Approve De-Identified Exports</text>
+      <text x="219" y="831" font-size="10.2" fill="#334155">• Audit AI &amp; HIPAA Compliance</text>
+    </g>
+
+    <!-- 9. COMMUNITY & SCHOOLS (Lower-Left: x=40, y=510, w=248, h=122) -->
+    <g class="actor" data-id="community" onclick="focusActor('community')" filter="url(#cardShadow)">
+      <rect x="40" y="510" width="248" height="122" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8"/>
+      <rect x="52" y="522" width="44" height="44" rx="10" fill="#f1f5f9"/>
+      <circle cx="68" cy="540" r="4" fill="#0f2942"/>
+      <circle cx="80" cy="540" r="4" fill="#1d4ed8"/>
+      <path d="M61 554 c0-4 3-6.5 7-6.5 s7 2.5 7 6.5 M73 554 c0-4 3-6.5 7-6.5 s7 2.5 7 6.5" fill="none" stroke="#0f2942" stroke-width="1.8" stroke-linecap="round"/>
+      <text x="106" y="539" font-size="12.5" font-weight="700" fill="#0f2942">Community &amp; Schools</text>
+      <rect x="106" y="546" width="102" height="16" rx="8" fill="#f1f5f9"/>
+      <text x="157" y="557.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">Montessori &amp; Peers</text>
+      <line x1="52" y1="573" x2="276" y2="573" stroke="#f1f5f9"/>
+      <text x="54" y="589" font-size="10.2" fill="#334155">• Refer Early Screening Cases</text>
+      <text x="54" y="605" font-size="10.2" fill="#334155">• Share Classroom Observations</text>
+      <text x="54" y="621" font-size="10.2" fill="#334155">• Access Role-Safe Guidance</text>
+    </g>
+
+    <!-- 10. COORDINATOR & ADMIN (Upper-Left: x=40, y=278, w=248, h=122) -->
+    <g class="actor" data-id="admin" onclick="focusActor('admin')" filter="url(#cardShadow)">
+      <rect x="40" y="278" width="248" height="122" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8"/>
+      <rect x="52" y="290" width="44" height="44" rx="10" fill="#f1f5f9"/>
+      <circle cx="74" cy="312" r="6" fill="none" stroke="#0f2942" stroke-width="2"/>
+      <path d="M74 301 v3.5 M74 319.5 v3.5 M63 312 h3.5 M81.5 312 h3.5 M66.5 304.5 l2.5 2.5 M79 317 l2.5 2.5 M81.5 304.5 l-2.5 2.5 M69 317 l-2.5 2.5" stroke="#1d4ed8" stroke-width="2" stroke-linecap="round"/>
+      <text x="106" y="307" font-size="12.5" font-weight="700" fill="#0f2942">Coordinator &amp; Admin</text>
+      <rect x="106" y="314" width="80" height="16" rx="8" fill="#f1f5f9"/>
+      <text x="146" y="325.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">Admin Portal</text>
+      <line x1="52" y1="341" x2="276" y2="341" stroke="#f1f5f9"/>
+      <text x="54" y="357" font-size="10.2" fill="#334155">• Manage Intake &amp; Triage Queues</text>
+      <text x="54" y="373" font-size="10.2" fill="#334155">• Follow Up Missed-Care Alerts</text>
+      <text x="54" y="389" font-size="10.2" fill="#334155">• Enforce RBAC &amp; Aid Verification</text>
+    </g>
+
+    <!-- Minimal Footer Key -->
+    <line x1="40" y1="892" x2="1400" y2="892" stroke="#e2e8f0"/>
+    <circle cx="445" cy="914" r="5" fill="#1d4ed8"/>
+    <text x="457" y="918" font-size="11" fill="#334155">Direct Clinical Care Users</text>
+    <circle cx="650" cy="914" r="5" fill="#475569"/>
+    <text x="662" y="918" font-size="11" fill="#334155">Operations, Governance, Research &amp; Support</text>
+    <text x="970" y="918" font-size="11" font-weight="600" fill="#0f2942">· All AI outputs require Human Sign-Off</text>
+  </svg>

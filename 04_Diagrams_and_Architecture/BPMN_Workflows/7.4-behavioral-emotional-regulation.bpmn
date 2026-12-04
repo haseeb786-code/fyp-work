@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+  xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI"
+  xmlns:dc="http://www.omg.org/spec/DD/20100524/DC"
+  xmlns:di="http://www.omg.org/spec/DD/20100524/DI"
+  xmlns:zeebe="http://camunda.org/schema/zeebe/1.0"
+  xmlns:modeler="http://camunda.org/schema/modeler/1.0"
+  id="Defs_Behavioral"
+  targetNamespace="http://bpmn.io/schema/bpmn"
+  modeler:executionPlatform="Camunda Cloud"
+  modeler:executionPlatformVersion="8.10.0">
+  <bpmn:collaboration id="Collab_Behavioral">
+    <bpmn:participant id="Pool_PatBehav" name="Patient / Parent" processRef="Proc_PatBehav" />
+    <bpmn:participant id="Pool_AIBehav" name="AI Assistant" processRef="Proc_AIBehav" />
+    <bpmn:participant id="Pool_TherapBehav" name="Therapist / Counselor" processRef="Proc_TherapBehav" />
+    <bpmn:participant id="Pool_ExpertBehav" name="Clinical Expert" processRef="Proc_ExpertBehav" />
+    <bpmn:participant id="Pool_SysBehav" name="System" processRef="Proc_SysBehav" />
+    <bpmn:messageFlow id="MFB_01" sourceRef="Task_LogEvent" targetRef="MsgCatch_AIClassify" />
+    <bpmn:messageFlow id="MFB_02" sourceRef="Task_AIClassify" targetRef="MsgCatch_TherapReview" />
+    <bpmn:messageFlow id="MFB_03" sourceRef="Task_EscalateProtocol" targetRef="MsgCatch_ExpertAction" />
+    <bpmn:messageFlow id="MFB_04" sourceRef="Task_DetermineAction" targetRef="MsgCatch_SysRecord" />
+  </bpmn:collaboration>
+
+  <!-- Pool 1: Patient/Parent -->
+  <bpmn:process id="Proc_PatBehav" name="Patient / Parent" isExecutable="false">
+    <bpmn:startEvent id="Start_PatBehav" name="Behavioral / emotional event occurs">
+      <bpmn:outgoing>SFB_P01</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:task id="Task_LogEvent" name="Log event, trigger, emotion, context and selected coping strategy">
+      <bpmn:incoming>SFB_P01</bpmn:incoming>
+      <bpmn:outgoing>SFB_P02</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="End_PatBehav" name="Event logged">
+      <bpmn:incoming>SFB_P02</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="SFB_P01" sourceRef="Start_PatBehav" targetRef="Task_LogEvent" />
+    <bpmn:sequenceFlow id="SFB_P02" sourceRef="Task_LogEvent" targetRef="End_PatBehav" />
+  </bpmn:process>
+
+  <!-- Pool 2: AI Assistant -->
+  <bpmn:process id="Proc_AIBehav" name="AI Assistant" isExecutable="true">
+    <bpmn:startEvent id="MsgCatch_AIClassify" name="Receive: Event log">
+      <bpmn:outgoing>SFB_AI01</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="MsgDef_AIClassify" />
+    </bpmn:startEvent>
+    <bpmn:task id="Task_AIClassify" name="Classify non-diagnostic event metadata; detect repeated patterns; suggest approved coping resources">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="ai-classify-behavioral-event" retries="3" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>SFB_AI01</bpmn:incoming>
+      <bpmn:outgoing>SFB_AI02</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="End_AIBehav" name="Pattern analysis ready">
+      <bpmn:incoming>SFB_AI02</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="SFB_AI01" sourceRef="MsgCatch_AIClassify" targetRef="Task_AIClassify" />
+    <bpmn:sequenceFlow id="SFB_AI02" sourceRef="Task_AIClassify" targetRef="End_AIBehav" />
+  </bpmn:process>
+
+  <!-- Pool 3: Therapist/Counselor -->
+  <bpmn:process id="Proc_TherapBehav" name="Therapist / Counselor" isExecutable="false">
+    <bpmn:startEvent id="MsgCatch_TherapReview" name="Receive: AI pattern analysis">
+      <bpmn:outgoing>SFB_T01</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="MsgDef_TherapReview" />
+    </bpmn:startEvent>
+    <bpmn:task id="Task_ReviewPattern" name="Review pattern and contextual notes">
+      <bpmn:incoming>SFB_T01</bpmn:incoming>
+      <bpmn:outgoing>SFB_T02</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="GW_EscalationCriteria" name="Escalation criteria met?" default="SFB_EscalNo">
+      <bpmn:incoming>SFB_T02</bpmn:incoming>
+      <bpmn:outgoing>SFB_EscalYes</bpmn:outgoing>
+      <bpmn:outgoing>SFB_EscalNo</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="Task_EscalateProtocol" name="Initiate clinical/safety escalation protocol">
+      <bpmn:incoming>SFB_EscalYes</bpmn:incoming>
+      <bpmn:outgoing>SFB_T03</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Task_ContinueSkillPractice" name="Continue skill practice; document contextual notes">
+      <bpmn:incoming>SFB_EscalNo</bpmn:incoming>
+      <bpmn:outgoing>SFB_T04</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="End_TherapBehav_Skill" name="Skill practice recorded">
+      <bpmn:incoming>SFB_T04</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:endEvent id="End_TherapBehav_Escal" name="Escalation initiated">
+      <bpmn:incoming>SFB_T03</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="SFB_T01" sourceRef="MsgCatch_TherapReview" targetRef="Task_ReviewPattern" />
+    <bpmn:sequenceFlow id="SFB_T02" sourceRef="Task_ReviewPattern" targetRef="GW_EscalationCriteria" />
+    <bpmn:sequenceFlow id="SFB_EscalYes" name="Yes" sourceRef="GW_EscalationCriteria" targetRef="Task_EscalateProtocol"><bpmn:conditionExpression>=escalationCriteriaMet = true</bpmn:conditionExpression></bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="SFB_EscalNo" name="No" sourceRef="GW_EscalationCriteria" targetRef="Task_ContinueSkillPractice" />
+    <bpmn:sequenceFlow id="SFB_T03" sourceRef="Task_EscalateProtocol" targetRef="End_TherapBehav_Escal" />
+    <bpmn:sequenceFlow id="SFB_T04" sourceRef="Task_ContinueSkillPractice" targetRef="End_TherapBehav_Skill" />
+  </bpmn:process>
+
+  <!-- Pool 4: Clinical Expert -->
+  <bpmn:process id="Proc_ExpertBehav" name="Clinical Expert" isExecutable="false">
+    <bpmn:startEvent id="MsgCatch_ExpertAction" name="Receive: Escalation">
+      <bpmn:outgoing>SFB_E01</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="MsgDef_ExpertAction" />
+    </bpmn:startEvent>
+    <bpmn:task id="Task_DetermineAction" name="Review and determine clinical action required">
+      <bpmn:incoming>SFB_E01</bpmn:incoming>
+      <bpmn:outgoing>SFB_E02</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="End_ExpertBehav" name="Clinical action determined">
+      <bpmn:incoming>SFB_E02</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="SFB_E01" sourceRef="MsgCatch_ExpertAction" targetRef="Task_DetermineAction" />
+    <bpmn:sequenceFlow id="SFB_E02" sourceRef="Task_DetermineAction" targetRef="End_ExpertBehav" />
+  </bpmn:process>
+
+  <!-- Pool 5: System -->
+  <bpmn:process id="Proc_SysBehav" name="System" isExecutable="true">
+    <bpmn:startEvent id="MsgCatch_SysRecord" name="Receive: Clinical action decision">
+      <bpmn:outgoing>SFB_S01</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="MsgDef_SysRecord" />
+    </bpmn:startEvent>
+    <bpmn:task id="Task_RecordOutcome" name="Record outcome and link to care-plan goal">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="record-behavioral-outcome" retries="3" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>SFB_S01</bpmn:incoming>
+      <bpmn:outgoing>SFB_S02</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="End_SysBehav" name="Outcome recorded; care-plan goal updated">
+      <bpmn:incoming>SFB_S02</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="SFB_S01" sourceRef="MsgCatch_SysRecord" targetRef="Task_RecordOutcome" />
+    <bpmn:sequenceFlow id="SFB_S02" sourceRef="Task_RecordOutcome" targetRef="End_SysBehav" />
+  </bpmn:process>
+
+  <bpmndi:BPMNDiagram id="BPMNDiagram_Behavioral">
+    <bpmndi:BPMNPlane id="BPMNPlane_Behavioral" bpmnElement="Collab_Behavioral">
+      <bpmndi:BPMNShape id="SB_Pool_Pat" bpmnElement="Pool_PatBehav" isHorizontal="true"><dc:Bounds x="120" y="60" width="1200" height="120" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SB_Start_Pat" bpmnElement="Start_PatBehav"><dc:Bounds x="182" y="102" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SB_LogEvent" bpmnElement="Task_LogEvent"><dc:Bounds x="270" y="80" width="200" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SB_End_Pat" bpmnElement="End_PatBehav"><dc:Bounds x="522" y="102" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="EB_P01" bpmnElement="SFB_P01"><di:waypoint x="218" y="120" /><di:waypoint x="270" y="120" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="EB_P02" bpmnElement="SFB_P02"><di:waypoint x="470" y="120" /><di:waypoint x="522" y="120" /></bpmndi:BPMNEdge>
+
+      <bpmndi:BPMNShape id="SB_Pool_AI" bpmnElement="Pool_AIBehav" isHorizontal="true"><dc:Bounds x="120" y="200" width="1200" height="120" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SB_MsgCatch_AIClassify" bpmnElement="MsgCatch_AIClassify"><dc:Bounds x="352" y="242" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SB_AIClassify" bpmnElement="Task_AIClassify"><dc:Bounds x="440" y="220" width="220" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SB_End_AI" bpmnElement="End_AIBehav"><dc:Bounds x="712" y="242" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="EB_AI01" bpmnElement="SFB_AI01"><di:waypoint x="388" y="260" /><di:waypoint x="440" y="260" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="EB_AI02" bpmnElement="SFB_AI02"><di:waypoint x="660" y="260" /><di:waypoint x="712" y="260" /></bpmndi:BPMNEdge>
+
+      <bpmndi:BPMNShape id="SB_Pool_Therap" bpmnElement="Pool_TherapBehav" isHorizontal="true"><dc:Bounds x="120" y="340" width="1200" height="180" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SB_MsgCatch_TherapReview" bpmnElement="MsgCatch_TherapReview"><dc:Bounds x="732" y="412" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SB_ReviewPattern" bpmnElement="Task_ReviewPattern"><dc:Bounds x="820" y="390" width="160" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SB_GW_Escal" bpmnElement="GW_EscalationCriteria" isMarkerVisible="true"><dc:Bounds x="1035" y="405" width="50" height="50" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SB_EscalateProtocol" bpmnElement="Task_EscalateProtocol"><dc:Bounds x="1050" y="350" width="160" height="70" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SB_ContinueSkill" bpmnElement="Task_ContinueSkillPractice"><dc:Bounds x="1050" y="460" width="160" height="70" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SB_End_Therap_Escal" bpmnElement="End_TherapBehav_Escal"><dc:Bounds x="1272" y="368" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SB_End_Therap_Skill" bpmnElement="End_TherapBehav_Skill"><dc:Bounds x="1272" y="478" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="EB_T01" bpmnElement="SFB_T01"><di:waypoint x="768" y="430" /><di:waypoint x="820" y="430" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="EB_T02" bpmnElement="SFB_T02"><di:waypoint x="980" y="430" /><di:waypoint x="1035" y="430" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="EB_EscalYes" bpmnElement="SFB_EscalYes"><di:waypoint x="1060" y="405" /><di:waypoint x="1060" y="385" /><bpmndi:BPMNLabel><dc:Bounds x="1066" y="390" width="24" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="EB_EscalNo" bpmnElement="SFB_EscalNo"><di:waypoint x="1060" y="455" /><di:waypoint x="1060" y="460" /><bpmndi:BPMNLabel><dc:Bounds x="1066" y="455" width="17" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="EB_T03" bpmnElement="SFB_T03"><di:waypoint x="1210" y="385" /><di:waypoint x="1272" y="386" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="EB_T04" bpmnElement="SFB_T04"><di:waypoint x="1210" y="495" /><di:waypoint x="1272" y="496" /></bpmndi:BPMNEdge>
+
+      <bpmndi:BPMNShape id="SB_Pool_Expert" bpmnElement="Pool_ExpertBehav" isHorizontal="true"><dc:Bounds x="120" y="540" width="1200" height="120" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SB_MsgCatch_Expert" bpmnElement="MsgCatch_ExpertAction"><dc:Bounds x="1072" y="582" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SB_DetermineAction" bpmnElement="Task_DetermineAction"><dc:Bounds x="750" y="560" width="200" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SB_End_Expert" bpmnElement="End_ExpertBehav"><dc:Bounds x="1002" y="582" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="EB_E01" bpmnElement="SFB_E01"><di:waypoint x="1108" y="600" /><di:waypoint x="950" y="600" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="EB_E02" bpmnElement="SFB_E02"><di:waypoint x="950" y="600" /><di:waypoint x="1002" y="600" /></bpmndi:BPMNEdge>
+
+      <bpmndi:BPMNShape id="SB_Pool_Sys" bpmnElement="Pool_SysBehav" isHorizontal="true"><dc:Bounds x="120" y="680" width="1200" height="120" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SB_MsgCatch_Sys" bpmnElement="MsgCatch_SysRecord"><dc:Bounds x="772" y="722" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SB_RecordOutcome" bpmnElement="Task_RecordOutcome"><dc:Bounds x="860" y="700" width="200" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SB_End_Sys" bpmnElement="End_SysBehav"><dc:Bounds x="1112" y="722" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="EB_S01" bpmnElement="SFB_S01"><di:waypoint x="808" y="740" /><di:waypoint x="860" y="740" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="EB_S02" bpmnElement="SFB_S02"><di:waypoint x="1060" y="740" /><di:waypoint x="1112" y="740" /></bpmndi:BPMNEdge>
+
+      <!-- Message Flows -->
+      <bpmndi:BPMNEdge id="EB_MFB_01" bpmnElement="MFB_01"><di:waypoint x="370" y="180" /><di:waypoint x="370" y="242" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="EB_MFB_02" bpmnElement="MFB_02"><di:waypoint x="750" y="320" /><di:waypoint x="750" y="412" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="EB_MFB_03" bpmnElement="MFB_03"><di:waypoint x="1130" y="385" /><di:waypoint x="1130" y="520" /><di:waypoint x="1090" y="520" /><di:waypoint x="1090" y="582" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="EB_MFB_04" bpmnElement="MFB_04"><di:waypoint x="850" y="640" /><di:waypoint x="850" y="660" /><di:waypoint x="790" y="660" /><di:waypoint x="790" y="722" /></bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>
