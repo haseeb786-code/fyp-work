@@ -96,7 +96,12 @@ An exhaustive audit of every folder and file in this workspace establishes a str
 
 ---
 
-## 3. End-to-End System Architecture Diagram (Mermaid.js)
+## 3. End-to-End System Architecture Diagram (Mermaid.js & HD PNG)
+
+- **High-Resolution Audited Architecture PNG (3200×1840 Clean 16:9):** [ARCHITECTURE.png](file:///c:/Users/haseeb/Desktop/fyp/ARCHITECTURE.png)
+- **Existing 4-Tier Clinical Architecture PNG (3280×2160):** [ASD_System_Architecture_Diagram.png](file:///c:/Users/haseeb/Desktop/fyp/04_Diagrams_and_Architecture/Architecture_and_Context/ASD_System_Architecture_Diagram.png)
+
+![Complete End-to-End System Architecture](ARCHITECTURE.png)
 
 > **Legend:** Solid nodes (`[...]`) with `[IMPLEMENTED]` denote executable browser prototypes, BPMN XML specifications, or build tooling verified in this workspace. Dashed-style / tagged `[TARGET SPEC]` nodes denote target production components specified in `ASD_System_Architecture_Diagram.html`, `GEMINI.md`, and `7.1`–`7.7` BPMN definitions that are not yet scaffolded in code.
 
