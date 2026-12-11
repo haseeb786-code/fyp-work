@@ -1,9 +1,11 @@
 # Supervisor Advisory & Re-Baseline (9 December 2026)
 
 **Supervisor:** Mr. Shahzad Rafiq  
-**Status:** Active baseline for all upcoming Chapter 2 / Presentation / Prototype work. Previous `E1–E11` stakeholder-grouped chapters and midterm slides were retired per supervisor review.
+**Status:** Archived. Superseded by the [six-epic presentation baseline](../PRESENTATION_BASELINE.md).
 
 ---
+
+The advisory below records the earlier direction.
 
 ## 1. Core Clinical Workflow & Required 5 Epics
 1. **Epic 1 — Patient Diagnostic Process:** Explicit diagnostic steps as User Stories (`US-001`, `US-002`, `US-003`...) → AI Assistance / Feedback → Human-in-the-Loop (Doctor Approval/Rejection) → Final Results.

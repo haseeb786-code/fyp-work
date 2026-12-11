@@ -1,6 +1,6 @@
 # Gemini Antigravity Chats
 
-All 15 prior Antigravity chat transcripts for this FYP workspace are stored in [`.agents/context/chats/`](../.agents/context/chats/) and indexed in [`.agents/context/INDEX.md`](../.agents/context/INDEX.md) so Antigravity automatically loads them on any device.
+All 15 prior Antigravity chat transcripts for this FYP workspace are stored in [`.agents/context/chats/`](../.agents/context/chats/) and indexed in [`.agents/context/INDEX.md`](../.agents/context/INDEX.md) for historical reference. Use the [six-epic presentation baseline](../.agents/context/PRESENTATION_BASELINE.md) for current requirements.
 
 ## Quick Links by Phase
 

@@ -1,6 +1,6 @@
 # FYP Antigravity Chat History Index
 
-Exported from local Antigravity transcripts so any new PC or Google account opening this `fyp` folder has full historical context.
+The [six-epic presentation baseline](PRESENTATION_BASELINE.md) defines the current project scope. This index covers historical Antigravity transcripts and the [archived five-epic advisory](archive/SUPERVISOR_ADVISORY_DEC09.md).
 
 ## Phase 1 — Ideation, Feasibility & Startup Analysis
 | # | Date (UTC) | Topic / Title | Messages | File |
