@@ -1,5 +1,8 @@
 # FYP 36 — AI Autism Assisted Care System
 
+> **Latest direction — Meeting #5, 18 December 2026:** Read [current project context](CURRENT_PROJECT_CONTEXT.md) and [supervisor notes](SUPERVISOR_NOTES_2026-12-18.md) before acting. Explicit meeting instructions override conflicting older guidance below. The earlier delivered six-epic baseline remains preserved for traceability; revised scope and individual module assignments await approval. Follow [next deliverables](NEXT_DELIVERABLES.md), [decision log](DECISION_LOG.md) and [open questions](OPEN_QUESTIONS.md). No implementation or test execution is implied.
+
+
 **CURRENT SOURCE OF TRUTH:** [00_Current_Baseline/README.md](00_Current_Baseline/README.md) — the last delivered **35-slide midterm presentation** and supervisor-aligned six-epic scope, reconstructed in text from the uploaded source.
 
 **Current:** 6 epics · 18 user stories/use cases/UI mappings · **69 planned test cases (Not run)** · 9 stakeholder groups. AI assists, qualified lead physician approves all clinical decisions.
