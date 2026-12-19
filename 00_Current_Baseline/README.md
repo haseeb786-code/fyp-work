@@ -1,5 +1,8 @@
 # FYP 36 — CURRENT APPROVED WORKING BASELINE
 
+> **Latest direction — Meeting #5, 18 December 2026:** Read [current project context](../CURRENT_PROJECT_CONTEXT.md) and [supervisor notes](../SUPERVISOR_NOTES_2026-12-18.md) before acting. Explicit meeting instructions override conflicting older guidance below. The earlier delivered six-epic baseline remains preserved for traceability; revised scope and individual module assignments await approval. Follow [next deliverables](../NEXT_DELIVERABLES.md), [decision log](../DECISION_LOG.md) and [open questions](../OPEN_QUESTIONS.md). No implementation or test execution is implied.
+
+
 **Effective reference:** latest delivered midterm presentation uploaded as `mid term pptx(1).pptx` (35 slides, supplied 10 December 2026; reviewed 11 December 2026). **Project:** AI Autism Assisted Care System / AI-Assisted ASD Care & Management Platform. **Supervisor:** Mr. Shahzad Rafiq. **Team:** Abdul Haseeb, Muhammad Taha, Raja Mustafa.
 
 > Start here. This directory is the **single current text baseline** for all assistants, documentation, use cases and implementation planning. The binary 35-slide presentation was supplied in the ChatGPT project but was **not present on GitHub during this re-baseline**. Its verified slide content is transcribed here. Do not claim the original PPTX is stored here until it has actually been uploaded.
