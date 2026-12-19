@@ -1,5 +1,8 @@
 # AI Agent Handoff / Safe Update Playbook
 
+> **Latest direction — Meeting #5, 18 December 2026:** Read [current project context](../CURRENT_PROJECT_CONTEXT.md) and [supervisor notes](../SUPERVISOR_NOTES_2026-12-18.md) before acting. Explicit meeting instructions override conflicting older guidance below. The earlier delivered six-epic baseline remains preserved for traceability; revised scope and individual module assignments await approval. Follow [next deliverables](../NEXT_DELIVERABLES.md), [decision log](../DECISION_LOG.md) and [open questions](../OPEN_QUESTIONS.md). No implementation or test execution is implied.
+
+
 **Recommended initial prompt for Claude / Codex / ChatGPT / Gemini:**
 
 > You are joining FYP 36. Start with `00_Current_Baseline/README.md`, then read every file in that folder, and `AGENTS.md`. Treat the user's last delivered 35-slide midterm presentation as canonical. Six epics and 18 use cases use the supplied IDs; the 69 source test cases are planned and not executed. Distinguish source facts from assumptions, and architecture targets from working code. Read old Jira/BPMN/Antigravity only as explicitly labeled historical context. Preserve older artifacts in archive. Do not alter clinical authority or privacy rules without review.

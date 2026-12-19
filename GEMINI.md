@@ -1,5 +1,8 @@
 # Gemini / Antigravity Agent Instructions — FYP 36
 
+> **Latest direction — Meeting #5, 18 December 2026:** Read [current project context](CURRENT_PROJECT_CONTEXT.md) and [supervisor notes](SUPERVISOR_NOTES_2026-12-18.md) before acting. Explicit meeting instructions override conflicting older guidance below. The earlier delivered six-epic baseline remains preserved for traceability; revised scope and individual module assignments await approval. Follow [next deliverables](NEXT_DELIVERABLES.md), [decision log](DECISION_LOG.md) and [open questions](OPEN_QUESTIONS.md). No implementation or test execution is implied.
+
+
 **Read [00_Current_Baseline/README.md](00_Current_Baseline/README.md) first; it supersedes this project's older 26-slide baseline and the five-epic advisory.** Follow [AGENTS.md](AGENTS.md) and [00_Current_Baseline/AGENT_HANDOFF.md](00_Current_Baseline/AGENT_HANDOFF.md).
 
 ## Current project

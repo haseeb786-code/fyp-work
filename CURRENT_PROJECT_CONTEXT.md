@@ -1,0 +1,4 @@
+# Current project context — updated 19 December 2026
+Read [Meeting #5 notes](SUPERVISOR_NOTES_2026-12-18.md) first. Explicit 18 December supervisor directions override conflicting earlier guidance. The last delivered 35-slide baseline remains the historical approved/delivered reference for six epics, 18 stories/use cases and 69 planned tests (Not run); it is not automatically the revised backlog. Previous five-epic advisory is historical. No new implementation or test execution is established by this documentation update.
+Current focus: clinical services, three primary operational roles, end-to-end ownership, four reusable UI templates, 4+1 views, per-story test groups, weekly increments. Preserve prior clinical safeguards and requirements pending explicit scope decisions.
+Next: [deliverables](NEXT_DELIVERABLES.md), [decisions](DECISION_LOG.md), [open questions](OPEN_QUESTIONS.md). Do not renumber Jira or change code until scope and ownership are agreed.
