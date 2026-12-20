@@ -5,6 +5,10 @@ These files are **preserved**, not discarded. They may be useful for research, p
 **Current truth:** [../00_Current_Baseline/README.md](../00_Current_Baseline/README.md).
 
 ## Archive categories
+
+- [Midterm delivery and prior baseline](2026-12-10_Midterm/README.md) contains the 35-slide source, report, prototype, test catalog, variants and 11 December evidence snapshot.
+- [Earlier viva handbook](Defense_Study_Material/FYP36_Viva_Defense_Handbook.pdf) uses the older five-epic scope.
+- [Desktop project references](Desktop_References/README.md) preserve the older audit and architecture diagram.
 - `2026-12-11_Previous_Presentations/` — earlier PowerPoints, before the latest delivered 35-slide deck. Historical reference only.
 - `2026-12-11_Prior_Vision_Drafts/` — previous vision drafts and alternate statements.
 - `2026-12-11_Legacy_Context/` — dated snapshots of superseded 26-slide baseline, old 5-epic advisory, legacy Jira scope/imports, and prior readmes.

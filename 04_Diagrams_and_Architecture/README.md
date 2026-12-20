@@ -1,14 +1,5 @@
-# Diagrams and Architecture — Historical Models, Current Clinical Rules
+# Architecture and earlier models
 
-**Current six-epic flow:** [live requirements](../00_Current_Baseline/EPICS_AND_USE_CASES.md). Current delivered deck includes business context on slide 4, six-epic workflow slide 5 and whole-system SSD slide 24.
+Use the [solution architecture](../00_Current_Baseline/Review_Package/02_Solution_Architecture/FYP36_Solution_Architecture.md) and [business architecture](../00_Current_Baseline/Review_Package/01_Business_Architecture/FYP36_Business_Architecture.md) for current planning. The [two supervisor sketches](../00_Current_Baseline/2026-12-18_Meeting_05/Engineering_Sheets.pdf) show the engineering cycle and how interface forms relate to domain classes and data.
 
-This folder retains architecture/business-context HTML/SVG/PNG artifacts and BPMN 7.1–7.7 files, viewers and generators. **They predate or differ from the last delivered six-epic scope** and are historical/reference designs, not authoritative six-epic workflows. Do **not** remove or silently rewrite originals.
-
-Notable mismatches to consider before reuse:
-- Old BPMN `7.7` donation-campaign/payment scope; current donors/funders are future extension only.
-- Older research minimum-count suppression; latest delivered UC-016 explicitly says **no arbitrary minimum group size** (verification/authorization/consent and non-identification still mandatory).
-- Earlier treatment sequencing/report placement; current E1 includes physician-approved diagnostic report; E3 execution only; E4 family result is side branch.
-- Intended Flutter/Next.js/FastAPI/PostgreSQL + AI/RAG architecture is a **design target**. A diagram does not prove running services.
-- Supervisor's six-epic corrections and test cases supersede old BPMN verbal scripts.
-
-If asked to build **new** BPMN, UML or component diagrams, create new date/version-named artifacts and map all actors, 18 UCs, approvals and consent boundaries from the current baseline; preserve these existing models for provenance.
+The earlier [architecture illustrations](Architecture_and_Context/README.md) and [BPMN files](BPMN_Workflows/README.md) describe prior workflows. Retain the originals. Check each proposed update against the PB IDs in [the backlog](../00_Current_Baseline/Review_Package/03_Product_Backlog/FYP36_Product_Backlog.md), especially media inference, donations, research access and the separate report, family and treatment approvals.

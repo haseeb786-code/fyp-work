@@ -1,7 +1,5 @@
-# Claude Project Handoff — FYP 36
+# FYP 36 handoff for Claude
 
-**Mandatory:** Start with [00_Current_Baseline/README.md](00_Current_Baseline/README.md), then [AGENTS.md](AGENTS.md). Read all seven related current context files before changes. The 35-slide midterm presentation delivered 10 December 2026 supersedes the prior 26-slide summary and five-epic advisory.
+Follow [AGENTS.md](AGENTS.md), [the 18 December supervisor instructions](00_Current_Baseline/2026-12-18_Meeting_05/README.md) and [the current work plan](00_Current_Baseline/README.md). The four review drafts propose 25 stories and 54 planned tests. Use [the backlog](00_Current_Baseline/Review_Package/03_Product_Backlog/FYP36_Product_Backlog.md) for the PB identifiers. The historical midterm used 18 cases and 69 planned tests.
 
-Six current epics: Diagnostic (E1), Treatment Plan (E2), Treatment Execution (E3), Diagnostic Results (E4), Follow-Ups (E5), Community/Researchers/Feedback (E6). **18 stories/UCs and 69 planned, Not-run tests**. Preserve exact IDs and human-in-the-loop lead clinical approvals. New specialists' plan versions are independent; new version pending approval does not stop old version; pharmacist never changes Rx; parent sees own approved family result; research must be verified, authorized and consented, returning non-identifying data.
-
-**Before generating a change:** review [DECISIONS_AND_OPEN_ITEMS.md](00_Current_Baseline/DECISIONS_AND_OPEN_ITEMS.md), check actual repo source, separate proposed architecture from tested code, and preserve historical evidence. Never claim a UI capture proves a test passed. See [AGENT_HANDOFF.md](00_Current_Baseline/AGENT_HANDOFF.md) for full workflow.
+Start with [the next tasks](00_Current_Baseline/NEXT_TASKS.md). Treat the architecture and student responsibilities as proposals until confirmed. Keep all clinical approvals human, preserve prior evidence and separate design intentions from verified implementation.

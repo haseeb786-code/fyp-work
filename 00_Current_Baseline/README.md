@@ -1,34 +1,18 @@
-# FYP 36 — CURRENT APPROVED WORKING BASELINE
+# FYP 36 working plan · 20 December 2026
 
-**Effective reference:** latest delivered midterm presentation uploaded as `mid term pptx(1).pptx` (35 slides, supplied 10 December 2026; reviewed 11 December 2026). **Project:** AI Autism Assisted Care System / AI-Assisted ASD Care & Management Platform. **Supervisor:** Mr. Shahzad Rafiq. **Team:** Abdul Haseeb, Muhammad Taha, Raja Mustafa.
+Use the [18 December supervisor record](2026-12-18_Meeting_05/README.md) for scope and the [four review drafts](Review_Package/README.md) for the proposed design. The latest instructions take priority where the midterm conflicts. The team is waiting for the original slides and review of the implementation plan.
 
-> Start here. This directory is the **single current text baseline** for all assistants, documentation, use cases and implementation planning. The binary 35-slide presentation was supplied in the ChatGPT project but was **not present on GitHub during this re-baseline**. Its verified slide content is transcribed here. Do not claim the original PPTX is stored here until it has actually been uploaded.
+1. Read [Business Architecture](Review_Package/01_Business_Architecture/FYP36_Business_Architecture.md) for users, capabilities and business rules, then [Solution Architecture](Review_Package/02_Solution_Architecture/FYP36_Solution_Architecture.md) for the 4+1 views, proposed components and shared interfaces.
+2. Follow [Product Backlog](Review_Package/03_Product_Backlog/FYP36_Product_Backlog.md) for PB-E, PB-US and PB-T references. Section 5 maps all 18 previous use cases. Section 5.1 keeps decisions D01–D08 visible.
+3. Use [Software Development Plan](Review_Package/04_Software_Development_Plan/FYP36_Software_Development_Plan.md) for milestones, weekly contributions, QA and user validation.
+4. Check the [current evidence](IMPLEMENTATION_STATUS.md), [open decisions](DECISIONS_AND_OPEN_ITEMS.md) and [next tasks](NEXT_TASKS.md) before describing progress.
 
-## Required reading order for any new AI agent
+### Working scope
 
-1. [EPICS_AND_USE_CASES.md](EPICS_AND_USE_CASES.md) — six epics, 18 canonical US/UC/UI mappings, actors, success conditions, and actual workflow order.
-2. [TEST_CASE_CATALOG.md](TEST_CASE_CATALOG.md) — 69 **planned** positive/negative/safety test cases with inputs and expected outputs; none marked executed.
-3. [STAKEHOLDERS_AND_PERMISSIONS.md](STAKEHOLDERS_AND_PERMISSIONS.md) — nine stakeholder groups, ownership, consent, clinical boundaries.
-4. [PRESENTATION_AND_UI_EVIDENCE.md](PRESENTATION_AND_UI_EVIDENCE.md) — slide map, actual-vs-historical screenshots, references, source limitations.
-5. [DECISIONS_AND_OPEN_ITEMS.md](DECISIONS_AND_OPEN_ITEMS.md) — supervisor reconciliation, non-negotiable rules and unresolved questions.
-6. [IMPLEMENTATION_STATUS.md](IMPLEMENTATION_STATUS.md) — aspirational architecture versus observed GitHub implementation.
-7. [AGENT_HANDOFF.md](AGENT_HANDOFF.md) — maintenance and handoff checklist.
+The proposed backlog has **six epics, 25 stories, 25 test groups and 54 planned cases**. The team plans to demonstrate parent intake, therapist assessment and physician review first. The remaining work covers care planning and execution, follow-up and evaluated AI support. All acceptance cases await execution.
 
-## Current verified counts
+[Story index](EPICS_AND_USE_CASES.md) · [Test index](TEST_CASE_CATALOG.md) · [Access rules](STAKEHOLDERS_AND_PERMISSIONS.md) · [Presentation evidence](PRESENTATION_AND_UI_EVIDENCE.md) · [Agent handoff](AGENT_HANDOFF.md) · [Change log](CHANGELOG_CONTEXT.md)
 
-| Domain | Current scope |
-| --- | --- |
-| Epics | **6**: E1 Diagnostic; E2 Treatment Plan; E3 Treatment Execution; E4 Diagnostic Results; E5 Follow-ups; E6 Community, Researchers & Feedback |
-| User stories / use cases / primary UI routes | **18 / 18 / 18**; keep supplied IDs, including gaps and UC-022 |
-| Planned test cases | **69** with explicit inputs/actions/expected outputs; **Not run** in uploaded deck |
-| Stakeholder groups | **9**; child is a care subject, **not** a system user |
-| AI clinical authority | **None**; assigned lead physician reviews and approves clinical outputs |
-| Current screenshots | Six labeled actual HTML captures, two historical HTML captures, and ten UI-control references — not 18 verified live screenshots |
+### Previous delivery
 
-## Exact workflow
-
-**E1 approved diagnostic report → E2 independent, lead-approved plans → E3 execution → E5 follow-up review (revision returns selected plan to E2).** E4 is a separate family-result branch available after E1 report approval; one family-summary approval makes the reviewed result visible. E6 contains independent permissioned community, counselling and research interactions.
-
-**Source precedence:** this 35-slide delivered presentation + its speaker notes > newer documented supervisor corrections explicitly adopted here > earlier six-epic 26-slide reference > pre-baseline prototype/Jira/BPMN/legacy vision > old Antigravity transcripts. Conflicts must be explicitly logged, not silently blended.
-
-**No fabricated implementation claims.** This is a design/requirements baseline. Planned AI, security and mobile/web/backend architecture must not be described as deployed. This repo's older Jira labels E1/E2/E3 refer to different epics and must never be silently mapped to current E1/E2/E3.
+The [midterm archive](../99_Archive/2026-12-10_Midterm/README.md) preserves the delivered 35-slide deck and the earlier 18-use-case, 69-test catalog. The current 12-slide presentation is Abdul Haseeb’s individual project overview. Neither slide count implies implementation progress. Preserve earlier IDs as historical references.

@@ -1,5 +1,12 @@
 # Context and Scope Change Log
 
+## 2026-12-20 · Review package synchronized
+
+- Adopted the 18 December supervisor instructions as the planning reference. Linked the [meeting record](2026-12-18_Meeting_05/README.md), transcript excerpts and scanned engineering sheets. Kept individual assessment details private.
+- Added the four review drafts dated 19–20 December, the individual whole-project presentation, its Python builder and the supervisor’s original templates and reference files.
+- Updated the handoff and task list. The new PB numbering describes 25 stories and 54 planned tests. Individual module assignments and the 30% calculation remain open.
+- Preserved the [11 December baseline](../99_Archive/2026-12-10_Midterm/Baseline_2026-12-11/README.md), the 35-slide source and related historical work. This update adds documentation and historical artifacts. It records no new implementation, acceptance result or change to Jira.
+
 ## 2026-12-11 — Superseding six-epic midterm baseline
 - **Source:** user's latest delivered `mid term pptx(1).pptx` (35 slides); reference evidence transcribed from slides 1–35 and detailed speaker notes.
 - **Scope:** E1 Diagnostic, E2 Treatment Plan, E3 Treatment Execution, E4 Diagnostic Results, E5 Follow-Ups, E6 Community, Researchers & Feedback.

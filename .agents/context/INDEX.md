@@ -1,8 +1,6 @@
-# Historical Antigravity Chats — Context Index
+# Historical conversation index
 
-**Current canonical FYP baseline:** [../../00_Current_Baseline/README.md](../../00_Current_Baseline/README.md) (35-slide six-epic latest). This directory is a **historical log**, not a source for overriding current workflow. Also see [current presentation pointer](PRESENTATION_BASELINE.md) and [archived five-epic advisory](archive/SUPERVISOR_ADVISORY_DEC09.md).
-
-## Chronological transcript history
+Use the [current plan](../../00_Current_Baseline/README.md), [meeting 5](../../00_Current_Baseline/2026-12-18_Meeting_05/README.md) and [presentation guide](PRESENTATION_BASELINE.md) for the active work. The following logs document earlier discussions.
 
 | # | Date | Topic / file |
 | --- | --- | --- |
@@ -21,5 +19,3 @@
 | 13 | 2026-12-02 | [Untitled](chats/13_2026-12-02_untitled_bb7207a1.md) |
 | 14 | 2026-12-02 | [Jira connection](chats/14_2026-12-02_connect_to_jira_account_9f25062d.md) |
 | 15 | 2026-12-02 | [Context sync](chats/15_2026-12-02_syncing_anti_gravity_context_across_devices_dd9aa1a9.md) |
-
-Source precedence: current 35-slide presentation > current six-epic Markdown > prior 26-slide reference > legacy Jira/BPMN context > historical chats.

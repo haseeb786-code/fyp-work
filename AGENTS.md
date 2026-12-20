@@ -1,9 +1,7 @@
-# FYP 36 — Agent Instructions (ChatGPT / Codex / Claude / Gemini / Others)
+# FYP 36 project instructions
 
-**Read [00_Current_Baseline/README.md](00_Current_Baseline/README.md) before acting.** This file is a cross-agent entrypoint. The owner's **last delivered 35-slide midterm** is current scope; older five-epic direction, 26-slide summary, legacy Jira epic numbering and BPMN are historic.
-
-Current: **6 epics, 18 use cases, 69 PLANNED test cases (Not run)**. E1 Diagnostic → E2 independent treatment plans & per-version lead approval → E3 approved-plan execution → E5 follow-up; E4 family result after E1 and separately lead-approved; E6 independent consented community/counselling/research.
-
-Use [EPICS_AND_USE_CASES.md](00_Current_Baseline/EPICS_AND_USE_CASES.md), [TEST_CASE_CATALOG.md](00_Current_Baseline/TEST_CASE_CATALOG.md), [DECISIONS_AND_OPEN_ITEMS.md](00_Current_Baseline/DECISIONS_AND_OPEN_ITEMS.md), and [IMPLEMENTATION_STATUS.md](00_Current_Baseline/IMPLEMENTATION_STATUS.md).
-
-Rules: no fabricated tests or deployed components; no autonomous clinical AI; child has no login; preserve independent specialty plan versions; separate care/research consent; no identifiable research exports; donor payment workflows are future-only. **Do not reinterpret legacy Jira E1/E2/E3 as current epic numbers.** Keep superseded artifacts retrievable and dated. Apply changes on a branch, document provenance and update the change log. For details, follow [AGENT_HANDOFF.md](00_Current_Baseline/AGENT_HANDOFF.md).
+1. Start with [current scope](00_Current_Baseline/README.md) and the [18 December 2026 supervisor record](00_Current_Baseline/2026-12-18_Meeting_05/README.md). Read the [handoff](00_Current_Baseline/AGENT_HANDOFF.md), [next work](00_Current_Baseline/NEXT_TASKS.md) and [pending decisions](00_Current_Baseline/DECISIONS_AND_OPEN_ITEMS.md).
+2. Use the [four drafts](00_Current_Baseline/Review_Package/README.md) for current planning. Version 0.1 proposes six epics, 25 stories and 54 planned cases. No executions or supervisor approval are recorded.
+3. Preserve the [midterm archive](99_Archive/2026-12-10_Midterm/README.md) and its identifiers. Map old stories through backlog section 5. Keep older Jira identifiers separate. The latest individual deck covers the full project. Avoid assigning modules to students without a dated decision.
+4. Protect clinical authority. Keep consent and record links explicit, support manual review, and require independent approval for clinical reports, family wording and individual plan versions. Use synthetic data and omit private assessment details from public commits.
+5. Work on a branch. Check real code and evidence before claiming progress. Record the source, affected IDs, tests performed, open issues and changes in [the change log](00_Current_Baseline/CHANGELOG_CONTEXT.md).

@@ -1,31 +1,11 @@
-# AI Agent Handoff / Safe Update Playbook
+# Working handoff · 20 December 2026
 
-**Recommended initial prompt for Claude / Codex / ChatGPT / Gemini:**
+Begin with [meeting 5](2026-12-18_Meeting_05/README.md). The supervisor described the product, engineering process, individual assessment and review package. The original slides are pending. [The team’s four drafts](Review_Package/README.md) translate those instructions into proposed work.
 
-> You are joining FYP 36. Start with `00_Current_Baseline/README.md`, then read every file in that folder, and `AGENTS.md`. Treat the user's last delivered 35-slide midterm presentation as canonical. Six epics and 18 use cases use the supplied IDs; the 69 source test cases are planned and not executed. Distinguish source facts from assumptions, and architecture targets from working code. Read old Jira/BPMN/Antigravity only as explicitly labeled historical context. Preserve older artifacts in archive. Do not alter clinical authority or privacy rules without review.
+- Check [NEXT_TASKS.md](NEXT_TASKS.md) for the next demonstration and [open decisions](DECISIONS_AND_OPEN_ITEMS.md) for what still needs review. The presentation covers the whole project. Student ownership remains open.
+- Use [backlog section 5](Review_Package/03_Product_Backlog/FYP36_Product_Backlog.md#5-reconcile-the-delivered-baseline) to match old UC and UI suffixes. PB-E06 means AI assistance. Midterm E6 meant community, counselling and research. Earlier Jira IDs have yet another meaning.
+- Use the [architecture](Review_Package/02_Solution_Architecture/FYP36_Solution_Architecture.md) to coordinate shared records, consent and service contracts. Keep clinical approval with the authorized lead. Keep care and research permissions separate.
+- Record work on a branch. Link each change to a PB story, success criteria, screen, test group, detailed use case, diagrams and implementation evidence. Record changes to scope or interpretation in [CHANGELOG_CONTEXT.md](CHANGELOG_CONTEXT.md).
+- Avoid real child records or private meeting details in this public repository. Record actual outputs, test environment and revision before claiming a pass. A mockup, test plan or historical demonstration cannot prove current acceptance.
 
-## Agent startup sequence
-1. Verify repository and git branch; never assume workspace contents match GitHub remote.
-2. Read current baseline documents in the order in `README.md`.
-3. Use `EPICS_AND_USE_CASES.md` as the only current functional index and `TEST_CASE_CATALOG.md` for exact expected tests.
-4. Inspect `IMPLEMENTATION_STATUS.md` before claiming implemented/deployed/passed.
-5. If user asks for legacy details, consult `99_Archive/README.md` and historical chat index, mark them **historical**.
-6. Identify required change and related US/UC/UI/TC identifiers; scope impact across all relevant documents.
-7. Edit on feature branch; preserve prior artifacts and document changes in `CHANGELOG_CONTEXT.md`.
-8. Do not transform a demo, mockup, HTML capture, or prior unrelated 20/20 tests into new current 69-test evidence.
-9. Medical and privacy decisions remain with authorized humans; request supervisory review for changes to clinical protocol, consent, data disclosure or test expectations.
-10. Leave a brief handoff note with modified paths, outstanding questions and source evidence.
-
-## Stable terms
-`E1` **Diagnostic**; `E2` **Treatment Plan**; `E3` **Execution**; `E4` **Diagnostic Results**; `E5` **Follow-ups**; `E6` **Community / Researchers / Feedback**.
-
-`US`: user story; `UC`: use case; `UI`: interface route; `TC`: planned acceptance test; `P-101` etc: synthetic patient record IDs. These are *not* independent deployed modules by themselves.
-
-## Non-negotiable constraints
-- No autonomous AI diagnosis, prescription, release or plan activation.
-- Every selected clinical plan version is independently signed off by the assigned lead.
-- Family results require their own one-time lead approval after report.
-- Research must pass verified researcher + approved scope + active parent consent, no child identifying fields.
-- Clinical consent and research consent are separate.
-- Donation payments/funding workflows are outside current six-epic scope.
-- Preserve provenance and original assets; never silently overwrite archival evidence.
+Start with a synthetic, consented intake and the queue contract. Track defects, QA verification, user validation and weekly evidence separately.

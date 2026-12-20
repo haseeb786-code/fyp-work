@@ -1,25 +1,17 @@
-# What Is Actually Implemented? — Evidence Register
+# Evidence as of 20 December 2026
 
-**Baseline date:** 11 December 2026. Distinguish `specified`, `demo/HTML implemented`, `verified tested`, and `production deployed`. They are not interchangeable.
+| Item | Evidence and status |
+| --- | --- |
+| Supervisor guidance | [18 December record](2026-12-18_Meeting_05/README.md), a transcript and two sheets. Original presentation slides pending. |
+| Deliverables | [Four version 0.1 drafts](Review_Package/README.md) prepared for review. No supervisor approval is recorded. |
+| Individual presentation | [Haseeb’s full-project deck](../03_Presentations_and_Defense/2026-12-20_Abdul_Haseeb/README.md) with UI mockups and synthetic records. No evidence of live software. |
+| Backlog | [25 stories and 54 planned tests](Review_Package/03_Product_Backlog/FYP36_Product_Backlog.md). No recorded outcomes for these tests. |
+| Delivery | First three epics are targets. The percentage measure and final allocation remain open. |
+| Technology | The solution draft proposes React, Node.js, TypeScript, PostgreSQL and private file storage. No deployment, clinical accuracy, performance or security result follows from that proposal. |
+| Midterm | [Historical prototype and deck](../99_Archive/2026-12-10_Midterm/README.md) address an earlier scope. |
 
-| Component | Evidence currently available | Status / warning |
-| --- | --- | --- |
-| Current six-epic requirements | Uploaded final 35-slide midterm, faithfully transcribed in this folder | **Documented**, not equivalent to delivered code |
-| E1–E6 use cases and UI mappings | 18 stories/UCs/UI routes and 69 synthetic expected tests | **Designed; current 69 tests marked Not run** |
-| Six HTML interface captures | UI-001, UI-002, UI-003, UI-005, UI-006, UI-007 in supplied presentation | **Actual HTML UI captures**, not production test results |
-| Two historical interface captures | UI-012 and UI-015 | **Historical screenshots**, not current verified interface captures |
-| Ten additional interface mappings | UI control references | **Controls referenced, no current capture** |
-| AI workflow panels in screenshots | Captures visibly say **Simulated**, offline demonstration | **No diagnostic or prescribing AI demonstrated** |
-| Older community/referral/research prototype | Earlier architecture audit describes JS prototype with synthetic state and historical 20/20 tests | **Different legacy epics/IDs**; must not claim covers current six epics |
-| GitHub repo `06_Prototype_and_Jira/` | Jira import CSV and Markdown key mapping; standalone executable prototype not visible in this connected repo snapshot | **No new clinical app implementation verified here** |
-| BPMN 7.1–7.7 | XML specification files and viewer, earlier drafts with additional donations/research policy | **Legacy process specification**; some flows conflict with current scope |
-| Target Flutter/Next.js/FastAPI/PostgreSQL/ML/RAG | Older GEMINI.md and system architecture design | **Target architecture**, not established code implementation in connected repo |
-| Encryption, consent enforcement, deployed RBAC | Requirements and proposed architecture diagrams | **Not verified production controls** |
+## Week-one demonstration
 
-## Older audit caveat
+Sign in with synthetic G01, verify the link to C01, grant care consent, answer the demo questionnaire, review guidance and submit the intake with a clean requested file. Reload the record. Check the saved status and queue event with a test consumer. Test missing data and unrelated access. A successful consumer check still requires later integration with the actual physician queue.
 
-A local `ARCHITECTURE.md` audit supplied with the project notes says there was a separate 1,678-line JavaScript prototype covering old **E1 Community / E2 External Practices / E3 Researchers** and historical `20/20` Playwright passes. That numbering does not match current delivered midterm **E1 Diagnostic / E2 Treatment Plan / E3 Execution**. The older audit also proposes small-cell suppression `n<5`, while the latest presentation explicitly refuses arbitrary group size. **Archive older implementation evidence by its original IDs rather than recasting it as current test evidence.**
-
-## How to prove each current use case implemented
-
-Link exact source path/commit; run the matching synthetic fixture; attach actual output, logs and UI capture; mark each `TC-...` PASS/FAIL only after execution. Also show ownership/auth, role/lead checks and consent restrictions in code, not only as screenshots. Never invent missing code paths or falsely say clinical model is active.
+Record the [task evidence](NEXT_TASKS.md) before updating this status.

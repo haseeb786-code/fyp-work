@@ -1,9 +1,5 @@
-# Prototype & Jira — Historical Mapping Warning
+# Prototype and Jira history
 
-**Current clinical epic numbering differs completely from historical Jira:** See [current 6-epic/18-UC mapping](../00_Current_Baseline/EPICS_AND_USE_CASES.md).
+See the [historical prototype](../99_Archive/2026-12-10_Midterm/AI_Autism_Care_Final.html), [legacy issue references](../99_Archive/2026-12-11_Legacy_Context/) and [current evidence register](../00_Current_Baseline/IMPLEMENTATION_STATUS.md).
 
-Legacy Jira import and key mapping were relocated without deleting any data to [99_Archive/2026-12-11_Legacy_Context/](../99_Archive/2026-12-11_Legacy_Context/). Historical Jira used **E1 Community**, **E2 External Practices**, **E3 Researchers**, whereas current delivered baseline uses **E1 Diagnostic**, **E2 Treatment Plan**, **E3 Treatment Execution**. These are **not interchangeable IDs or stories**. This repository reorganization **does not edit Jira live issues**.
-
-Older JavaScript prototype and 20/20 test-log references pertain to legacy workflows; their code/log were **not present in the GitHub snapshot inspected on 2026-12-11**, so current functional completeness cannot be inferred.
-
-Before implementing or importing any new story, cite current US/UC/UI/TC IDs, check current architecture requirements and the **69 planned Not run** statuses. Never repurpose legacy Jira issue numbers without an explicit migration decision.
+The older Jira labels E1 Community, E2 Other Practices and E3 Researchers differ from the midterm IDs and today’s PB-E01 through PB-E06. The [backlog](../00_Current_Baseline/Review_Package/03_Product_Backlog/FYP36_Product_Backlog.md) reconciles the midterm. No Jira changes or executed PB tests are inferred from that map. Keep all historical test logs separate.
