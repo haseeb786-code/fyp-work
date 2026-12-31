@@ -1,5 +1,9 @@
 # Context and scope change log
 
+## 2026-12-31 · Interactive review build
+- Added report metadata, conflict clarification, approval safeguards, reminder, activity and review feedback, responsive layout and repeatable browser tests. [Audit](IMPLEMENTATION_STATUS.md) supersedes initial test notes below.
+- Haseeb and team should rehearse from a clean case, then record supervisor feedback. Proposed work assignments remain provisional.
+
 ## 2026-12-31 · Implementation baseline adopted
 - Supervisor group instruction: development starts, interactive frontend actions due 5 Jan 2027. Reviewed the 28 Dec care-process PDF and 17-slide NLP architecture deck, including slide 16 queue-based topology and slide 17 physician feedback. User approved the recommended working approach.
 - Replaced active scope with six pilot human roles, one clinical coordinator agent, FR01–16 P0, B1–B14, four clinical gates, P1/P2 deferment. No ASD prediction in pilot. Source-specific constraints and planning choices recorded separately.

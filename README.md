@@ -2,7 +2,7 @@
 AI-Assisted Autism Spectrum Disorder (ASD) Care & Management Platform · CUST Software Engineering  
 Team: Abdul Haseeb, Raja Mustafa, Muhammad Taha · Supervisor: Shahzad Rafiq
 
-**Active baseline: 31 December 2026 — development has started. Next review: Tuesday, 5 January 2027 (PKT).** The supervisor's new care-process requirements (28 Dec) and Applied NLP architecture deck supersede conflicting older plans.
+**Active baseline: 31 December 2026 — interactive demo ready for rehearsal. Next review: Tuesday, 5 January 2027 (PKT).** The supervisor's new care-process requirements (28 Dec) and Applied NLP architecture deck supersede conflicting older plans.
 
 ## Start here
 - [Current baseline](00_Current_Baseline/README.md): authoritative scope, decisions and handoff.
@@ -10,7 +10,7 @@ Team: Abdul Haseeb, Raja Mustafa, Muhammad Taha · Supervisor: Shahzad Rafiq
 - [Requirements and screen/action map](00_Current_Baseline/2026-12-31_Implementation_Baseline/REQUIREMENTS_TRACEABILITY.md): all FR-01–23, B1–B14, NFRs and planned tests.
 - [Development plan](00_Current_Baseline/NEXT_TASKS.md): Tuesday milestone, six epic workstreams, individual assignments and testing.
 - [Implementation evidence](00_Current_Baseline/IMPLEMENTATION_STATUS.md): what exists versus what is unverified.
-- [Frontend](10_Implementation/frontend/README.md): runnable React/Next.js mockup starter, mock service and tests.
+- [Frontend](10_Implementation/frontend/README.md): runnable React/Next.js mockup, mock service and tests.
 
 ## Product
 A consent-governed longitudinal record links caregivers, patients, clinical coordinators, clinicians, therapists and administrators. The single clinical AI agent organizes evidence, identifies gaps and drafts options; it does not diagnose, prescribe or approve. P0 is a safe registration-to-follow-up pilot, not a validated clinical product.

@@ -11,14 +11,11 @@ The user approved continuation in the existing repository, latest architecture p
 | 5 Jan | Show integrated mockup in supervisor review | All | live demo, feedback and new decisions |
 
 ## Immediate backlog
-- [x] Read and reconcile supervisor documents; update agent entrypoints and preserve historical scope.
-- [x] Install dependencies, run service tests, type-check and build final frontend source (see evidence status).
-- [ ] Run frontend in a browser-capable environment; verify the exact revision in desktop and mobile browser.
-- [ ] Complete any missing FR01–16 screen/action and role/record checks; test workflow from clean data and negative branches. Prioritize manual workflow with unavailable AI and incomplete evidence.
-- [ ] Review visual polish, accessibility, Urdu-readiness and offline draft behavior; simple mobile interactions. Implement only P0 before stretch modules.
-- [ ] Record test results with exact actual output, date/tester and commit. Collect screenshots, independent QA and walkthrough.
-- [ ] Make Tuesday demo rehearsable: parent grants consent → intake → coordinator queues NLP → clinician handles urgent concern if any → coordinator requests gaps/books → clinician reviews source brief/signs → approves draft → patient and therapist log → trend → revision approval → admin audit.
-- [ ] After supervisor review, select backend/hosting, validate clinical library and questionnaire licence, confirm model/data evaluation and FHIR profiles; only then implement production services.
+- [x] Implement the B1–B14 synthetic frontend and map FR01–16. [Audit and limitations](IMPLEMENTATION_STATUS.md).
+- [x] Run both browser journeys, desktop and phone-width main flow, service tests, typecheck and build. Capture screens.
+- [ ] Haseeb and team — rehearse the README walkthrough on the presentation laptop, check projector readability and keyboard navigation, and reset before presenting. Keep the manual referral path as backup.
+- [ ] Confirm proposed ownership and clinical review gates with the supervisor. Record feedback and decisions with dates.
+- [ ] Select the backend and hosting, validate licences, data governance and NLP evaluation. Check Urdu, accessibility, connectivity, recovery and FHIR requirements before pilot release.
 
 ## Team work
 Haseeb: E01, E06, service/AI boundary, test/evidence and coordination. Mustafa: E02, role dashboards, E05 therapist/progress UI, responsive design. Taha: E03 clinical workflow, E04 plan service and E05 version approval, data contracts. All must understand project, use one state model, avoid duplicate API schemas, review another member's branch and record completed evidence.

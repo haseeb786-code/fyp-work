@@ -1,27 +1,34 @@
-# Implementation status — 31 December 2026
-**Milestone:** 5 January 2027 interactive frontend demonstration. **Status:** development started; initial synthetic P0 mockup source delivered, further QA and P0 elaboration required. Not production deployment or final supervisor acceptance.
+# Interactive frontend audit • 31 December 2026
+**Tuesday 5 January review** — the six-role synthetic demo is ready for rehearsal. Supervisor acceptance and clinical use remain outside this result. [Run and rehearse](../10_Implementation/frontend/README.md) · [Source mapping](2026-12-31_Implementation_Baseline/REQUIREMENTS_TRACEABILITY.md) · [Next actions](NEXT_TASKS.md)
 
-| Evidence | Status |
+## What changed since 637f6c3
+The frontend follows the supervisor's 28 December requirements and Applied NLP slides 16–17. It represents all B1–B14 steps in one shared fictional episode. The React client calls local TypeScript rules that stand in for the API, job worker and storage tiers. No user credentials or real records belong here.
+
+| Scope | Actions available in this build | Limit |
+|---|---|---|
+| B1–2 / FR01–05 | Simulate guardian link, manage separate consents, save intake, capture sample answers and PDF/TXT metadata | No real identity, document upload, licensed screening or scoring |
+| B3–5 / FR06–08 | Flag missing or contradictory inputs, request clarification, repeat processing, review urgency and schedule | Fixture-driven flags and appointment |
+| B6–7 / FR09–10 | Inspect linked evidence and negation, simulate failure, review manually, sign or refer | No inference or real electronic signature |
+| B8–11 / FR11–13 | Choose library content, draft, reject or approve, send local reminder and log activity | Synthetic content and in-app actions |
+| B12–14 / FR14–15 | Record sessions, review counts and missing observations, approve version two while retaining version one | No validated trend analysis |
+| All / FR16 | Inspect event history and test assigned access | Local storage can be modified, no production audit guarantees |
+
+## Checks executed by Codex
+Revision on demo/january-05-review based on 637f6c3. SHA-256 of the following six concatenated files in order: `af01bac2cb08adb6081694889e3970c1d13db8c47bca101d4260cb068fe5422a`.
+
+- `10_Implementation/frontend/app/page.tsx`
+- `10_Implementation/frontend/app/globals.css`
+- `10_Implementation/frontend/lib/demo.ts`
+- `10_Implementation/frontend/tests/demo.test.mjs`
+- `10_Implementation/frontend/tests/browser_smoke.py`
+- `10_Implementation/frontend/tests/exceptions_smoke.py`
+
+| Check | Observed |
 |---|---|
-| Previous milestone | 18 Dec meeting record, four 19–20 Dec drafts, 12-slide whole-project defense, prior midterm and all old prototype/QA artifacts retained; 20 Dec repo snapshot archived, no prior PB tests newly run |
-| New source review | PDF 28 Dec (15 pp), PPTX 17 slides (incl. final architecture and clinician feedback), scope and source-position mapping completed |
-| Agent context | README, AGENTS, CLAUDE, GEMINI, dated plan/architecture/traceability, permission and status registers updated |
-| Frontend | `10_Implementation/frontend`: React/Next.js, TS and responsive CSS; six role workspaces and one mock worker; synthetic shared record, local storage, form validation and service boundary |
-| Mock workflow | Guardian verification/consents, draft intake, sample job queue/processing/failure/source evidence, missing-item and urgent routing, scheduling, manual and cited clinician review/fictional signed outcome, draft/reject/approval, home/patient/therapist observation, trend review and two plan versions, audit and staff-assignment toggle |
-| Service-level checks | Node 24.24.0, `npm test`: 10/10 passed on 31 Dec (final service revision), positive and negative scenarios; see tests/demo.test.mjs |
-| TypeScript | `npm run typecheck`: passed on 31 Dec after latest service/UI changes |
-| Build | Next.js 15.5.31, `npm run build`: final source build exited 0 on 31 Dec (static route /, 8.46 kB route, 111 kB first-load JS) |
-| Interactive browser QA | Not run to completion: local Chromium wrapper exists but underlying executable is missing; smoke script included, first task for a browser-capable environment. No visual, mobile, reload or end-to-end pass claimed. |
-| Real backend/NLP/database | Not implemented: deterministic mock only; service/worker/data seams documented |
-| Production NFRs / FHIR / regulatory | Open; no clinical training, licensing, production privacy, deployment, FHIR certification or clinical validation established |
+| npm test | 13 tests, 13 passed, 0 failed, including unsupported evidence, conflict and stale plan checks |
+| npm run typecheck | Passed |
+| npm run build | Next.js 15.5.31 produced static route / |
+| python tests/browser_smoke.py | Passed at 1440 and WIDTH=390 on both the standalone bundle and the Next.js production server. All six roles, booking denial and recovery, draft privacy, observations, version history, administrator event, reload and withdrawal. No page errors. |
+| python tests/exceptions_smoke.py | Passed on both desktop builds. Failed worker, urgent booking block, clinician action, booking, manual review and referral without a plan. |
 
-## Open gaps for Tuesday (not Done)
-- Run browser smoke test and manually demonstrate each role on desktop/mobile; check persistence, focus/navigation, state/error feedback. Fix any discovered UI issues.
-- FR01/02 demo link/role checks are local placeholders, one episode only; real identity and case-level isolation require server implementation.
-- FR04/05 simulated report reference and illustrative intake response only; no real upload or licensed screening. Broaden form validation and mock file metadata.
-- FR06 fixed synthetic gap and negation fixtures, no true conflict detection/clinical NLP. FR07 seeded urgent flag only. FR09 exact source refs, no real AI or sentence extraction.
-- FR13 extend reminders and fuller activity/task controls; FR14 counts and notes instead of validated clinical trend/exception inference. FR16 local audit, not tamper-evident storage.
-- FR17–23 and research governance release, actual FHIR import/export, i18n/offline/NFR validation remain deferred per priority. Review production dependencies only after P0 demo.
-- Do not assign a percentage complete or claim clinical validation. Record browser tests, revised requirement coverage, actual screenshots and any supervisor feedback after testing.
-
-Read [next tasks](NEXT_TASKS.md) for owners and [traceability](2026-12-31_Implementation_Baseline/REQUIREMENTS_TRACEABILITY.md) for acceptance criteria. Source files are engineering summaries; original supervisor attachments are held by the team, not republished.
+Browser evidence is Chromium viewport testing, with one synthetic case. Physical devices, assistive technology, clinical accuracy, model evaluation, production security, real integrations and independent acceptance remain open. NFRs and FR17–23 are tracked separately. Earlier PB and Jira test counts do not apply.

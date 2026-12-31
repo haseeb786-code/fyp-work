@@ -1,5 +1,5 @@
 # ASD CareAssist frontend
-Initial interactive React / Next.js / TypeScript prototype for the **5 January 2027** supervisor demonstration. It is **not production software**. See [active requirements](../../00_Current_Baseline/2026-12-31_Implementation_Baseline/REQUIREMENTS_TRACEABILITY.md) and [architecture](../../00_Current_Baseline/2026-12-31_Implementation_Baseline/ARCHITECTURE.md).
+Interactive React / Next.js / TypeScript prototype for the **5 January 2027** supervisor demonstration. It is **not production software**. See [active requirements](../../00_Current_Baseline/2026-12-31_Implementation_Baseline/REQUIREMENTS_TRACEABILITY.md) and [architecture](../../00_Current_Baseline/2026-12-31_Implementation_Baseline/ARCHITECTURE.md).
 
 ## Local run
 Requires Node 22.13+ (Node 24 recommended).
@@ -36,5 +36,7 @@ With a working Python + Playwright Chromium installation and a running developme
 python -m pip install playwright
 python -m playwright install chromium
 python tests/browser_smoke.py
+WIDTH=390 python tests/browser_smoke.py
+python tests/exceptions_smoke.py
 ```
-Set CHROMIUM_PATH if using a separately installed browser, DEMO_URL if not localhost:3000, and DEMO_SCREENSHOT to save an optional local mobile screenshot. Script is prepared but not executed to completion in the initial environment (missing executable). Service tests and the TypeScript build are separate checks.
+Set CHROMIUM_PATH if using a separately installed browser, DEMO_URL if not localhost:3000, and DEMO_SCREENSHOT to save an optional local mobile screenshot. Set SHOTS to an existing output folder for screenshots. See [audit](../../00_Current_Baseline/IMPLEMENTATION_STATUS.md) for tested environments and limits.
