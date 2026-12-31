@@ -1,4 +1,12 @@
-# Context and Scope Change Log
+# Context and scope change log
+
+## 2026-12-31 · Implementation baseline adopted
+- Supervisor group instruction: development starts, interactive frontend actions due 5 Jan 2027. Reviewed the 28 Dec care-process PDF and 17-slide NLP architecture deck, including slide 16 queue-based topology and slide 17 physician feedback. User approved the recommended working approach.
+- Replaced active scope with six pilot human roles, one clinical coordinator agent, FR01–16 P0, B1–B14, four clinical gates, P1/P2 deferment. No ASD prediction in pilot. Source-specific constraints and planning choices recorded separately.
+- Added React/Next.js mockup starter, deterministic service boundary, six workspaces, synthetic local storage and initial tests; see current implementation status for measured results and gaps. No verified real AI/clinical backend claimed.
+- Preserved the exact 20 Dec commit on archive branch (and older materials); no prior file purged. Old PB/UC/Jira IDs retain historical meanings. No Jira mutations.
+- Next: browser QA and remaining P0 work, then supervisor demo. Maintain status per revision.
+
 
 ## 2026-12-20 · Review package synchronized
 
@@ -20,3 +28,4 @@
 - Created `00_Current_Baseline/` canonical Markdown index, current use cases, test matrix, permissions, evidence, decision register, implementation status and handoff.
 - Updated root entrypoints `README.md`, `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, and .agents context entrypoint for consistent agent onboarding.
 - Archived superseded content non-destructively; no application feature or clinical data altered.
+

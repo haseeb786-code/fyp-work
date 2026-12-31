@@ -1,0 +1,40 @@
+# ASD CareAssist frontend
+Initial interactive React / Next.js / TypeScript prototype for the **5 January 2027** supervisor demonstration. It is **not production software**. See [active requirements](../../00_Current_Baseline/2026-12-31_Implementation_Baseline/REQUIREMENTS_TRACEABILITY.md) and [architecture](../../00_Current_Baseline/2026-12-31_Implementation_Baseline/ARCHITECTURE.md).
+
+## Local run
+Requires Node 22.13+ (Node 24 recommended).
+```sh
+cd 10_Implementation/frontend
+npm install
+npm run dev
+# visit http://localhost:3000
+npm test
+npm run typecheck
+npm run build
+```
+Use `npm ci` if the lockfile is present. Do not add real medical data. No account, server, model or API key required. Browser localStorage holds the fictional journey across roles/reloads. Reset Demo clears it. The role switch is not authentication. Mock job start/finish buttons simulate async queue transitions; no real processing, extraction, de-identification or inference. Input report field references a fictional file only.
+
+## Demo walkthrough
+1. Parent: register a fictional child, simulate link verification, grant care consent (media/research are independent).
+2. Load sample, optionally seed urgency, save draft and submit. Sample has a missing item.
+3. Coordinator: queue job, start worker, finish simulation or fail. Request a missing item; parent submits a response. This invalidates the prior evidence draft, so re-run the job if needed.
+4. If urgent, clinician records fictional action before coordinator books appointment. Coordinator books.
+5. Clinician: review the source-linked brief, or review raw sources manually; save assessment note and sign an explicitly fictional outcome. Refer/discharge prevents plan creation.
+6. Clinician selects an example library option, enters a reason, prepares draft. Verify family cannot see it before actual clinician-demo approval of that version. Approve.
+7. Patient or caregiver records the example activity; therapist records session and review note. Clinician prepares a revision and approves it. Previous approved versions remain listed.
+8. Administrator reviews event history and toggles a mock staff assignment. Try role-gated actions and withdrawal; reset when finished.
+
+## Folder contract
+`app/` React presentation; `lib/demo.ts` typed service command/state boundary (tiers 2–4 represented as deterministic fake, not actual deployment); `lib/storage.ts` synthetic local persistence; `tests/` automated service boundary checks. Production frontend should use REST adapter and actual server authorization. Style is plain responsive CSS at this stage, not Tailwind/shadcn; avoid changing framework before review.
+
+## Limitations
+Single fictitious episode and simulated assignment/verification, no real staff login/MFA, no real upload, no actual approved screening instrument or score, no automated NLP models, no production privacy/security, no real scheduling/notifications, no robust offline service worker, no externally validated FHIR import/export, no P1/P2 implementation. Drafts and audit are local and editable through browser tooling. The source-linked NLP output is deterministic verbatim demonstration data, not inferred clinical facts. The full P0 specification is the target; further QA/feature completion is required before presentation. Read [actual status](../../00_Current_Baseline/IMPLEMENTATION_STATUS.md).
+
+## Optional browser smoke test
+With a working Python + Playwright Chromium installation and a running development server:
+```sh
+python -m pip install playwright
+python -m playwright install chromium
+python tests/browser_smoke.py
+```
+Set CHROMIUM_PATH if using a separately installed browser, DEMO_URL if not localhost:3000, and DEMO_SCREENSHOT to save an optional local mobile screenshot. Script is prepared but not executed to completion in the initial environment (missing executable). Service tests and the TypeScript build are separate checks.

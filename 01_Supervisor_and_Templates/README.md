@@ -1,3 +1,5 @@
+> **Current update:** See the [31 December source summary and document index](../00_Current_Baseline/2026-12-31_Implementation_Baseline/README.md). The new 28 Dec PDF and 17-slide NLP PPTX take priority. The raw group-shared files are not republished to this public repo; request originals from the team.
+
 # Supervisor templates and reference material
 
 The supervisor provided the first set at the **first meeting** for use when relevant. The [18 December meeting](../00_Current_Baseline/2026-12-18_Meeting_05/README.md) requested four specific [project documents](../00_Current_Baseline/Review_Package/README.md). Use the files below as references and keep completed work in the review package.
@@ -20,3 +22,4 @@ The supervisor provided the first set at the **first meeting** for use when rele
 [FYP Template - MIS.docx](Report_Format/FYP%20Template%20-%20MIS.docx) is the separate university report template. It is outside the eight-file archive.
 
 The first-meeting files are preserved as supplied. Older Word files can contain links to local Word templates. They are useful as layout references without installing any external templates.
+

@@ -1,6 +1,6 @@
 # Historical conversation index
 
-Use the [current plan](../../00_Current_Baseline/README.md), [meeting 5](../../00_Current_Baseline/2026-12-18_Meeting_05/README.md) and [presentation guide](PRESENTATION_BASELINE.md) for the active work. The following logs document earlier discussions.
+Read [AGENTS.md](../../AGENTS.md) and the [31 December implementation baseline](../../00_Current_Baseline/README.md) for active work. The earlier meeting 5 record and presentation guide are historical. These logs document earlier discussions; neither old epics nor old NLP designs supersede the current source.
 
 | # | Date | Topic / file |
 | --- | --- | --- |
@@ -19,3 +19,4 @@ Use the [current plan](../../00_Current_Baseline/README.md), [meeting 5](../../0
 | 13 | 2026-12-02 | [Untitled](chats/13_2026-12-02_untitled_bb7207a1.md) |
 | 14 | 2026-12-02 | [Jira connection](chats/14_2026-12-02_connect_to_jira_account_9f25062d.md) |
 | 15 | 2026-12-02 | [Context sync](chats/15_2026-12-02_syncing_anti_gravity_context_across_devices_dd9aa1a9.md) |
+

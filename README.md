@@ -1,33 +1,28 @@
-# FYP 36 · AI-Assisted Diagnostic and Treatment Management (ASD)
+# FYP 36 — ASD CareAssist
+AI-Assisted Autism Spectrum Disorder (ASD) Care & Management Platform · CUST Software Engineering  
+Team: Abdul Haseeb, Raja Mustafa, Muhammad Taha · Supervisor: Shahzad Rafiq
 
-Capital University of Science & Technology · Department of Software Engineering
-Abdul Haseeb, Muhammad Taha and Raja Mustafa · Supervisor Shahzad Rafiq
+**Active baseline: 31 December 2026 — development has started. Next review: Tuesday, 5 January 2027 (PKT).** The supervisor's new care-process requirements (28 Dec) and Applied NLP architecture deck supersede conflicting older plans.
 
-**Start with the [18 December 2026 supervisor instructions](00_Current_Baseline/2026-12-18_Meeting_05/README.md).** The [current work plan](00_Current_Baseline/README.md) follows meeting 5. The team prepared the four drafts below for review on 19–20 December. The supervisor’s original slides and confirmation of individual assignments are still pending.
+## Start here
+- [Current baseline](00_Current_Baseline/README.md): authoritative scope, decisions and handoff.
+- [Architecture and NLP](00_Current_Baseline/2026-12-31_Implementation_Baseline/ARCHITECTURE.md): four-tier React/API/async NLP/data design, T1–T4 and 4+1 views.
+- [Requirements and screen/action map](00_Current_Baseline/2026-12-31_Implementation_Baseline/REQUIREMENTS_TRACEABILITY.md): all FR-01–23, B1–B14, NFRs and planned tests.
+- [Development plan](00_Current_Baseline/NEXT_TASKS.md): Tuesday milestone, six epic workstreams, individual assignments and testing.
+- [Implementation evidence](00_Current_Baseline/IMPLEMENTATION_STATUS.md): what exists versus what is unverified.
+- [Frontend](10_Implementation/frontend/README.md): runnable React/Next.js mockup starter, mock service and tests.
 
-## Review package
+## Product
+A consent-governed longitudinal record links caregivers, patients, clinical coordinators, clinicians, therapists and administrators. The single clinical AI agent organizes evidence, identifies gaps and drafts options; it does not diagnose, prescribe or approve. P0 is a safe registration-to-follow-up pilot, not a validated clinical product.
 
-| Draft | Read on GitHub | Download |
-| --- | --- | --- |
-| Business Architecture | [Markdown](00_Current_Baseline/Review_Package/01_Business_Architecture/FYP36_Business_Architecture.md) | [Word](00_Current_Baseline/Review_Package/01_Business_Architecture/FYP36_Business_Architecture.docx) · [PDF](00_Current_Baseline/Review_Package/01_Business_Architecture/FYP36_Business_Architecture.pdf) |
-| Solution Architecture | [Markdown](00_Current_Baseline/Review_Package/02_Solution_Architecture/FYP36_Solution_Architecture.md) | [Word](00_Current_Baseline/Review_Package/02_Solution_Architecture/FYP36_Solution_Architecture.docx) · [PDF](00_Current_Baseline/Review_Package/02_Solution_Architecture/FYP36_Solution_Architecture.pdf) |
-| Product Backlog | [Markdown](00_Current_Baseline/Review_Package/03_Product_Backlog/FYP36_Product_Backlog.md) | [Word](00_Current_Baseline/Review_Package/03_Product_Backlog/FYP36_Product_Backlog.docx) · [PDF](00_Current_Baseline/Review_Package/03_Product_Backlog/FYP36_Product_Backlog.pdf) |
-| Software Development Plan | [Markdown](00_Current_Baseline/Review_Package/04_Software_Development_Plan/FYP36_Software_Development_Plan.md) | [Word](00_Current_Baseline/Review_Package/04_Software_Development_Plan/FYP36_Software_Development_Plan.docx) · [PDF](00_Current_Baseline/Review_Package/04_Software_Development_Plan/FYP36_Software_Development_Plan.pdf) |
+## Repository map
+| Path | Status |
+|---|---|
+| `00_Current_Baseline/` | Active scope and implementation ledger; dated prior materials retained |
+| `10_Implementation/` | Active development |
+| `01_Supervisor_and_Templates/` | Reference index and earlier templates |
+| `02_Vision_and_Business/`, `03_Presentations_and_Defense/`, `04_Diagrams_and_Architecture/`, `05_Images_and_Media/`, `06_Prototype_and_Jira/`, `08_Antigravity_Chats/` | Historical or supporting materials, not an active spec |
+| `07_Coursework_and_Labs/` | Separate coursework |
+| `99_Archive/` | Preserved prior baseline and delivery evidence |
 
-[Abdul Haseeb’s 12-slide presentation](03_Presentations_and_Defense/2026-12-20_Abdul_Haseeb/FYP36_Abdul_Haseeb_Defense.pptx) · [Speaker notes and build instructions](03_Presentations_and_Defense/2026-12-20_Abdul_Haseeb/README.md) · [Supervisor templates and reference files](01_Supervisor_and_Templates/README.md) · [Original ZIP](01_Supervisor_and_Templates/First_Meeting/asd_base_case_and_srs.zip)
-
-## What the team will demonstrate
-
-Parents can complete free screening and choose whether to enter clinical care. For clinical intake, the system must check the guardian link and consent. A therapist submits evidence. The assigned lead physician decides whether to approve the clinical report, return it for missing information or release a separately reviewed family summary. The workflow must still work when AI is unavailable.
-
-The proposed backlog contains **6 epics, 25 stories and 54 planned tests**. The five-week core covers the first three epics, 13 stories and 29 planned tests. The [week-one target](00_Current_Baseline/IMPLEMENTATION_STATUS.md) is a working intake demo using synthetic data. No test execution or implementation percentage is claimed.
-
-## Find your starting point
-
-- [Agent handoff](AGENTS.md) and [open decisions](00_Current_Baseline/DECISIONS_AND_OPEN_ITEMS.md)
-- [Meeting transcript excerpts](00_Current_Baseline/2026-12-18_Meeting_05/Transcript_Excerpts.md) and [both supervisor sketches](00_Current_Baseline/2026-12-18_Meeting_05/Engineering_Sheets.pdf)
-- [Architecture references](04_Diagrams_and_Architecture/README.md), [business context](02_Vision_and_Business/README.md) and [project media](05_Images_and_Media/README.md)
-- [Delivered midterm, slides and historical tests](99_Archive/2026-12-10_Midterm/README.md), [prototype and Jira history](06_Prototype_and_Jira/README.md) and [archive](99_Archive/README.md)
-- [Earlier conversations](.agents/context/INDEX.md) and [separate coursework](07_Coursework_and_Labs/README.md)
-
-The midterm documented 18 use cases and 69 planned tests. Keep those IDs for traceability. The revised backlog uses its own PB identifiers. See [the change log](00_Current_Baseline/CHANGELOG_CONTEXT.md) before comparing versions.
+**Agent onboarding:** [AGENTS.md](AGENTS.md) is the single instruction entrypoint for Codex, Claude, Gemini, Antigravity and other contributors. Do not treat old test plans or mockups as evidence of production completion. No real patient information, secrets, or privately shared supervisor originals should be committed to this public repository.

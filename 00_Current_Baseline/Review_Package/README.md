@@ -1,3 +1,5 @@
+> **Historical 18–20 December 2026 drafts.** Superseded where inconsistent by the [31 December implementation baseline](../2026-12-31_Implementation_Baseline/README.md). All original drafts are preserved. The instructions below describe the old planning milestone, not current scope.
+
 # Four drafts for supervisor review
 
 The [18 December meeting](../2026-12-18_Meeting_05/README.md) defines the required work. These files preserve the team’s version 0.1 drafts. Business Architecture, Solution Architecture and Product Backlog are dated 19 December. Software Development Plan is dated 20 December. All four drafts are now present even where an earlier draft lists the next document as pending.
@@ -12,3 +14,4 @@ The [18 December meeting](../2026-12-18_Meeting_05/README.md) defines the requir
 Read the business workflow first. Follow the scenarios into the solution design, then use the backlog for story criteria and tests. The development plan covers delivery, individual evidence, integration and review.
 
 For the working demonstration, begin with [the week-one checklist](../IMPLEMENTATION_STATUS.md). The [individual presentation](../../03_Presentations_and_Defense/2026-12-20_Abdul_Haseeb/README.md) covers the full project. It gives no student a final module assignment.
+

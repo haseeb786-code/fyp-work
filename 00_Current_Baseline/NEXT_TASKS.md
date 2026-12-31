@@ -1,28 +1,26 @@
-# Work for the next review
+# Development plan — milestone Tuesday 5 Jan 2027 (PKT)
+The user approved continuation in the existing repository, latest architecture precedence, responsive web, all six human roles, simulated backend/AI for Tuesday, and workstream restructuring as needed. The team split below is a proposed implementation assignment preserving Haseeb/ Mustafa/ Taha E01/E02/E03 ownership intent; supervisor confirmation still pending.
 
-The team has drafted the [four requested documents](Review_Package/README.md) and [Haseeb’s individual presentation](../03_Presentations_and_Defense/2026-12-20_Abdul_Haseeb/README.md). The checklist below records planned work. Check an item only when the supporting evidence is available.
+| Date | Goal | Owner(s) | Proof |
+|---|---|---|---|
+| 31 Dec | Dated baseline, source mapping, shared contract, frontend startup | Haseeb + all | commit, requirements and runnable source |
+| 1 Jan | Navigation, responsive role UX, guardian link/consent/intake, queue | Haseeb + Mustafa | click path, negative cases |
+| 2 Jan | Coordinator appointments/gaps/urgent, clinician evidence/assessment, async mock NLP | Mustafa + Taha + Haseeb | connected state and role gate checks |
+| 3 Jan | Plan draft/approval, family/patient activities, therapist session and versioned follow-up | Taha + Mustafa | complete B1–14 flow |
+| 4 Jan | End-to-end browser QA, FR mapping, missing controls, responsive evidence, rehearsal | All; cross-review | test results with revision, defects, demo walkthrough |
+| 5 Jan | Show integrated mockup in supervisor review | All | live demo, feedback and new decisions |
 
-## Before the meeting
+## Immediate backlog
+- [x] Read and reconcile supervisor documents; update agent entrypoints and preserve historical scope.
+- [x] Install dependencies, run service tests, type-check and build final frontend source (see evidence status).
+- [ ] Run frontend in a browser-capable environment; verify the exact revision in desktop and mobile browser.
+- [ ] Complete any missing FR01–16 screen/action and role/record checks; test workflow from clean data and negative branches. Prioritize manual workflow with unavailable AI and incomplete evidence.
+- [ ] Review visual polish, accessibility, Urdu-readiness and offline draft behavior; simple mobile interactions. Implement only P0 before stretch modules.
+- [ ] Record test results with exact actual output, date/tester and commit. Collect screenshots, independent QA and walkthrough.
+- [ ] Make Tuesday demo rehearsable: parent grants consent → intake → coordinator queues NLP → clinician handles urgent concern if any → coordinator requests gaps/books → clinician reviews source brief/signs → approves draft → patient and therapist log → trend → revision approval → admin audit.
+- [ ] After supervisor review, select backend/hosting, validate clinical library and questionnaire licence, confirm model/data evaluation and FHIR profiles; only then implement production services.
 
-- [ ] Compare the four drafts with the [18 December notes](2026-12-18_Meeting_05/README.md) and note any disagreements.
-- [ ] Prepare a suggested split across Parent, Therapist and Physician/Admin. All three students should be able to explain the full care workflow.
-- [ ] Each student prepares a personal presentation and explains their own contribution. Only Haseeb’s updated deck is included here.
-- [ ] Take the [open decisions](DECISIONS_AND_OPEN_ITEMS.md) to the meeting. Confirm original slide terms, acceptance criteria, the calendar and the 30% calculation.
+## Team work
+Haseeb: E01, E06, service/AI boundary, test/evidence and coordination. Mustafa: E02, role dashboards, E05 therapist/progress UI, responsive design. Taha: E03 clinical workflow, E04 plan service and E05 version approval, data contracts. All must understand project, use one state model, avoid duplicate API schemas, review another member's branch and record completed evidence.
 
-## First working increment
-
-- [ ] Agree on child and guardian identifiers, consent states, staff assignments, file access, audit fields, API messages and the queue contract. Use synthetic fixtures only.
-- [ ] Implement the dashboard, base form, data management form and master-detail pattern. Review the screens before completing the story.
-- [ ] Deliver PB-US01–04. Link a guardian and child, capture consent, offer free non-diagnostic screening and persist clinic intake with requested files.
-- [ ] Demonstrate that incomplete data, revoked consent, missing evidence and another child’s identifier block the relevant action.
-- [ ] Verify storage and queue delivery after reload. Record the nine intake test results, independent QA, user feedback, unresolved defects and the weekly demonstration.
-
-## Proposed sequence after the first week
-
-| Window | Working evidence |
-| --- | --- |
-| Weeks 2–3 | An assigned therapist submits an assessment. In parallel, a physician can inspect a synthetic case, request missing evidence and review report wording. |
-| Week 4 | Demonstrate integrated intake, assessment, report approval and the separate release of a family result. |
-| Week 5 | Repeat regression checks, resolve or disclose defects, and show the revision, evidence and each person’s progress. |
-
-Read the [development plan](Review_Package/04_Software_Development_Plan/FYP36_Software_Development_Plan.md) for dependencies, schedules, review responsibilities and status reporting.
+Definition of ready: linked FR/B, screen, action, fixtures, success/failure criteria, owner. Definition of demo done: integrated clickable UI, no inert critical button, explicit errors, mock state persists, tests and known gaps documented. Production Done additionally requires real server auth, data/clinical validations, NFR QA and supervisor/user acceptance. Do not use mock demo as 30% completion measure.
