@@ -40,3 +40,6 @@ WIDTH=390 python tests/browser_smoke.py
 python tests/exceptions_smoke.py
 ```
 Set CHROMIUM_PATH if using a separately installed browser, DEMO_URL if not localhost:3000, and DEMO_SCREENSHOT to save an optional local mobile screenshot. Set SHOTS to an existing output folder for screenshots. See [audit](../../00_Current_Baseline/IMPLEMENTATION_STATUS.md) for tested environments and limits.
+
+## January 5 hardening
+The automatic NLP button runs a simulated queue with short timers; manual worker controls remain for rehearsing failures. Each job and draft has a distinct identity. Use the raw source review action for manual fallback; reschedule or cancel an unsigned assessment with a reason. Storage failures are shown explicitly. These controls remain fictional and browser-only.
