@@ -7,6 +7,7 @@ import {
   roles,
   library,
   currentPlan,
+  sourceMatches,
   type DemoState,
   type Command,
   type Role,
@@ -121,6 +122,9 @@ export default function Home() {
   const [s, setS] = useState<DemoState>(initialState);
   const [role, setRole] = useState<Role>("guardian");
   const [loaded, setLoaded] = useState(false);
+  const [storageWarning, setStorageWarning] = useState(false);
+  const [cancelReason, setCancelReason] = useState("");
+  const [auditFilter, setAuditFilter] = useState("");
   const [notice, setNotice] = useState<{ ok: boolean; text: string } | null>(
     null,
   );
@@ -156,8 +160,20 @@ export default function Home() {
     setLoaded(true);
   }, []);
   useEffect(() => {
-    if (loaded) saveDemo(s);
+    if (loaded) setStorageWarning(!saveDemo(s));
   }, [s, loaded]);
+  useEffect(() => {
+    if (!loaded || s.jobMode !== "automatic" || !s.jobId || !["queued", "processing"].includes(s.job)) return;
+    const jobId = s.jobId;
+    const stage = s.job;
+    const timer = window.setTimeout(() => {
+      setS(previous => {
+        const command: Command = stage === "queued" ? { type: "worker-start", jobId } : { type: "worker-complete", jobId };
+        return dispatch(previous, "coordinator", command).state;
+      });
+    }, stage === "queued" ? 650 : 1400);
+    return () => window.clearTimeout(timer);
+  }, [loaded, s.jobMode, s.jobId, s.job]);
   function run(cmd: Command) {
     const result = dispatch(s, role, cmd);
     if (result.ok) setS(result.state);
@@ -177,6 +193,7 @@ export default function Home() {
   const selectRole = (next: Role) => {
     window.scrollTo(0, 0);
     setRole(next);
+    setPreference(s.preference);
     if (s.intake.conflict)
       setRequest("Please clarify the different activity reports.");
     setNotice(null);
@@ -219,9 +236,9 @@ export default function Home() {
                         : "Record home and session activities";
   const gates = [
     ["Guardian consent", s.linked && s.consent.care],
-    ["Clinician decision", s.decision !== "pending"],
-    ["Care plan release", s.plans.length > 0],
-    ["Plan change", s.plans.length > 1],
+    ["Clinician decision", access && s.decision !== "pending"],
+    ["Care plan release", access && !!plan],
+    ["Plan change", access && !!plan && s.plans.length > 1],
   ] as const;
   function planView() {
     return plan ? (
@@ -242,6 +259,10 @@ export default function Home() {
           </p>
         )}
         <hr />
+        {role === "patient" && <div className="patient-choices" aria-label="Quick activity response">
+          <Action onClick={() => run({ type: "log", text: "Fictional activity completed" })}>I completed it</Action>
+          <Action secondary onClick={() => run({ type: "log", text: "Fictional activity: help requested" })}>I need help</Action>
+        </div>}
         <Field
           label={
             role === "therapist"
@@ -301,13 +322,15 @@ export default function Home() {
       >
         <div className="job">
           <Status value={s.job} good={s.job === "ready"} />
+          <small aria-live="polite">{s.jobId ?? "No job yet"} · {s.jobMode === "automatic" ? "Automatic simulation" : "Manual demonstration"}</small>
           <div className="pipeline">
             {[
               "Consent check",
               "De-identify (mock)",
-              "Preprocess",
-              "Tag / extract",
-              "Cited draft",
+              "Normalize / tokenize (mock)",
+              "T1 extract / T2 tag",
+              "T3 cited draft",
+              "T4 gaps / conflicts",
             ].map((p, i) => (
               <span
                 key={p}
@@ -325,29 +348,30 @@ export default function Home() {
           </div>
         </div>
         <div className="actions">
-          <Action
-            onClick={() => run({ type: "queue" })}
+          <Action onClick={() => run({ type: "queue", mode: "automatic" })} disabled={["queued", "processing", "ready"].includes(s.job)}>Run automatic NLP simulation</Action>
+          <Action secondary
+            onClick={() => run({ type: "queue", mode: "manual" })}
             disabled={["queued", "processing", "ready"].includes(s.job)}
           >
             Queue document job
           </Action>
           <Action
             secondary
-            onClick={() => run({ type: "worker-start" })}
+            onClick={() => run({ type: "worker-start", jobId: s.jobId ?? "" })}
             disabled={s.job !== "queued"}
           >
             Start mock worker
           </Action>
           <Action
             secondary
-            onClick={() => run({ type: "worker-complete" })}
+            onClick={() => run({ type: "worker-complete", jobId: s.jobId ?? "" })}
             disabled={s.job !== "processing"}
           >
             Finish simulation
           </Action>
           <Action
             secondary
-            onClick={() => run({ type: "worker-complete", fail: true })}
+            onClick={() => run({ type: "worker-complete", jobId: s.jobId ?? "", fail: true })}
             disabled={s.job !== "processing"}
           >
             Simulate failure
@@ -361,8 +385,10 @@ export default function Home() {
         )}
         {s.job === "ready" && (
           <div className="records">
+            <p className={s.gap ? "warning" : "success-text"}>{s.gap ? "T4: Follow-up evidence requires clarification." : "T4: No seeded gap remains."} · INTAKE-001 checklist</p>
+            {s.evidence.some(e => !sourceMatches(s, e)) && <p className="warning">Unsupported evidence withheld. Use manual source review.</p>}
             {s.evidence
-              .filter((e) => e.sourceId.trim() && e.quote.trim())
+              .filter((e) => sourceMatches(s, e))
               .map((e) => (
                 <article key={e.id}>
                   <div className="evidence-top">
@@ -398,6 +424,7 @@ export default function Home() {
           {roleOrder.map((r) => (
             <button
               key={r}
+              aria-current={role === r ? "page" : undefined}
               className={role === r ? "nav active" : "nav"}
               onClick={() => selectRole(r)}
             >
@@ -427,6 +454,8 @@ export default function Home() {
                 setTrend("");
                 setDecisionReason("");
                 setUrgentReason("");
+                setCancelReason("");
+                setAuditFilter("");
                 setRequest(
                   "Please provide the missing synthetic report reference.",
                 );
@@ -463,6 +492,7 @@ export default function Home() {
             for clinical use.
           </span>
         </div>
+        {storageWarning && <p className="warning" role="alert">Browser storage is unavailable. Changes are temporary until storage is restored.</p>}
         <section
           className="journey"
           hidden={role === "admin" || (!access && role !== "guardian")}
@@ -865,9 +895,10 @@ export default function Home() {
                     value={slot}
                     onChange={setSlot}
                   />
-                  <Action onClick={() => run({ type: "book", slot })}>
-                    Book assessment
+                  <Action disabled={s.decision !== "pending"} onClick={() => run({ type: "book", slot })}>
+                    {s.appointment ? "Reschedule assessment" : "Book assessment"}
                   </Action>
+                  {s.appointment && s.decision === "pending" && <><Field label="Cancellation reason" value={cancelReason} onChange={setCancelReason} /><Action secondary onClick={() => { if (run({type:"cancel-booking", reason:cancelReason})) setCancelReason(""); }}>Cancel appointment</Action></>}
                   {s.appointment && (
                     <p className="success-text">Booked: {s.appointment}</p>
                   )}
@@ -946,6 +977,7 @@ export default function Home() {
                       >
                         Record evidence review
                       </Action>
+                      <Action secondary onClick={() => run({ type: "review", note: assessment, manual: true })}>Review raw sources manually</Action>
                       {s.reviewed && <Status value="Reviewed" good />}
                       <Field
                         label="Reason / signed demo outcome"
@@ -1009,6 +1041,7 @@ export default function Home() {
                     <>
                       <Status value={"Signed · " + s.decision} good />
                       <p>{s.assessment}</p>
+                      {s.signedDecision && <small>{s.signedDecision.actor} · {new Date(s.signedDecision.at).toLocaleString()} · {s.signedDecision.reason}</small>}
                     </>
                   )}
                 </>
@@ -1059,7 +1092,7 @@ export default function Home() {
                       <h3>{s.draft.activity}</h3>
                       <p>{s.draft.goal}</p>
                       <small>
-                        Source: {s.draft.libraryRef} · {s.draft.reason}
+                        Source: {s.draft.libraryRef} · {s.draft.id ?? "Legacy draft — reject and prepare again"} · {s.draft.reason}
                       </small>
                       <div className="actions">
                         <Action
@@ -1067,6 +1100,7 @@ export default function Home() {
                             run({
                               type: "approve-plan",
                               version: s.draft!.version,
+                              draftId: s.draft!.id,
                             })
                           }
                         >
@@ -1235,9 +1269,10 @@ export default function Home() {
               title="Audit history"
               desc="Append-only in the demo service. Browser persistence is not tamper-proof or a real audit system."
             >
+              <Field label="Filter audit events" value={auditFilter} onChange={setAuditFilter} placeholder="Actor, action, source or version" />
               {s.audit.length ? (
                 <div className="records audit">
-                  {[...s.audit].reverse().map((a) => (
+                  {[...s.audit].reverse().filter(a => [a.actor,a.action,a.source,a.approval,String(a.version)].some(v => v.toLowerCase().includes(auditFilter.trim().toLowerCase()))).map((a) => (
                     <article key={a.id}>
                       <strong>
                         {a.actor} · {a.action}

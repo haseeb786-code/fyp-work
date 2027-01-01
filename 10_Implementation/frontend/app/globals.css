@@ -738,3 +738,11 @@ summary {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* January 5 refinement: clear focus, comfortable touch targets and readable pipeline. */
+.patient-choices {display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:14px 0;}
+.patient-choices .button {min-height:54px;font-size:16px;}
+.nav[aria-current="page"] {box-shadow:inset 3px 0 #8be2be;}
+.job small {margin:8px 0;}
+.pipeline {flex-wrap:wrap;}
+@media (max-width:600px) { .button,.nav,.reset {min-height:44px;} .patient-choices {grid-template-columns:1fr;} }

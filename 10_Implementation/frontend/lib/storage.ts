@@ -7,4 +7,4 @@ export function loadDemo():DemoState {
   } catch { /* fall back to a new demo */ }
   return initialState();
 }
-export function saveDemo(value:DemoState) { try { localStorage.setItem(KEY,JSON.stringify(value)); } catch { /* storage may be unavailable */ } }
+export function saveDemo(value:DemoState): boolean { try { localStorage.setItem(KEY,JSON.stringify(value)); return true; } catch { return false; } }

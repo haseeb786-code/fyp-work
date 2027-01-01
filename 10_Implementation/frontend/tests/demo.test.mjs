@@ -8,11 +8,15 @@ import {
 } from "../lib/demo.ts";
 
 function act(s, actor, command) {
+  if (["worker-start","worker-complete"].includes(command.type) && !("jobId" in command)) command = {...command, jobId:s.jobId};
+  if (command.type === "approve-plan" && !("draftId" in command)) command = {...command, draftId:s.draft?.id};
   const r = dispatch(s, actor, command);
   assert.equal(r.ok, true, r.message);
   return r.state;
 }
 function deny(s, actor, command) {
+  if (["worker-start","worker-complete"].includes(command.type) && !("jobId" in command)) command = {...command, jobId:s.jobId};
+  if (command.type === "approve-plan" && !("draftId" in command)) command = {...command, draftId:s.draft?.id};
   const r = dispatch(s, actor, command);
   assert.equal(r.ok, false, r.message);
   assert.strictEqual(r.state, s);
@@ -248,4 +252,65 @@ test("A new observation invalidates review for a pending revision", () => {
   s = draft(s);
   s = act(s, "guardian", { type: "log", text: "Updated observation" });
   deny(s, "clinician", { type: "approve-plan", version: 2 });
+});
+
+test("Replaced draft cannot be approved using old draft identity", () => {
+  let s = draft();
+  const oldId = s.draft.id;
+  s = act(s,"clinician",{type:"reject-plan",reason:"Demo correction"});
+  s = draft(s);
+  assert.equal(s.draft.version,1);
+  assert.notEqual(s.draft.id,oldId);
+  deny(s,"clinician",{type:"approve-plan",version:1,draftId:oldId});
+  s = approved(s);
+  assert.equal(s.plans[0].version,1);
+});
+test("Reject forged evidence and permit explicit manual review", () => {
+  let s = intake();
+  s = act(s,"coordinator",{type:"queue"});
+  s = act(s,"coordinator",{type:"worker-start"});
+  s = act(s,"coordinator",{type:"worker-complete"});
+  s = act(s,"coordinator",{type:"book",slot:"Demo"});
+  s.evidence[0].quote = "Invented statement";
+  s.evidence[0].statement = "Invented statement";
+  deny(s,"clinician",{type:"review",note:"Demo"});
+  s = act(s,"clinician",{type:"review",manual:true,note:"Verified original intake manually"});
+  assert.equal(s.reviewed,true);
+});
+test("Stale worker completion cannot process replacement job", () => {
+  let s = intake();
+  s = act(s,"coordinator",{type:"queue",mode:"automatic"});
+  const oldId=s.jobId;
+  s = act(s,"coordinator",{type:"worker-start"});
+  s = act(s,"admin",{type:"assign",assigned:false});
+  assert.equal(s.job,"cancelled");
+  s = act(s,"admin",{type:"assign",assigned:true});
+  s = act(s,"coordinator",{type:"queue"});
+  s = act(s,"coordinator",{type:"worker-start"});
+  deny(s,"coordinator",{type:"worker-complete",jobId:oldId});
+  s = act(s,"coordinator",{type:"worker-complete"});
+  assert.equal(s.job,"ready");
+});
+test("Appointment cancellation invalidates assessment review; coordinator can rebook", () => {
+  let s=ready();
+  deny(s,"therapist",{type:"cancel-booking",reason:"Demo"});
+  s=act(s,"coordinator",{type:"cancel-booking",reason:"Demo change"});
+  assert.equal(s.appointment,"");
+  deny(s,"clinician",{type:"decide",outcome:"asd",reason:"Stale review"});
+  s=ready(s);
+  assert.equal(s.reviewed,true);
+});
+test("Repeat trend review cannot revalidate a stale draft", () => {
+  let s=approved();
+  s=act(s,"therapist",{type:"log",text:"Session"});
+  s=act(s,"therapist",{type:"review-trend",note:"Progress"});
+  s=draft(s);
+  s=act(s,"guardian",{type:"log",text:"New home note"});
+  s=act(s,"therapist",{type:"review-trend",note:"Updated progress"});
+  deny(s,"clinician",{type:"approve-plan",version:2});
+});
+test("Plan approval rejects altered library content", () => {
+  const s=draft();
+  s.draft.goal="Unsupported goal";
+  deny(s,"clinician",{type:"approve-plan",version:1});
 });

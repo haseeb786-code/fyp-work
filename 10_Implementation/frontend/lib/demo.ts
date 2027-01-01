@@ -31,7 +31,7 @@ type Plan = {
   approver: string;
   reason: string;
 };
-type Draft = Omit<Plan, "approvedAt" | "approver">;
+type Draft = Omit<Plan, "approvedAt" | "approver"> & { id: string; observationCount: number; reviewId: number };
 type Evidence = {
   id: string;
   statement: string;
@@ -74,6 +74,10 @@ export type DemoState = {
   intake: Intake;
   submitted: boolean;
   job: Job;
+  jobId?: string;
+  jobMode?: "automatic" | "manual";
+  signedDecision?: { actor: string; at: string; reason: string };
+  reviewId?: number;
   evidence: Evidence[];
   gap: boolean;
   urgent: boolean;
@@ -154,18 +158,19 @@ export type Command =
   | { type: "consent"; scope: Scope; value: boolean }
   | { type: "save-intake"; value: Intake }
   | { type: "submit-intake" }
-  | { type: "queue" }
-  | { type: "worker-start" }
-  | { type: "worker-complete"; fail?: boolean }
+  | { type: "queue"; mode?: "automatic" | "manual" }
+  | { type: "worker-start"; jobId: string }
+  | { type: "worker-complete"; jobId: string; fail?: boolean }
   | { type: "urgent-review"; reason: string }
   | { type: "request-info"; reason: string }
   | { type: "resolve-info"; response: string }
   | { type: "book"; slot: string }
-  | { type: "review"; note: string }
+  | { type: "cancel-booking"; reason: string }
+  | { type: "review"; note: string; manual?: boolean }
   | { type: "decide"; outcome: Exclude<Decision, "pending">; reason: string }
   | { type: "draft-plan"; libraryId: string; reason: string }
   | { type: "reject-plan"; reason: string }
-  | { type: "approve-plan"; version: number }
+  | { type: "approve-plan"; version: number; draftId: string }
   | { type: "log"; text: string }
   | { type: "review-trend"; note: string }
   | { type: "preference"; text: string }
@@ -176,9 +181,13 @@ export type Outcome =
   | { ok: false; state: DemoState; message: string };
 const now = () => new Date().toISOString();
 const required = (v: string) => v.trim().length > 0;
+export const sourceMatches = (s: DemoState, e: Evidence) => {
+  const sources: Record<string, string> = { "INTAKE-001 / history": s.intake.history, "INTAKE-001 / concerns": s.intake.concerns, "INTAKE-001 / report reference": s.intake.reports };
+  return required(e.quote) && sources[e.sourceId] === e.quote && e.statement === e.quote;
+};
 const activeVersion = (s: DemoState) => s.plans.at(-1)?.version ?? 0;
 export const currentPlan = (s: DemoState) =>
-  s.consent.care ? (s.plans.at(-1) ?? null) : null;
+  s.linked && s.consent.care && s.decision === "asd" ? (s.plans.at(-1) ?? null) : null;
 export function dispatch(
   previous: DemoState,
   actor: Role,
@@ -192,6 +201,8 @@ export function dispatch(
   const s: DemoState = structuredClone(previous);
   let action: string = cmd.type;
   let source = "DEMO-EP-001";
+  let eventVersion: number | undefined;
+  let eventApproval: string | undefined;
   const authorized = (...r: Role[]) => r.includes(actor);
   const care = () => s.linked && s.consent.care;
   const assigned = () => s.staffAssigned && care();
@@ -222,6 +233,8 @@ export function dispatch(
         s.reviewed = false;
         s.draft = null;
         s.trendReviewed = false;
+        s.reminder = "";
+        s.reviewNote = "";
       }
       if (
         cmd.scope === "care" &&
@@ -235,7 +248,7 @@ export function dispatch(
     case "save-intake":
       if (!authorized("guardian") || !care() || s.submitted)
         return reject("Consent and an unsubmitted intake are required.");
-      s.intake = cmd.value;
+      s.intake = structuredClone(cmd.value);
       action = "Intake draft saved";
       break;
     case "submit-intake":
@@ -271,32 +284,35 @@ export function dispatch(
           "Active consent, submitted intake and assigned staff are required; no duplicate jobs.",
         );
       s.job = "queued";
+      s.jobId = "JOB-" + (s.audit.length + 1);
+      s.jobMode = cmd.mode ?? "manual";
+      s.evidence = [];
       s.reviewed = false;
-      source = "JOB-001";
+      source = s.jobId;
       break;
     case "worker-start":
       if (
         !authorized("coordinator", "clinician") ||
         !assigned() ||
         s.decision !== "pending" ||
-        s.job !== "queued"
+        s.job !== "queued" || !s.jobId || cmd.jobId !== s.jobId
       )
         return reject("Queued job and active consent required.");
       s.job = "processing";
       auditActor = "mock-worker";
-      source = "JOB-001";
+      source = s.jobId!;
       break;
     case "worker-complete":
       if (
         !authorized("coordinator", "clinician") ||
         !assigned() ||
         s.decision !== "pending" ||
-        s.job !== "processing"
+        s.job !== "processing" || !s.jobId || cmd.jobId !== s.jobId
       )
         return reject("Job is not processing or consent is unavailable.");
       s.job = cmd.fail ? "failed" : "ready";
       auditActor = "mock-worker";
-      source = "JOB-001";
+      source = s.jobId!;
       if (!cmd.fail) {
         // No inference: re-use exact input strings with explicit source references.
         s.evidence = [
@@ -358,6 +374,9 @@ export function dispatch(
       s.request = cmd.reason;
       s.reviewed = false;
       s.appointment = "";
+      s.job = "idle";
+      s.evidence = [];
+      source = "INTAKE-001 / clarification";
       break;
     case "resolve-info":
       if (
@@ -372,6 +391,7 @@ export function dispatch(
         );
       s.gap = false;
       s.intake.conflict = false;
+      s.intake.gaps = false;
       s.intake.reports += " | Response: " + cmd.response;
       s.request = "";
       s.job = "idle";
@@ -392,7 +412,17 @@ export function dispatch(
           "Resolve missing items and urgent review before booking.",
         );
       s.reviewed = false;
-      s.appointment = cmd.slot;
+      action = s.appointment ? "Assessment rescheduled" : "Assessment booked";
+      s.appointment = cmd.slot.trim();
+      source = "APPOINTMENT-001";
+      break;
+    case "cancel-booking":
+      if (!authorized("coordinator") || !assigned() || !s.appointment || s.decision !== "pending" || !required(cmd.reason))
+        return reject("Assigned coordinator, pending appointment and cancellation reason required.");
+      s.appointment = "";
+      s.reviewed = false;
+      action = "Assessment cancelled: " + cmd.reason.trim();
+      source = "APPOINTMENT-001";
       break;
     case "review":
       if (
@@ -409,16 +439,16 @@ export function dispatch(
           "Booked, complete case and clinician assessment note required. Finish or fail pending NLP first.",
         );
       if (
-        s.job === "ready" &&
+        !cmd.manual && s.job === "ready" &&
         (!s.evidence.length ||
-          s.evidence.some((e) => !required(e.sourceId) || !required(e.quote)))
+          s.evidence.some((e) => !sourceMatches(s, e)))
       )
         return reject("Reject source-less evidence; use manual review.");
       s.reviewed = true;
       s.assessment = cmd.note;
       s.correction = cmd.note;
       action = "Clinician evidence/assessment review";
-      source = s.job === "ready" ? "JOB-001" : "INTAKE-001 (manual review)";
+      source = !cmd.manual && s.job === "ready" ? (s.jobId ?? "JOB-001") : "INTAKE-001 (manual review)";
       break;
     case "decide":
       if (
@@ -433,6 +463,7 @@ export function dispatch(
           "Only the assigned clinician can sign a reviewed, complete assessment.",
         );
       s.decision = cmd.outcome;
+      s.signedDecision = { actor: "Demo clinician D01", at: now(), reason: cmd.reason.trim() };
       s.assessment += " | Signed decision reason: " + cmd.reason;
       action = "Clinician signed demo outcome: " + cmd.outcome;
       source = "ASSESSMENT-001";
@@ -454,6 +485,9 @@ export function dispatch(
       if (!item) return reject("Option must come from the example library.");
       s.draft = {
         version: activeVersion(s) + 1,
+        id: "DRAFT-" + (s.audit.length + 1),
+        observationCount: s.observations.length,
+        reviewId: s.reviewId ?? 0,
         goal: item.goal,
         activity: item.title,
         libraryRef: item.id,
@@ -472,7 +506,9 @@ export function dispatch(
         !required(cmd.reason)
       )
         return reject("Clinician and rejection reason required.");
-      source = s.draft.libraryRef;
+      source = s.draft.libraryRef + " / " + s.draft.id;
+      eventVersion = s.draft.version;
+      eventApproval = "rejected draft";
       s.draft = null;
       action = "Clinician rejected draft";
       s.correction = cmd.reason;
@@ -484,13 +520,16 @@ export function dispatch(
         !s.draft ||
         (s.plans.length && !s.trendReviewed) ||
         s.draft.version !== cmd.version ||
+        !s.draft.id || cmd.draftId !== s.draft.id ||
+        s.draft.observationCount !== s.observations.length ||
+        s.draft.reviewId !== (s.reviewId ?? 0) ||
         s.decision !== "asd" ||
-        !library.some((x) => x.id === s.draft?.libraryRef)
+        !library.some((x) => x.id === s.draft?.libraryRef && x.title === s.draft.activity && x.goal === s.draft.goal)
       )
         return reject(
           "Authorized clinician must approve the exact existing draft version.",
         );
-      source = s.draft.libraryRef;
+      source = s.draft.libraryRef + " / " + s.draft.id;
       s.reminder = "";
       s.reviewNote = "";
       s.plans.push({
@@ -540,6 +579,7 @@ export function dispatch(
         );
       s.reviewNote = cmd.note;
       s.trendReviewed = true;
+      s.reviewId = s.audit.length + 1;
       action = "Therapist reviewed progress";
       source = "OBSERVATIONS v" + activeVersion(s);
       break;
@@ -562,6 +602,12 @@ export function dispatch(
           "Only the administrator can update demo staff assignments.",
         );
       s.staffAssigned = cmd.assigned;
+      if (!cmd.assigned) {
+        if (s.job === "queued" || s.job === "processing") s.job = "cancelled";
+        s.reviewed = false;
+        s.trendReviewed = false;
+        s.draft = null;
+      }
       action = "Staff assignment " + (cmd.assigned ? "enabled" : "disabled");
       break;
     default:
@@ -580,13 +626,9 @@ export function dispatch(
     actor: auditActor,
     action,
     episode: "DEMO-EP-001",
-    version: s.draft?.version ?? activeVersion(s),
+    version: eventVersion ?? s.draft?.version ?? activeVersion(s),
     source,
-    approval: s.draft
-      ? "draft"
-      : s.plans.length
-        ? "approved version " + activeVersion(s)
-        : s.decision,
+    approval: eventApproval ?? (s.draft ? "draft" : s.plans.length ? "approved version " + activeVersion(s) : s.decision),
   });
   return { ok: true, state: s, message: action };
 }
