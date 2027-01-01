@@ -176,6 +176,10 @@ export type Outcome =
   | { ok: false; state: DemoState; message: string };
 const now = () => new Date().toISOString();
 const required = (v: string) => v.trim().length > 0;
+const sourceMatches = (s: DemoState, e: Evidence) => {
+  const sources: Record<string, string> = { "INTAKE-001 / history": s.intake.history, "INTAKE-001 / concerns": s.intake.concerns, "INTAKE-001 / report reference": s.intake.reports };
+  return required(e.quote) && sources[e.sourceId]?.includes(e.quote) && e.statement === e.quote;
+};
 const activeVersion = (s: DemoState) => s.plans.at(-1)?.version ?? 0;
 export const currentPlan = (s: DemoState) =>
   s.consent.care ? (s.plans.at(-1) ?? null) : null;
@@ -235,7 +239,7 @@ export function dispatch(
     case "save-intake":
       if (!authorized("guardian") || !care() || s.submitted)
         return reject("Consent and an unsubmitted intake are required.");
-      s.intake = cmd.value;
+      s.intake = structuredClone(cmd.value);
       action = "Intake draft saved";
       break;
     case "submit-intake":
@@ -411,7 +415,7 @@ export function dispatch(
       if (
         s.job === "ready" &&
         (!s.evidence.length ||
-          s.evidence.some((e) => !required(e.sourceId) || !required(e.quote)))
+          s.evidence.some((e) => !sourceMatches(s, e)))
       )
         return reject("Reject source-less evidence; use manual review.");
       s.reviewed = true;
@@ -453,7 +457,7 @@ export function dispatch(
       const item = library.find((x) => x.id === cmd.libraryId);
       if (!item) return reject("Option must come from the example library.");
       s.draft = {
-        version: activeVersion(s) + 1,
+        version: Math.max(activeVersion(s), ...s.audit.map(a => a.version)) + 1,
         goal: item.goal,
         activity: item.title,
         libraryRef: item.id,
