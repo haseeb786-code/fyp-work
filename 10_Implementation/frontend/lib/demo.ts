@@ -93,6 +93,7 @@ export type DemoState = {
   child: string;
   relationship: string;
   linked: boolean;
+  team?: Partial<Record<Staff, string>>;
   staffAssigned: boolean;
   consent: Record<Scope, boolean>;
   intake: Intake;
@@ -127,6 +128,23 @@ export const demoIntake: Intake = {
   urgent: false,
   gaps: true,
 };
+export const teams = {
+  coordinator: ["Dania · C01", "Omar · C02"],
+  clinician: ["Demo clinician D01", "Dr Sana · D02"],
+  therapist: ["Mariam · T01", "Usman · T02"],
+};
+export type Staff = keyof typeof teams;
+export const staffRoles = Object.keys(teams) as Staff[];
+export function member(s: DemoState, role: Staff) {
+  return s.team?.[role] ?? teams[role][0];
+}
+export function hasAssignment(s: DemoState, role: Role) {
+  return (
+    s.staffAssigned &&
+    (!staffRoles.includes(role as Staff) ||
+      teams[role as Staff].includes(member(s, role as Staff)))
+  );
+}
 export const library = [
   {
     id: "DEMO-LIB-01",
@@ -137,6 +155,26 @@ export const library = [
     id: "DEMO-LIB-02",
     title: "Share a picture choice",
     goal: "Log a shared choice at home and in the next session.",
+  },
+  {
+    id: "DEMO-LIB-03",
+    title: "Match two colours",
+    goal: "Log the colours chosen in a matching game.",
+  },
+  {
+    id: "DEMO-LIB-04",
+    title: "Take turns drawing",
+    goal: "Record one shared turn with a drawing partner.",
+  },
+  {
+    id: "DEMO-LIB-05",
+    title: "Choose a story",
+    goal: "Record the book selected for shared reading.",
+  },
+  {
+    id: "DEMO-LIB-06",
+    title: "Arrange a picture sequence",
+    goal: "Note which picture came first in a story.",
   },
 ];
 export const slots = [
@@ -216,17 +254,20 @@ export type Command =
   | { type: "review-trend"; note: string }
   | { type: "preference"; text: string }
   | { type: "remind" }
+  | { type: "member"; role: Staff; name: string }
   | { type: "assign"; assigned: boolean };
 export type Outcome =
   | { ok: true; state: DemoState; message: string }
   | { ok: false; state: DemoState; message: string };
 export const pktDay = (date: string) =>
   new Date(Date.parse(date) + 5 * 3600000).toISOString().slice(0, 10);
+export const helpText = "Fictional activity: help requested";
 export function homeToday(s: DemoState, at = new Date().toISOString()) {
   return s.observations.filter(
     (o) =>
       o.version === activeVersion(s) &&
       o.actor !== "therapist" &&
+      o.text !== helpText &&
       pktDay(o.at) === pktDay(at),
   ).length;
 }
@@ -278,7 +319,7 @@ export function dispatch(
   let source = s.episode;
   const authorized = (...r: Role[]) => r.includes(actor);
   const care = () => s.linked && s.consent.care;
-  const assigned = () => s.staffAssigned && care();
+  const assigned = () => hasAssignment(s, actor) && care();
   const staff = () =>
     assigned() && authorized("coordinator", "clinician", "therapist");
   let auditActor: Role | "mock-worker" = actor;
@@ -322,6 +363,8 @@ export function dispatch(
       if (!authorized("guardian") || !care() || s.submitted)
         return reject("Consent and an unsubmitted intake are required.");
       s.intake = structuredClone(cmd.value);
+      source = "INTAKE-001";
+
       action = "Intake draft saved";
       break;
     case "submit-intake":
@@ -512,7 +555,7 @@ export function dispatch(
         );
       if (!slots.includes(cmd.slot))
         return reject("Choose an available appointment.");
-      if (["queued", "processing"].includes(s.job))
+      if (!["ready", "failed"].includes(s.job))
         return reject(
           "Wait for the intake check or use the failed-job fallback.",
         );
@@ -574,7 +617,7 @@ export function dispatch(
               ? cmd.text.trim()
               : "",
         reason: cmd.reason,
-        by: "Demo clinician D01",
+        by: member(s, "clinician"),
         at: now(),
       });
       s.reviewed = false;
@@ -632,7 +675,7 @@ export function dispatch(
         );
       s.decision = cmd.outcome;
       s.signedDecision = {
-        actor: "Demo clinician D01",
+        actor: member(s, "clinician"),
         at: now(),
         reason: cmd.reason.trim(),
       };
@@ -710,7 +753,7 @@ export function dispatch(
       s.plans.push({
         ...s.draft,
         approvedAt: now(),
-        approver: "Demo clinician D01",
+        approver: member(s, "clinician"),
       });
       s.draft = null;
       s.trendReviewed = false;
@@ -727,7 +770,7 @@ export function dispatch(
         return reject(
           "Active approved care plan and observation text required.",
         );
-      if (actor !== "therapist") s.reminder = "";
+      if (actor !== "therapist" && cmd.text !== helpText) s.reminder = "";
       s.observations.push({
         id: "OBS-" + (s.observations.length + 1),
         actor,
@@ -736,7 +779,10 @@ export function dispatch(
         at: now(),
       });
       source = s.observations.at(-1)!.id;
-      action = "Observation recorded";
+      action =
+        cmd.text === helpText
+          ? "Activity help requested"
+          : "Observation recorded";
       s.trendReviewed = false;
       break;
     case "review-trend":
@@ -771,6 +817,36 @@ export function dispatch(
       source = "TASK-" + activeVersion(s);
       action = "Sent in-app reminder";
       break;
+    case "member":
+      if (
+        actor !== "admin" ||
+        !staffRoles.includes(cmd.role) ||
+        (cmd.name !== "" && !teams[cmd.role].includes(cmd.name))
+      )
+        return reject("Choose a listed team member as administrator.");
+      if (cmd.name === member(s, cmd.role))
+        return reject("This assignment is unchanged.");
+      action =
+        roles[cmd.role] +
+        " assignment: " +
+        (member(s, cmd.role) || "unassigned") +
+        " → " +
+        (cmd.name || "unassigned");
+      s.team = { ...s.team, [cmd.role]: cmd.name };
+      if (cmd.role === "clinician") {
+        s.reviewed = false;
+        s.draft = null;
+      }
+      if (cmd.role === "therapist") {
+        s.trendReviewed = false;
+        if (s.plans.length) s.draft = null;
+      }
+      if (
+        cmd.role === "coordinator" &&
+        ["queued", "processing"].includes(s.job)
+      )
+        s.job = "cancelled";
+      break;
     case "assign":
       if (!authorized("admin"))
         return reject(
@@ -797,30 +873,38 @@ export function dispatch(
     return reject("Clinical authority required.");
   const identity =
     auditActor === "clinician"
-      ? "Demo clinician D01"
+      ? member(s, "clinician")
       : auditActor === "mock-worker"
         ? "Worker W01"
-        : roles[auditActor] + " 01";
+        : staffRoles.includes(auditActor as Staff)
+          ? member(s, auditActor as Staff)
+          : roles[auditActor] + " 01";
   const detail =
-    cmd.type === "book"
-      ? cmd.slot
-      : cmd.type === "approve-plan"
-        ? cmd.draftId
-        : cmd.type === "reject-plan"
-          ? previous.draft?.draftId || ""
-          : cmd.type === "draft-plan"
-            ? s.draft!.draftId
-            : cmd.type === "resolve-info"
-              ? s.gap
-                ? "Clarification pending"
-                : "Request answered"
-              : cmd.type === "worker-complete"
-                ? s.job
-                : cmd.type === "request-info"
-                  ? "Information requested"
-                  : cmd.type === "consent"
-                    ? cmd.scope
-                    : "";
+    cmd.type === "review"
+      ? source.startsWith("JOB")
+        ? "Source review"
+        : "Raw review"
+      : cmd.type === "finding"
+        ? cmd.result
+        : cmd.type === "draft-plan"
+          ? s.draft!.draftId
+          : cmd.type === "reject-plan"
+            ? previous.draft?.draftId || ""
+            : cmd.type === "save-intake"
+              ? "Saved fields"
+              : cmd.type === "book"
+                ? cmd.slot
+                : cmd.type === "approve-plan"
+                  ? cmd.draftId
+                  : cmd.type === "resolve-info"
+                    ? s.gap
+                      ? "Clarification pending"
+                      : "Request answered"
+                    : cmd.type === "worker-complete"
+                      ? s.job
+                      : cmd.type === "consent"
+                        ? cmd.scope
+                        : "";
   s.audit.push({
     identity,
     detail,
@@ -846,7 +930,12 @@ export function dispatch(
       (cmd.type === "consent" &&
         cmd.scope === "care" &&
         cmd.value &&
-        s.job === "cancelled")) &&
+        s.job === "cancelled") ||
+      (cmd.type === "member" &&
+        cmd.role === "coordinator" &&
+        cmd.name &&
+        s.submitted &&
+        ["idle", "cancelled"].includes(s.job))) &&
     s.staffAssigned
   ) {
     const queued = dispatch(s, "coordinator", { type: "queue" });
@@ -857,4 +946,45 @@ export function dispatch(
     }
   }
   return { ok: true, state: s, message: action };
+}
+
+export const sampleReport = [
+  "CAREASSIST FICTIONAL REPORT",
+  "Reference: DEMO-REPORT-11",
+  "History: The child used picture cards at home.",
+  "Concerns: No toe walking or hand flapping.",
+  "Missing: no",
+  "Conflict: no",
+  "Urgent: no",
+].join("\n");
+export function parseReport(input: string): Partial<Intake> {
+  const lines = input.trim().split(/\r?\n/);
+  if (lines.shift() !== "CAREASSIST FICTIONAL REPORT" || lines.length !== 6)
+    throw Error("Use the downloadable fictional TXT template.");
+  const [reports, history, concerns, ...flags] = [
+    "Reference",
+    "History",
+    "Concerns",
+    "Missing",
+    "Conflict",
+    "Urgent",
+  ].map((key, i) => {
+    const v = lines[i].slice(key.length + 1).trim();
+    if (!lines[i].startsWith(key + ":") || !v || v.length > 600)
+      throw Error("Check the " + key + " field in the template.");
+    return v;
+  });
+  if (
+    !/^DEMO-REPORT-\d{2,8}$/.test(reports) ||
+    !flags.every((x) => /^(yes|no)$/.test(x))
+  )
+    throw Error("Use DEMO-REPORT-XX and lowercase yes or no flags.");
+  return {
+    reports,
+    history,
+    concerns,
+    gaps: flags[0] === "yes",
+    conflict: flags[1] === "yes",
+    urgent: flags[2] === "yes",
+  };
 }

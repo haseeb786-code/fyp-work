@@ -1,5 +1,9 @@
 # Interactive frontend audit · 2 January 2027
 
+## Connected workspace audit · supersedes earlier counts
+[Current checks and boundaries](CONNECTED_AUDIT.md). 31 service tests passed. Both standalone and local Pages builds passed four browser runs each. Four seeded cases, individual team assignments, six library examples, report import and version-filtered charts are available. No clinical validation or sign-off is implied.
+
+
 The Tuesday demonstration covers the six roles and B1–B14 using fictional cases. [Rehearsal](TUESDAY.md) · [Requirements](2026-12-31_Implementation_Baseline/REQUIREMENTS_TRACEABILITY.md). This update supersedes the 31 December test counts below.
 
 ## What changed

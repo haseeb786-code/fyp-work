@@ -1,5 +1,9 @@
 # Agent handoff — 31 Dec 2026
 
+## Connected workspace release
+Start with [the latest audit](CONNECTED_AUDIT.md) and [the Tuesday walkthrough](TUESDAY.md). The current code is under 10_Implementation/frontend. The React role views use app/tools.tsx for the TXT preview, NLP task panels and metrics. lib/demo.ts owns service checks and worker simulation. lib/storage.ts owns case selection and fixture creation. Preserve the supervisor's four-tier boundary and review gates. Use fictional records only. The team needs to confirm licensing, clinical rules and staff privileges before real integration.
+
+
 ## 2 January 2027 update
 Read [the current audit](IMPLEMENTATION_STATUS.md) before the historical notes below. Start at [Tuesday rehearsal](TUESDAY.md), then use the first open item in NEXT_TASKS. The originals stay in the owner's private materials repository. Keep the public source map free of clinical data and document binaries. See app/page.tsx for the six screens, lib/demo.ts for rules, lib/storage.ts for case storage and tests/ for reproducible checks.
 

@@ -1,5 +1,11 @@
 # Development plan — milestone Tuesday 5 Jan 2027 (PKT)
 
+## Connected workspace handoff
+- [x] Redesign role workspaces and verify cross-case workflows, consent, clinician review and mobile navigation. See [evidence](CONNECTED_AUDIT.md).
+- [ ] Haseeb — rehearse the complete flow and case 004 on the presentation laptop. Check projector contrast, keyboard navigation and mobile touch interaction.
+- [ ] Team — record review feedback, confirm the licensed instrument, approved activities, urgent rules, labelling protocol and infrastructure before real integration.
+
+
 ## 2 January checkpoint
 - [x] Reconcile supervisor workflow, queue timing, clinician labels, approvals and role actions with January Pages changes.
 - [ ] Haseeb and team — [rehearse](TUESDAY.md) on the actual laptop. Check projection, keyboard focus, live hosting and backup. Record supervisor feedback on 5 January.

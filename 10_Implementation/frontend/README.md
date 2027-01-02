@@ -1,4 +1,9 @@
 # ASD CareAssist frontend
+
+[Live site](https://haseeb786-code.github.io/fyp-work/) · [Acceptance audit](../../00_Current_Baseline/CONNECTED_AUDIT.md)
+
+Run the Pages build with CAREASSIST_PAGES=1 npm run build. Serve the exported out directory under /fyp-work/ to test the same asset paths as GitHub Pages. Use a clean Chromium context for smoke tests. The in-app demo guide and case 004 show the plan workflow. The case selector supports up to 40 local profiles. Data stays in one browser profile. Use only the fictional TXT template or synthetic PDF references.
+
 Interactive React / Next.js / TypeScript prototype for the **5 January 2027** supervisor demonstration. It is **not production software**. See [active requirements](../../00_Current_Baseline/2026-12-31_Implementation_Baseline/REQUIREMENTS_TRACEABILITY.md) and [architecture](../../00_Current_Baseline/2026-12-31_Implementation_Baseline/ARCHITECTURE.md).
 
 ## Local run
@@ -28,7 +33,7 @@ Use `npm ci` if the lockfile is present. Do not add real medical data. No accoun
 `app/` React presentation; `lib/demo.ts` typed service command/state boundary (tiers 2–4 represented as deterministic fake, not actual deployment); `lib/storage.ts` synthetic local persistence; `tests/` automated service boundary checks. Production frontend should use REST adapter and actual server authorization. Style is plain responsive CSS at this stage, not Tailwind/shadcn; avoid changing framework before review.
 
 ## Limitations
-Three fictional episodes and simulated assignment/verification, no real staff login/MFA, no real upload, no actual approved screening instrument or score, no automated NLP models, no production privacy/security, no real scheduling/notifications, no robust offline service worker, no externally validated FHIR import/export, no P1/P2 implementation. Drafts and audit are local and editable through browser tooling. The source-linked NLP output is deterministic verbatim demonstration data, not inferred clinical facts. The full P0 specification is the target; further QA/feature completion is required before presentation. Read [actual status](../../00_Current_Baseline/IMPLEMENTATION_STATUS.md).
+Four seeded fictional episodes, additional local profiles and simulated assignment/verification, no real staff login/MFA, local synthetic TXT import and PDF reference only, no actual approved screening instrument or score, no automated NLP models, no production privacy/security, no real scheduling/notifications, no robust offline service worker, no externally validated FHIR import/export, no P1/P2 implementation. Drafts and audit are local and editable through browser tooling. The source-linked NLP output is deterministic verbatim demonstration data, not inferred clinical facts. The full P0 specification is the target; further QA/feature completion is required before presentation. Read [actual status](../../00_Current_Baseline/IMPLEMENTATION_STATUS.md).
 
 ## Optional browser smoke test
 With a working Python + Playwright Chromium installation and a running development server:
@@ -38,6 +43,7 @@ python -m playwright install chromium
 python tests/browser_smoke.py
 WIDTH=390 python tests/browser_smoke.py
 python tests/exceptions_smoke.py
+python tests/connected_smoke.py
 ```
 Set CHROMIUM_PATH if using a separately installed browser, DEMO_URL if not localhost:3000, and DEMO_SCREENSHOT to save an optional local mobile screenshot. Set SHOTS to an existing output folder for screenshots. See [audit](../../00_Current_Baseline/IMPLEMENTATION_STATUS.md) for tested environments and limits.
 

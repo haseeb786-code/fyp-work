@@ -1,5 +1,9 @@
 # Context and scope change log
 
+## 2027-01-02 · Connected workspaces
+Built on 307a13e. Added responsive role navigation, assignment checks, four fictional scenarios, local template import, source inspection, activity charts and audit metadata. A help request no longer counts as completion. [Verification and limitations](CONNECTED_AUDIT.md). Next owner is Haseeb for rehearsal and supervisor review.
+
+
 ## 2027-01-02 · Tuesday rehearsal
 Integrated the January Pages baseline b9b2899 with the multi-case demo. Aligned B3 screening and B6 source review, added clinician corrections, version checks, worklist and progress chart. See [QA evidence](IMPLEMENTATION_STATUS.md). Haseeb leads the next rehearsal. No clinical approval is implied.
 

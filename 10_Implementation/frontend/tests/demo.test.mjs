@@ -435,3 +435,78 @@ test("A shortened source cannot remove a negation", () => {
   e.quote = e.statement = e.quote.slice(3);
   deny(s, "clinician", { type: "review", note: "Missing negation" });
 });
+
+import {
+  parseReport,
+  sampleReport,
+  teams,
+  helpText,
+  library,
+} from "../lib/demo.ts";
+test("FR03 structured TXT content sets intake flags and preserves negation", () => {
+  const d = parseReport(sampleReport.replace("Urgent: no", "Urgent: yes"));
+  assert.equal(d.urgent, true);
+  assert.equal(d.concerns, demoIntake.concerns);
+  assert.throws(() => parseReport(sampleReport.slice(8)));
+  assert.throws(() =>
+    parseReport(sampleReport.replace("Conflict: no", "Conflict: unknown")),
+  );
+});
+test("FR16 individual staffing preserves other roles and locks removed clinician", () => {
+  let s = ready();
+  const cmd = { type: "member", role: "clinician", name: "" };
+  deny(s, "coordinator", cmd);
+  deny(s, "admin", { ...cmd, name: "Unknown" });
+  s = act(s, "admin", cmd);
+  deny(s, "clinician", { type: "review", note: "Denied" });
+  s = act(s, "coordinator", { type: "book", slot: slots[1] });
+  s = act(s, "admin", { ...cmd, name: teams.clinician[1] });
+  s = act(s, "clinician", {
+    type: "review",
+    manual: true,
+    note: "Read original record",
+  });
+  s = approved(draft(diagnosed(s)));
+  assert.equal(s.plans[0].approver, teams.clinician[1]);
+  assert.equal(s.audit.at(-1).identity, teams.clinician[1]);
+});
+test("FR03 coordinator removal cancels a pending job and replacement restarts it", () => {
+  let s = intake();
+  const job = s.jobNumber;
+  s = act(s, "admin", { type: "member", role: "coordinator", name: "" });
+  assert.equal(s.job, "cancelled");
+  s = act(s, "admin", {
+    type: "member",
+    role: "coordinator",
+    name: teams.coordinator[1],
+  });
+  assert.equal(s.job, "queued");
+  assert.ok(s.jobNumber > job);
+  deny(s, "coordinator", { type: "worker-start", job });
+});
+test("FR11 every example option retains its source after approval", () => {
+  for (const l of library) {
+    let s = act(diagnosed(), "clinician", {
+      type: "draft-plan",
+      libraryId: l.id,
+      reason: "Example",
+    });
+    assert.equal(currentPlan(approved(s)).libraryRef, l.id);
+  }
+});
+test("FR13 asking for help preserves the reminder and never counts as completion", () => {
+  let s = act(approved(), "coordinator", { type: "remind" });
+  s = act(s, "patient", { type: "log", text: helpText });
+  assert.ok(s.reminder);
+  assert.equal(homeToday(s), 0);
+});
+test("FR15 clinician reassignment invalidates the draft", () => {
+  let s = draft();
+  const id = s.draft.draftId;
+  s = act(s, "admin", {
+    type: "member",
+    role: "clinician",
+    name: teams.clinician[1],
+  });
+  deny(s, "clinician", { type: "approve-plan", draftId: id, version: 1 });
+});

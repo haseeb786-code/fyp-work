@@ -1,5 +1,8 @@
 # FYP 36 — ASD CareAssist
 
+**Connected workspace release · 2 January 2027** — [Live demo](https://haseeb786-code.github.io/fyp-work/) · [FR01–16 audit](00_Current_Baseline/CONNECTED_AUDIT.md) · [Rehearsal](00_Current_Baseline/TUESDAY.md). The six roles share a fictional record in the current browser. Choose case 004 to start with an approved plan.
+
+
 **2 January 2027 review build** · [Start the walkthrough](00_Current_Baseline/TUESDAY.md) · [Test evidence and limitations](00_Current_Baseline/IMPLEMENTATION_STATUS.md) · [Agent handoff](00_Current_Baseline/AGENT_HANDOFF.md). Use fictional data only.
 
 AI-Assisted Autism Spectrum Disorder (ASD) Care & Management Platform · CUST Software Engineering  

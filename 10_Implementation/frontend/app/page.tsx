@@ -18,7 +18,24 @@ import {
   type Intake,
   type Scope,
 } from "../lib/demo";
-import { loadDemo, saveDemo, episodes, seed } from "../lib/storage";
+import { Icon, Landscape, Logo } from "./visuals";
+import { Report, Pipeline, Guide, Summary } from "./tools";
+import {
+  helpText,
+  teams,
+  staffRoles,
+  member,
+  hasAssignment,
+  type Staff,
+} from "../lib/demo";
+import {
+  profileIds,
+  createProfile,
+  loadDemo,
+  saveDemo,
+  episodes,
+  seed,
+} from "../lib/storage";
 
 const roleOrder: Role[] = [
   "guardian",
@@ -28,14 +45,22 @@ const roleOrder: Role[] = [
   "therapist",
   "admin",
 ];
-const labels: Record<Role, string> = {
-  guardian: "01",
-  patient: "02",
-  coordinator: "03",
-  clinician: "04",
-  therapist: "05",
-  admin: "06",
-};
+const cardIcon = (name: string) =>
+  /Child|case|Role/.test(name)
+    ? "people"
+    : /Consent|Audit/.test(name)
+      ? "admin"
+      : /Appointment|Referral/.test(name)
+        ? "coordinator"
+        : /AI/.test(name)
+          ? "ai"
+          : /activity|plan/.test(name)
+            ? "patient"
+            : /Progress|history/.test(name)
+              ? "therapist"
+              : /Clinical|Urgent/.test(name)
+                ? "clinician"
+                : "file";
 const titles: Record<Role, string> = {
   guardian: "Your care journey",
   patient: "My activities",
@@ -54,8 +79,13 @@ function Card({
   children: ReactNode;
 }) {
   return (
-    <section className="card">
-      <h2>{title}</h2>
+    <section className="card" data-panel={title} tabIndex={-1}>
+      <h2>
+        <span className="tile">
+          <Icon name={cardIcon(title)} />
+        </span>
+        {title}
+      </h2>
       {desc && <p className="muted">{desc}</p>}
       {children}
     </section>
@@ -194,43 +224,90 @@ function Finding({
     </div>
   );
 }
-function Trends({ s }: { s: DemoState }) {
-  const version = currentPlan(s)?.version;
+function Trends({ s, family = false }: { s: DemoState; family?: boolean }) {
+  const [range, setRange] = useState(7);
+  const [v, choose] = useState(0);
+  const version = v || currentPlan(s)?.version;
   const records = s.observations.filter((o) => o.version === version);
-  const days = Array.from({ length: 7 }, (_, i) =>
-    pktDay(new Date(Date.now() - (6 - i) * 86400000).toISOString()),
+  const days = Array.from({ length: range }, (_, i) =>
+    pktDay(new Date(Date.now() - (range - 1 - i) * 86400000).toISOString()),
   );
   const data = days.map((day) => {
     let items = records.filter((o) => pktDay(o.at) === day);
     return [
-      items.filter((o) => o.actor !== "therapist").length,
+      items.filter((o) => o.actor !== "therapist" && o.text !== helpText)
+        .length,
       items.filter((o) => o.actor === "therapist").length,
     ];
   });
   const max = Math.max(1, ...data.flat());
   return (
     <figure className="trend">
-      <figcaption>Last 7 days in Pakistan · activity logs</figcaption>
-      <div className="bars">
-        {data.map(([a, b], i) => (
-          <div
-            key={i}
-            aria-label={
-              days[i] + ": " + a + " home and " + b + " session records"
-            }
-          >
-            <small>
-              {a} / {b}
-            </small>
-            <div>
-              <i style={{ height: (76 * a) / max }} />
-              <i style={{ height: (76 * b) / max }} />
+      <figcaption>Activity logs · Pakistan time</figcaption>
+      <div className="two">
+        <select
+          aria-label="Chart period"
+          value={range}
+          onChange={(e) => setRange(Number(e.target.value))}
+        >
+          {[7, 14, 30].map((n) => (
+            <option key={n} value={n}>
+              {n} days
+            </option>
+          ))}
+        </select>
+        <select
+          aria-label="Chart plan"
+          value={v}
+          onChange={(e) => choose(Number(e.target.value))}
+        >
+          <option value={0}>Current plan</option>
+          {s.plans.map((p) => (
+            <option key={p.version} value={p.version}>
+              Version {p.version}
+            </option>
+          ))}
+        </select>
+      </div>
+      <div className="scroll">
+        <div className="bars" style={{ minWidth: range * 36 }}>
+          {data.map(([a, b], i) => (
+            <div
+              key={i}
+              aria-label={
+                days[i] + ": " + a + " home and " + b + " session records"
+              }
+            >
+              <small>
+                {a} / {b}
+              </small>
+              <div>
+                <i style={{ height: (76 * a) / max }} />
+                <i style={{ height: (76 * b) / max }} />
+              </div>
+              <small>{days[i].slice(5)}</small>
             </div>
-            <small>{days[i].slice(5)}</small>
-          </div>
-        ))}
+          ))}
+        </div>
       </div>
       <small>Home (teal) / session (blue) · 0 means no log</small>
+      <p>
+        {data.filter(([a, b]) => a + b > 0).length} active days ·{" "}
+        {data.reduce((total, [a, b]) => total + a + b, 0)} entries in {range}{" "}
+        days
+      </p>
+      <details>
+        <summary>View source entries</summary>
+        {records
+          .filter((o) => days.includes(pktDay(o.at)))
+          .map((o, i) => (
+            <p key={i}>
+              {pktDay(o.at)} · {roles[o.actor]} ·{" "}
+              {family && o.actor === "therapist" ? "Session recorded" : o.text}
+            </p>
+          ))}
+        {!data.flat().some(Boolean) && <p>No entries in this period.</p>}
+      </details>
     </figure>
   );
 }
@@ -268,6 +345,7 @@ function Workspace({
 
   const [s, setS] = useState<DemoState>(initialState);
   const [role, setRole] = useState<Role>(startRole);
+  const [ids, setIds] = useState(episodes);
   const [loaded, setLoaded] = useState(false);
   const [notice, setNotice] = useState<{ ok: boolean; text: string } | null>(
     null,
@@ -298,8 +376,10 @@ function Workspace({
   const [trend, setTrend] = useState("");
   const [preference, setPreference] = useState("");
   useEffect(() => {
+    setIds(profileIds());
     const value = loadDemo(episode);
     setS(value);
+    setPreference(value.preference);
     if (value.intake.conflict && !value.intake.gaps)
       setRequest("Please clarify the different activity reports.");
     setChild(value.child);
@@ -315,7 +395,7 @@ function Workspace({
       !loaded ||
       paused ||
       !s.consent.care ||
-      !s.staffAssigned ||
+      !hasAssignment(s, "coordinator") ||
       !["queued", "processing"].includes(s.job)
     )
       return;
@@ -334,11 +414,19 @@ function Workspace({
       s.job === "queued" ? 800 : 1200,
     );
     return () => clearTimeout(timer);
-  }, [loaded, paused, s.job, s.jobNumber, s.consent.care, s.staffAssigned]);
+  }, [
+    loaded,
+    paused,
+    s.job,
+    s.jobNumber,
+    s.consent.care,
+    s.staffAssigned,
+    s.team,
+  ]);
   function run(cmd: Command) {
     if (
       cmd.type === "book" &&
-      episodes.some((id) => {
+      ids.some((id) => {
         if (id === episode) return false;
         const x = loadDemo(id);
         return x.appointment === cmd.slot && x.decision === "pending";
@@ -365,6 +453,11 @@ function Workspace({
   const selectRole = (next: Role) => {
     window.scrollTo(0, 0);
     setRole(next);
+    setAssessment("");
+    setDecisionReason("");
+    setPlanReason("");
+    setTrend("");
+    setUrgentReason("");
     setPreference(s.preference);
     setCancelReason("");
     setAuditFilter("");
@@ -380,16 +473,19 @@ function Workspace({
   const plan = currentPlan(s);
   const today = homeToday(s, clock);
   const others = loaded
-    ? episodes.map((id) => (id === episode ? s : loadDemo(id)))
+    ? ids.map((id) => (id === episode ? s : loadDemo(id)))
     : [s];
   const occupied = others
     .filter((x) => x.episode !== episode && x.decision === "pending")
     .map((x) => x.appointment);
   const isStaff = ["coordinator", "clinician", "therapist"].includes(role);
-  const access = s.linked && s.consent.care && (!isStaff || s.staffAssigned);
+  const access =
+    s.linked && s.consent.care && (!isStaff || hasAssignment(s, role));
   const records = s.observations.filter((o) => o.version === plan?.version);
-  const home = records.filter((o) => o.actor !== "therapist").length;
-  const sessions = records.length - home;
+  const home = records.filter(
+    (o) => o.actor !== "therapist" && o.text !== helpText,
+  ).length;
+  const sessions = records.filter((o) => o.actor === "therapist").length;
   const next = !s.linked
     ? "Verify the guardian link"
     : !access
@@ -401,7 +497,9 @@ function Workspace({
           : s.gap
             ? s.request
               ? "Waiting for the family response"
-              : "Request the missing report"
+              : s.intake.gaps
+                ? "Request the missing report"
+                : "Clarify conflicting reports"
             : ["queued", "processing"].includes(s.job)
               ? "Checking intake in the background"
               : !s.appointment
@@ -429,6 +527,11 @@ function Workspace({
         {s.reminder && role !== "therapist" && (
           <p className="warning">{s.reminder}</p>
         )}
+        {records.some((o) => o.text === helpText) && (
+          <p className="warning">
+            Help requested for this activity. See the observation history.
+          </p>
+        )}
         <div className="plan-head">
           <Status value={"Approved · v" + plan.version} good />
           <span>{plan.approver}</span>
@@ -454,9 +557,7 @@ function Workspace({
             </Action>
             <Action
               secondary
-              onClick={() =>
-                run({ type: "log", text: "Fictional activity: help requested" })
-              }
+              onClick={() => run({ type: "log", text: helpText })}
             >
               I need help
             </Action>
@@ -525,31 +626,12 @@ function Workspace({
             {s.appointment ? "B6 evidence review" : "B3 intake check"}
           </small>
           <Status value={s.job} good={s.job === "ready"} />
-          <div className="pipeline">
-            {[
-              "Consent check",
-              "De-identify (mock)",
-              "Normalize / tokenize",
-              "T1 extract / T2 tag",
-              "T3 cited draft",
-              "T4 gaps / conflicts",
-            ].map((p, i) => (
-              <span
-                key={p}
-                className={
-                  s.job === "ready"
-                    ? "complete"
-                    : s.job === "processing" && i < 2
-                      ? "complete"
-                      : ""
-                }
-              >
-                {p}
-              </span>
-            ))}
-          </div>
+          <Pipeline s={s} review={role === "clinician"} />
         </div>
-        <div className="actions">
+        <div
+          className="actions"
+          hidden={!paused && !["idle", "cancelled", "failed"].includes(s.job)}
+        >
           <Action
             onClick={() => run({ type: "queue" })}
             disabled={["queued", "processing", "ready"].includes(s.job)}
@@ -653,36 +735,180 @@ function Workspace({
       </Card>
     );
   }
+  const accessible = others.filter(
+    (x) => x.consent.care && hasAssignment(x, role),
+  );
+  const inbox = accessible.filter((x) => x.urgent && !x.urgentReviewed);
+  const stats: [string, number][] =
+    role === "coordinator"
+      ? [
+          [
+            "Open cases",
+            accessible.filter((x) => x.decision === "pending").length,
+          ],
+          [
+            "Booked",
+            accessible.filter((x) => x.appointment && x.decision === "pending")
+              .length,
+          ],
+          ["Urgent", inbox.length],
+        ]
+      : role === "admin"
+        ? [
+            ["Assigned", staffRoles.filter((r) => hasAssignment(s, r)).length],
+            ["Events", s.audit.length],
+            ["Jobs", s.jobNumber],
+          ]
+        : role === "therapist"
+          ? [
+              ["Home logs", home],
+              ["Sessions", sessions],
+              ["Plans", s.plans.length],
+            ]
+          : [
+              ["Findings", s.evidence.filter((e) => sourceValid(s, e)).length],
+              [
+                "Reviewed",
+                s.evidence.filter((e) => currentLabel(s, e.id)).length,
+              ],
+              ["Plans", s.plans.length],
+            ];
+  const target =
+    role === "guardian"
+      ? !s.linked
+        ? "Child"
+        : !access
+          ? "Consent"
+          : !s.submitted
+            ? "Intake"
+            : plan
+              ? "Approved"
+              : "Appointments"
+      : role === "admin"
+        ? "Audit"
+        : role === "patient"
+          ? "My approved"
+          : role === "coordinator"
+            ? access
+              ? "Referral queue"
+              : "Referral worklist"
+            : !access
+              ? "Case unavailable"
+              : role === "therapist"
+                ? "Progress"
+                : s.urgent && !s.urgentReviewed
+                  ? "Urgent"
+                  : s.decision === "asd"
+                    ? "Care planning"
+                    : s.appointment && s.job === "ready" && !s.reviewed
+                      ? "AI Clinical"
+                      : "Clinical assessment";
+  const jump = (
+    {
+      Child: "Set up profile",
+      Consent: "Manage consent",
+      Intake: "Open intake",
+      Approved: "View care plan",
+      Appointments: "View requests",
+      Audit: "Explore audit",
+      "My approved": "My activity",
+      "Referral queue": "Review referral",
+      "Referral worklist": "View worklist",
+      "Case unavailable": "Check access",
+      Progress: "View progress",
+      Urgent: "Review concern",
+      "Care planning": "Open planning",
+      "AI Clinical": "Check findings",
+      "Clinical assessment": "View assessment",
+    } as Record<string, string>
+  )[target];
+  const headline =
+    role === "admin"
+      ? "Manage the care team"
+      : role === "coordinator"
+        ? "Referral overview"
+        : role === "guardian" && !s.linked
+          ? "Let’s set up your child’s profile"
+          : !access
+            ? "Access pending"
+            : role === "patient"
+              ? plan?.activity || "My care plan"
+              : role === "therapist"
+                ? "Session overview"
+                : next;
+  const subheading =
+    role === "admin"
+      ? "Assign staff and inspect this case’s event history."
+      : role === "coordinator"
+        ? others.filter(
+            (x) =>
+              x.consent.care &&
+              hasAssignment(x, role) &&
+              x.urgent &&
+              !x.urgentReviewed,
+          ).length +
+          " urgent · " +
+          others.filter(
+            (x) => x.consent.care && hasAssignment(x, role) && x.gap,
+          ).length +
+          " awaiting information"
+        : role === "guardian" && !s.linked
+          ? "Confirm your relationship to get started with care."
+          : !access
+            ? "Check guardian consent and the care team assignment."
+            : role === "patient"
+              ? plan?.goal || "Approved activities will appear here."
+              : role === "therapist"
+                ? s.child +
+                  " · " +
+                  (plan?.activity || "Waiting for an approved plan")
+                : s.child +
+                  " · " +
+                  (s.decision === "pending"
+                    ? s.appointment || "No appointment booked"
+                    : "Assessment complete");
   return (
-    <div className="shell">
+    <div className="shell" data-role={role}>
       <aside className="sidebar">
         <div className="brand">
-          <div className="logo" aria-hidden>
-            +
-          </div>
-          <div>
-            <strong>CareAssist</strong>
-            <small>ASD care coordination</small>
-          </div>
+          <Logo />
+          <strong>
+            Care<span>Assist</span>
+          </strong>
         </div>
-        <div className="sidebar-label">Demo workspaces</div>
+        <div className="sidebar-label">Workspaces</div>
         <nav aria-label="Demo role switch">
           {roleOrder.map((r) => (
             <button
               key={r}
+              aria-label={roles[r]}
               aria-current={role === r ? "page" : undefined}
               className={role === r ? "nav active" : "nav"}
               onClick={() => selectRole(r)}
             >
-              <span className="nav-num">{labels[r]}</span>
-              {roles[r]}
+              <Icon name={r} />
+              <span className="long-label">{roles[r]}</span>
+              <span className="short-label">
+                {
+                  [
+                    "Parent",
+                    "Patient",
+                    "Coordinator",
+                    "Clinician",
+                    "Therapist",
+                    "Admin",
+                  ][roleOrder.indexOf(r)]
+                }
+              </span>
             </button>
           ))}
         </nav>
         <div className="sidefoot">
-          <span className="live-dot" /> FYP 36 · Fictional data
-          <br />
-          <small>Supervisor demo · 5 Jan 2027</small>
+          <Guide />
+          <div className="environment">
+            <span className="live-dot" /> Demo mode
+            <small>Fictional cases · Simulated AI</small>
+          </div>
           <button
             className="reset"
             onClick={() => {
@@ -710,60 +936,153 @@ function Workspace({
               }
             }}
           >
-            Reset demo data
+            <Icon name="reset" /> Reset this case
           </button>
         </div>
       </aside>
       <main>
         <header className="topbar">
-          <div>
-            <span className="eyebrow">
-              CAREASSIST / {roles[role].toUpperCase()}
-            </span>
-            <h1>{titles[role]}</h1>
+          <div className="crumb">
+            <Icon name={role} />
+            {roles[role]}
+            <span>/</span>
+            <strong>{episode}</strong>
           </div>
-          <div className="profile">
-            <span className="avatar">{roles[role].slice(0, 1)}</span>
-            <div>
-              <strong>Demo {roles[role]}</strong>
-              <small>Simulated session</small>
-            </div>
-          </div>
-        </header>
-        <div className="demo-banner">
-          <strong>Demonstration mode</strong>
-          <span>
-            Fictional records. All AI and workflow services are simulated; not
-            for clinical use.
-          </span>
-        </div>
-        <div className="casebar">
-          <label>
-            Demo case{" "}
+          <div className="casebar">
             <select
               aria-label="Demo case"
               value={episode}
               onChange={(e) => select(e.target.value, role)}
             >
-              {episodes.map((id, i) => (
-                <option key={id} value={id}>
-                  {id} · {["Intake", "Urgent review", "Conflicting notes"][i]}
+              {others.map((x, i) => (
+                <option key={x.episode} value={x.episode}>
+                  {x.episode.slice(-3)} ·{" "}
+                  {(role === "guardian" ||
+                    (x.consent.care && hasAssignment(x, role))) &&
+                  x.child
+                    ? x.child.replace(" (fictional)", "")
+                    : [
+                        "Intake",
+                        "Urgent review",
+                        "Conflicting notes",
+                        "Active plan",
+                      ][i] || "New case"}
                 </option>
               ))}
             </select>
-          </label>
-          {s.consent.care && s.submitted && s.decision === "pending" && (
-            <Status value={"Intake job " + s.job} good={s.job === "ready"} />
-          )}
-          <label className="check">
-            <input
-              type="checkbox"
-              checked={paused}
-              onChange={(e) => setPaused(e.target.checked)}
-            />
-            Pause worker for testing
-          </label>
+            <button
+              className="new"
+              onClick={() => {
+                try {
+                  const id = createProfile();
+                  select(id, "guardian");
+                  window.scrollTo(0, 0);
+                } catch (err) {
+                  setNotice({ ok: false, text: (err as Error).message });
+                }
+              }}
+            >
+              <Icon name="plus" />
+              New case
+            </button>
+            <span
+              className="avatar"
+              title={
+                isStaff ? member(s, role as Staff) || "Unassigned" : roles[role]
+              }
+            >
+              {isStaff
+                ? member(s, role as Staff)
+                    .split(" ")
+                    .at(-1) || "—"
+                : role === "guardian"
+                  ? "PG"
+                  : role === "patient"
+                    ? "PT"
+                    : "AD"}
+            </span>
+          </div>
+        </header>
+        <div className="heading">
+          <h1>{titles[role]}</h1>
+          <div className="job-tools">
+            {access && s.submitted && s.decision === "pending" && (
+              <Status value={"Intake job " + s.job} good={s.job === "ready"} />
+            )}
+            <label className="check">
+              <input
+                type="checkbox"
+                checked={paused}
+                onChange={(e) => setPaused(e.target.checked)}
+              />
+              Pause worker for testing
+            </label>
+          </div>
         </div>
+        <section className="hero">
+          {!isStaff && role !== "admin" && <Landscape />}
+          <div>
+            <span className="eyebrow">
+              {role === "admin"
+                ? "Access control"
+                : role === "guardian"
+                  ? "Next step"
+                  : roles[role]}
+            </span>
+            <h2>{headline}</h2>
+            <p>{subheading}</p>
+            <button
+              className="button"
+              onClick={() => {
+                const el =
+                  Array.from(
+                    document.querySelectorAll<HTMLElement>("[data-panel]"),
+                  ).find((el) => el.dataset.panel?.startsWith(target)) ||
+                  document.querySelector<HTMLElement>(".card");
+                el?.focus({ preventScroll: true });
+                el?.scrollIntoView({ block: "start", behavior: "smooth" });
+              }}
+            >
+              {jump}
+              <Icon name="arrow" />
+            </button>
+          </div>
+          {(isStaff || role === "admin") && (
+            <Summary
+              rows={
+                isStaff && !access
+                  ? [
+                      ["Assigned", accessible.length],
+                      ["Urgent", inbox.length],
+                      [
+                        "Active plans",
+                        accessible.filter((x) => x.plans.length).length,
+                      ],
+                    ]
+                  : stats
+              }
+            />
+          )}
+        </section>
+        {role === "clinician" && inbox.length > 0 && (
+          <div className="role-alert">
+            <strong>Urgent cases</strong>
+            {inbox.map((x) => (
+              <button
+                key={x.episode}
+                onClick={() => {
+                  if (x.episode === episode)
+                    document
+                      .querySelector<HTMLElement>('[data-panel^="Urgent"]')
+                      ?.focus();
+                  else select(x.episode, role);
+                }}
+              >
+                {x.child} · {x.episode}
+              </button>
+            ))}
+          </div>
+        )}
         {!stored && (
           <p className="warning">
             Storage unavailable. Keep this case open to retain changes.
@@ -776,11 +1095,17 @@ function Workspace({
                 <button
                   key={x.episode}
                   aria-current={episode === x.episode}
-                  onClick={() => select(x.episode, role)}
+                  onClick={() => {
+                    select(x.episode, role);
+                    window.scrollTo(0, 0);
+                  }}
                 >
                   <strong>{x.episode}</strong>
+                  {x.consent.care && hasAssignment(x, "coordinator") && (
+                    <div>{x.child}</div>
+                  )}
                   <small>
-                    {!x.consent.care || !x.staffAssigned
+                    {!x.consent.care || !hasAssignment(x, "coordinator")
                       ? "Restricted"
                       : !x.submitted
                         ? "Intake"
@@ -802,28 +1127,28 @@ function Workspace({
           hidden={role === "admin" || (!access && role !== "guardian")}
           aria-label="Approval gates"
         >
-          <div className="journey-header">
-            <div>
-              <span className="eyebrow">CASE {episode}</span>
-              <h2>Care pathway</h2>
-              <p className="step">
-                {role === "admin" ? "Review access and events" : next}
-              </p>
-            </div>
-            <Status
-              value={
-                s.consent.care ? "Care consent active" : "Consent not active"
-              }
-              good={s.consent.care}
-            />
-          </div>
           <div className="gates">
             {gates.map(([label, finished], i) => (
-              <div key={label} className={finished ? "gate done" : "gate"}>
+              <div
+                key={label}
+                className={
+                  finished
+                    ? "gate done"
+                    : i === gates.findIndex((x) => !x[1])
+                      ? "gate current"
+                      : "gate"
+                }
+              >
                 <span className="gate-icon">{finished ? "✓" : i + 1}</span>
                 <span>
                   <strong>{label}</strong>
-                  <small>{finished ? "Completed" : "Pending"}</small>
+                  <small>
+                    {finished
+                      ? "Completed"
+                      : i === gates.findIndex((x) => !x[1])
+                        ? "Up next"
+                        : "Pending"}
+                  </small>
                 </span>
               </div>
             ))}
@@ -934,7 +1259,15 @@ function Workspace({
                 <>
                   <Action
                     secondary
-                    onClick={() => setIntake({ ...demoIntake })}
+                    onClick={() =>
+                      setIntake({
+                        ...demoIntake,
+                        history: demoIntake.history.replace(
+                          "Sami",
+                          s.child.replace(" (fictional)", ""),
+                        ),
+                      })
+                    }
                   >
                     Load fictional sample
                   </Action>
@@ -950,31 +1283,7 @@ function Workspace({
                     onChange={(v) => update("concerns", v)}
                     area
                   />
-                  <label className="field">
-                    <span>Attach a fictional report (metadata only)</span>
-                    <input
-                      type="file"
-                      accept=".txt,.pdf"
-                      onChange={(e) => {
-                        const f = e.target.files?.[0];
-                        if (!f) return;
-                        if (
-                          !/\.(pdf|txt)$/i.test(f.name) ||
-                          f.size > 5000000 ||
-                          !f.size
-                        ) {
-                          e.target.value = "";
-                          update("reports", "");
-                          setNotice({
-                            ok: false,
-                            text: "Use a nonempty demo PDF or TXT under 5 MB.",
-                          });
-                          return;
-                        }
-                        update("reports", f.name + " (" + f.size + " bytes)");
-                      }}
-                    />
-                  </label>
+                  <Report value={intake} update={setIntake} />
                   <Field
                     label="Report reference"
                     value={intake.reports}
@@ -1137,6 +1446,7 @@ function Workspace({
               {access ? planView() : <Empty>Care consent is required.</Empty>}
             </Card>
             <Card title="My activity history">
+              {access && plan && <Trends s={s} family />}
               {access ? (
                 observationList()
               ) : (
@@ -1209,7 +1519,9 @@ function Workspace({
                         s.urgent && !s.urgentReviewed
                           ? "Urgent · clinician action"
                           : s.gap
-                            ? "Missing item"
+                            ? s.intake.gaps
+                              ? "Missing item"
+                              : "Clarification"
                             : s.decision !== "pending"
                               ? "Assessed"
                               : s.appointment
@@ -1225,7 +1537,7 @@ function Workspace({
                   {s.gap && (
                     <p className="warning">
                       {s.intake.conflict && !s.intake.gaps
-                        ? "Conflict · Family log says completed. Session note says incomplete. Ask the family to clarify."
+                        ? "Conflict · Family and session reports differ. Ask the family to clarify the flagged entry."
                         : "Intake checklist · Follow-up report missing"}
                     </p>
                   )}
@@ -1490,6 +1802,10 @@ function Workspace({
                       ))}
                     </select>
                   </label>
+                  <p className="task">
+                    {libraryId} ·{" "}
+                    {library.find((x) => x.id === libraryId)?.goal}
+                  </p>
                   <Field
                     label="Draft or revision reason"
                     value={planReason}
@@ -1569,6 +1885,7 @@ function Workspace({
               )}
             </Card>
             <Card title="Progress observations">
+              {plan && <Trends s={s} />}
               {s.feedback.length > 0 && s.decision !== "pending" && (
                 <details>
                   <summary>Feedback history</summary>
@@ -1612,7 +1929,8 @@ function Workspace({
                       s.observations.filter(
                         (o) =>
                           o.version === plan?.version &&
-                          o.actor !== "therapist",
+                          o.actor !== "therapist" &&
+                          o.text !== helpText,
                       ).length
                     }
                   </strong>
@@ -1668,16 +1986,26 @@ function Workspace({
           <div className="cards">
             <Card
               title="Role & assignment configuration"
-              desc="Illustrative accounts and one demo staff assignment. No clinical sign-off rights."
+              desc="Set an individual assignment for each role on this case. Removing access blocks that workspace."
             >
-              <div className="records">
-                {roleOrder.map((r) => (
-                  <article key={r}>
-                    <strong>{roles[r]}</strong>
-                    <small>Demo account · {r}</small>
-                  </article>
-                ))}
-              </div>
+              {staffRoles.map((r) => (
+                <label key={r} className="field">
+                  <span>{roles[r]}</span>
+                  <select
+                    aria-label={roles[r]}
+                    disabled={!s.staffAssigned}
+                    value={member(s, r)}
+                    onChange={(e) =>
+                      run({ type: "member", role: r, name: e.target.value })
+                    }
+                  >
+                    <option value="">Unassigned</option>
+                    {teams[r].map((n) => (
+                      <option key={n}>{n}</option>
+                    ))}
+                  </select>
+                </label>
+              ))}
               <div className="actions">
                 <Action
                   secondary
@@ -1713,6 +2041,7 @@ function Workspace({
                         a.actor,
                         a.identity,
                         a.action,
+                        a.detail,
                         a.source,
                         a.approval,
                         String(a.version),

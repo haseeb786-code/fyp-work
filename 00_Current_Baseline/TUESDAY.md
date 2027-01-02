@@ -1,5 +1,10 @@
 # Tuesday 5 January 2027 · six-minute rehearsal
 
+**Quick tour.** Case 001 is the end-to-end walkthrough. In case 002 show urgent clinician review. Case 003 contains conflicting reports. Select case 004 (Zara) and Therapist for the activity graph. Select a time range, open View source entries and switch to Patient for the help action. Change staff only on a test profile. New case opens an independent blank profile. Reset this case affects the selected record.
+
+For document import, grant Care, load the sample, click Download sample TXT, attach the file and apply the preview. Check the questions before submitting. The template has no missing report, so keep the standard sample for the missing-report demonstration. Use the coordinator T4 panel and the clinician T3 panel after booking.
+
+
 Use a fresh browser profile. Use fictional records only. Keep the standalone HTML ready if the network fails.
 
 | Time | Show | Roman Urdu cue |
