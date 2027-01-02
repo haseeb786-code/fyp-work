@@ -1,3 +1,31 @@
+# Interactive frontend audit · 2 January 2027
+
+The Tuesday demonstration covers the six roles and B1–B14 using fictional cases. [Rehearsal](TUESDAY.md) · [Requirements](2026-12-31_Implementation_Baseline/REQUIREMENTS_TRACEABILITY.md). This update supersedes the 31 December test counts below.
+
+## What changed
+
+| Area | Observable result | Scope limit |
+|---|---|---|
+| B1–2 · FR01–05 | Care consent gates entry, with separate media and research choices. Three example answers and report references persist per case. | Verification, files and questionnaires are simulated. No scores. |
+| B3–5 · FR06–08 | Intake starts a job. Noor has an urgent flag and Ali a conflict. A missing reference and a contradiction need separate responses. Cancel, reschedule and rebook before signing. | Active-case browser timer and local slot checks. No real notifications or concurrent server scheduling. |
+| B6–7 · FR09–10 | After booking, inspect each source, correct or reject with a reason, or review raw intake. Clinician signs, refers or discharges. | Only the example negation is labelled. No model, RAG, de-identification or clinical validation. |
+| B8–14 · FR11–15 | Draft identity, library content and review freshness gate approval. Home and session counts, seven-day trend and plan versions persist. | Counts show participation only. |
+| FR16 | Search event history, inspect approvers and feedback, withdraw consent and remove assignments. | Browser state is editable. Access control and audit are simulations. |
+
+## Verification
+
+Tested the demo/jan-05-audit working tree based on b9b2899, with the source in the same commit as this ledger. Node 24, Chromium. Commands run in 10_Implementation/frontend.
+
+- npm test — all 25 tests passed, including stale job, replaced draft, invalidated review, forged quote and dropped negation.
+- npm run typecheck and CAREASSIST_PAGES=1 npm run build — passed.
+- python tests/browser_smoke.py at 1440 and WIDTH=390, then python tests/exceptions_smoke.py at desktop width — passed for the standalone HTML and the locally served static export under /fyp-work/. Checks include cancellation, rebooking, feedback, appointments, access withdrawal, reload, two plan versions, audit filtering, failure and referral.
+
+Pending team rehearsal, physical device and keyboard checks, hosted deployment confirmation and supervisor review. Authentication, protected storage, real queues, worker evaluation, FHIR, screening licences, clinical governance, production NFRs and FR17–23 remain separate work.
+
+---
+
+## Historical evidence
+
 # Interactive frontend audit • 31 December 2026
 **Tuesday 5 January review** — the six-role synthetic demo is ready for rehearsal. Supervisor acceptance and clinical use remain outside this result. [Run and rehearse](../10_Implementation/frontend/README.md) · [Source mapping](2026-12-31_Implementation_Baseline/REQUIREMENTS_TRACEABILITY.md) · [Next actions](NEXT_TASKS.md)
 

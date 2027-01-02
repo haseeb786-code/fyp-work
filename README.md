@@ -1,4 +1,7 @@
 # FYP 36 — ASD CareAssist
+
+**2 January 2027 review build** · [Start the walkthrough](00_Current_Baseline/TUESDAY.md) · [Test evidence and limitations](00_Current_Baseline/IMPLEMENTATION_STATUS.md) · [Agent handoff](00_Current_Baseline/AGENT_HANDOFF.md). Use fictional data only.
+
 AI-Assisted Autism Spectrum Disorder (ASD) Care & Management Platform · CUST Software Engineering  
 Team: Abdul Haseeb, Raja Mustafa, Muhammad Taha · Supervisor: Shahzad Rafiq
 

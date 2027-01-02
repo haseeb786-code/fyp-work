@@ -1,5 +1,9 @@
 # Context and scope change log
 
+## 2027-01-02 · Tuesday rehearsal
+Integrated the January Pages baseline b9b2899 with the multi-case demo. Aligned B3 screening and B6 source review, added clinician corrections, version checks, worklist and progress chart. See [QA evidence](IMPLEMENTATION_STATUS.md). Haseeb leads the next rehearsal. No clinical approval is implied.
+
+
 ## 2026-12-31 · Interactive review build
 - Added report metadata, conflict clarification, approval safeguards, reminder, activity and review feedback, responsive layout and repeatable browser tests. [Audit](IMPLEMENTATION_STATUS.md) supersedes initial test notes below.
 - Haseeb and team should rehearse from a clean case, then record supervisor feedback. Proposed work assignments remain provisional.

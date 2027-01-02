@@ -738,6 +738,118 @@ summary {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+.casebar,
+.worklist,
+.bars {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.casebar {
+  justify-content: space-between;
+  margin: 16px 0;
+  font-weight: 600;
+}
+.casebar select,
+.worklist button {
+  background: white;
+  border: 1px solid #b9d1cd;
+  border-radius: 10px;
+  padding: 10px;
+  color: var(--deep);
+  max-width: 100%;
+}
+.casebar label {
+  max-width: 100%;
+}
+.worklist button {
+  flex: 1;
+  min-width: 146px;
+  text-align: left;
+}
+.worklist button[aria-current="true"] {
+  background: #e6f7f2;
+  border-color: var(--good);
+}
+.worklist small {
+  display: block;
+}
+.practice,
+.trend,
+.feedback,
+.finding {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  margin: 12px 0;
+  padding: 12px;
+  min-width: 0;
+  background: #f5faf9;
+}
+.practice legend,
+figcaption {
+  font-weight: 700;
+}
+.bars {
+  margin: 14px 0 10px;
+  gap: 3px;
+  flex-wrap: nowrap;
+}
+.bars > div {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+}
+.bars small {
+  font-size: clamp(10px, 2vw, 12px);
+}
+.bars > div > div {
+  height: 80px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 2px;
+  border-bottom: 1px solid #94aba7;
+}
+.bars i {
+  background: var(--teal);
+  width: 27%;
+  border-radius: 4px 4px 0 0;
+}
+.bars i + i {
+  background: #185fa5;
+}
+.feedback article {
+  border-top: 1px solid var(--line);
+  margin-top: 10px;
+  padding-top: 10px;
+}
+details summary {
+  cursor: pointer;
+  padding: 9px 0;
+  color: var(--teal);
+  font-weight: 600;
+}
+[hidden] {
+  display: none !important;
+}
+@media (max-width: 560px) {
+  .casebar select {
+    width: 100%;
+  }
+  .casebar {
+    gap: 5px;
+  }
+  .trend {
+    padding: 6px;
+  }
+  .bars {
+    gap: 1px;
+  }
+  .bars small {
+    letter-spacing: -0.45px;
+  }
+}
 
 /* January 5 refinement: clear focus, comfortable touch targets and readable pipeline. */
 .patient-choices {display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:14px 0;}

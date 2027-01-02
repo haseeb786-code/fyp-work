@@ -2,21 +2,23 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
   dispatch,
+  slots,
+  homeToday,
   initialState,
   demoIntake,
   currentPlan,
 } from "../lib/demo.ts";
 
 function act(s, actor, command) {
-  if (["worker-start","worker-complete"].includes(command.type) && !("jobId" in command)) command = {...command, jobId:s.jobId};
-  if (command.type === "approve-plan" && !("draftId" in command)) command = {...command, draftId:s.draft?.id};
+  if (command.type.startsWith("worker-"))
+    command = { job: s.jobNumber, ...command };
   const r = dispatch(s, actor, command);
   assert.equal(r.ok, true, r.message);
   return r.state;
 }
 function deny(s, actor, command) {
-  if (["worker-start","worker-complete"].includes(command.type) && !("jobId" in command)) command = {...command, jobId:s.jobId};
-  if (command.type === "approve-plan" && !("draftId" in command)) command = {...command, draftId:s.draft?.id};
+  if (command.type.startsWith("worker-"))
+    command = { job: s.jobNumber, ...command };
   const r = dispatch(s, actor, command);
   assert.equal(r.ok, false, r.message);
   assert.strictEqual(r.state, s);
@@ -37,8 +39,27 @@ function intake({ urgent = false, gaps = false } = {}) {
   });
   return act(s, "guardian", { type: "submit-intake" });
 }
+function finish(s, fail = false) {
+  if (s.job !== "queued") return s;
+  return act(act(s, "coordinator", { type: "worker-start" }), "coordinator", {
+    type: "worker-complete",
+    fail,
+  });
+}
+function label(s, e, result = "accept", text = "", reason = "") {
+  return act(s, "clinician", {
+    type: "finding",
+    job: s.jobNumber,
+    id: e.id,
+    result,
+    text,
+    reason,
+  });
+}
 function ready(s = intake()) {
-  s = act(s, "coordinator", { type: "book", slot: "Demo 10:00" });
+  s = finish(s);
+  s = act(finish(s), "coordinator", { type: "book", slot: slots[0] });
+  for (const e of s.evidence) s = label(s, e);
   return act(s, "clinician", {
     type: "review",
     note: "Fictional source review",
@@ -59,7 +80,11 @@ function draft(s = diagnosed()) {
   });
 }
 function approved(s = draft()) {
-  return act(s, "clinician", { type: "approve-plan", version: 1 });
+  return act(s, "clinician", {
+    type: "approve-plan",
+    draftId: s.draft.draftId,
+    version: 1,
+  });
 }
 
 test("FR01–05: verification, independent consent and required intake", () => {
@@ -88,10 +113,13 @@ test("FR01–05: verification, independent consent and required intake", () => {
 });
 test("FR03/06/09: consented queue and linked evidence, negation preserved for sample", () => {
   let s = intake();
-  s = act(s, "coordinator", { type: "queue" });
+  assert.equal(s.job, "queued");
   s = act(s, "coordinator", { type: "worker-start" });
   s = act(s, "coordinator", { type: "worker-complete" });
   assert.equal(s.job, "ready");
+  assert.equal(s.evidence.length, 0);
+  assert.equal(s.candidates.length, 3);
+  s = act(s, "coordinator", { type: "book", slot: slots[0] });
   assert.equal(s.evidence.length, 3);
   assert.equal(s.evidence[1].status, "absent");
   assert.ok(s.evidence.every((e) => e.quote && e.sourceId));
@@ -100,7 +128,7 @@ test("FR03/06/09: consented queue and linked evidence, negation preserved for sa
 });
 test("FR02/03: withdrawal cancels processing; unassigned staff denied", () => {
   let s = intake();
-  s = act(s, "coordinator", { type: "queue" });
+  assert.equal(s.job, "queued");
   s = act(s, "coordinator", { type: "worker-start" });
   s = act(s, "guardian", { type: "consent", scope: "care", value: false });
   assert.equal(s.job, "cancelled");
@@ -111,26 +139,26 @@ test("FR02/03: withdrawal cancels processing; unassigned staff denied", () => {
 });
 test("FR07/08: missing item and urgent review block scheduling", () => {
   let s = intake({ urgent: true, gaps: true });
-  deny(s, "coordinator", { type: "book", slot: "Demo" });
+  deny(s, "coordinator", { type: "book", slot: slots[0] });
   deny(s, "coordinator", { type: "urgent-review", reason: "Action" });
   s = act(s, "clinician", {
     type: "urgent-review",
     reason: "Fictional action",
   });
-  deny(s, "coordinator", { type: "book", slot: "Demo" });
+  deny(s, "coordinator", { type: "book", slot: slots[0] });
   s = act(s, "coordinator", {
     type: "request-info",
     reason: "Missing synthetic report",
   });
   s = act(s, "guardian", { type: "resolve-info", response: "DEMO-REPORT-02" });
-  s = act(s, "coordinator", { type: "book", slot: "Demo" });
+  s = act(finish(s), "coordinator", { type: "book", slot: slots[0] });
   assert.equal(s.gap, false);
   assert.equal(s.urgentReviewed, true);
-  assert.equal(s.appointment, "Demo");
+  assert.equal(s.appointment, slots[0]);
 });
 test("FR09/10: failed NLP allows manual clinician review; non-clinicians denied", () => {
   let s = intake();
-  s = act(s, "coordinator", { type: "queue" });
+  assert.equal(s.job, "queued");
   s = act(s, "coordinator", { type: "worker-start" });
   s = act(s, "coordinator", { type: "worker-complete", fail: true });
   s = ready(s);
@@ -155,10 +183,10 @@ test("FR10: referral or discharge cannot create plan", () => {
 });
 test("FR09: unsupported source is rejected", () => {
   let s = intake();
-  s = act(s, "coordinator", { type: "queue" });
+  assert.equal(s.job, "queued");
   s = act(s, "coordinator", { type: "worker-start" });
   s = act(s, "coordinator", { type: "worker-complete" });
-  s = act(s, "coordinator", { type: "book", slot: "Demo" });
+  s = act(finish(s), "coordinator", { type: "book", slot: slots[0] });
   s.evidence[0].sourceId = "";
   deny(s, "clinician", { type: "review", note: "Demo" });
 });
@@ -171,8 +199,16 @@ test("FR11/12: restricted library, unapproved drafts hidden, role and stale vers
   });
   s = draft(s);
   assert.equal(currentPlan(s), null);
-  deny(s, "guardian", { type: "approve-plan", version: 1 });
-  deny(s, "clinician", { type: "approve-plan", version: 2 });
+  deny(s, "guardian", {
+    type: "approve-plan",
+    draftId: s.draft.draftId,
+    version: 1,
+  });
+  deny(s, "clinician", {
+    type: "approve-plan",
+    draftId: s.draft.draftId,
+    version: 2,
+  });
   s = act(s, "clinician", {
     type: "reject-plan",
     reason: "Fictional correction",
@@ -202,7 +238,11 @@ test("FR13–15: activity, session, review and versioned plan change", () => {
     reason: "Fictional revision",
   });
   assert.equal(currentPlan(s).version, 1);
-  s = act(s, "clinician", { type: "approve-plan", version: 2 });
+  s = act(s, "clinician", {
+    type: "approve-plan",
+    draftId: s.draft.draftId,
+    version: 2,
+  });
   assert.equal(currentPlan(s).version, 2);
   assert.deepEqual(
     s.plans.map((p) => p.version),
@@ -234,7 +274,7 @@ test("Conflict requires clarification and invalidates the previous brief", () =>
     response: "Activity completed at home only",
   });
   assert.equal(s.gap, false);
-  assert.equal(s.job, "idle");
+  assert.equal(s.job, "queued");
 });
 test("Assignment, reminder and consent withdrawal limit task access", () => {
   let s = approved();
@@ -251,66 +291,147 @@ test("A new observation invalidates review for a pending revision", () => {
   s = act(s, "therapist", { type: "review-trend", note: "Progress" });
   s = draft(s);
   s = act(s, "guardian", { type: "log", text: "Updated observation" });
-  deny(s, "clinician", { type: "approve-plan", version: 2 });
+  deny(s, "clinician", {
+    type: "approve-plan",
+    draftId: s.draft.draftId,
+    version: 2,
+  });
 });
 
-test("Replaced draft cannot be approved using old draft identity", () => {
-  let s = draft();
-  const oldId = s.draft.id;
-  s = act(s,"clinician",{type:"reject-plan",reason:"Demo correction"});
-  s = draft(s);
-  assert.equal(s.draft.version,1);
-  assert.notEqual(s.draft.id,oldId);
-  deny(s,"clinician",{type:"approve-plan",version:1,draftId:oldId});
-  s = approved(s);
-  assert.equal(s.plans[0].version,1);
+test("One reply cannot clear two problems", () => {
+  let s = intake({ gaps: true });
+  s.intake.conflict = true;
+  s = act(s, "coordinator", { type: "request-info", reason: "Report" });
+  deny(s, "guardian", { type: "resolve-info", response: "ok" });
+  s = act(s, "guardian", { type: "resolve-info", response: "DEMO-REPORT-03" });
+  assert.ok(s.gap && s.intake.conflict && !s.intake.gaps);
+  deny(finish(s), "coordinator", { type: "book", slot: slots[0] });
+  s = act(s, "coordinator", { type: "request-info", reason: "Explain" });
+  deny(s, "guardian", { type: "resolve-info", response: "ok" });
+  s = act(s, "guardian", {
+    type: "resolve-info",
+    response: "Activity completed at home only",
+  });
+  assert.ok(!s.gap);
 });
+test("Worker success and failure are distinguishable", () => {
+  const s = intake();
+  assert.notEqual(
+    finish(s).audit.at(-1).action,
+    finish(s, true).audit.at(-1).action,
+  );
+});
+test("Appointments require an offered slot", () =>
+  deny(finish(intake()), "coordinator", { type: "book", slot: "abc" }));
+test("A replacement draft invalidates previous approval even for same version", () => {
+  let s = draft();
+  let draftId = s.draft.draftId;
+  s = draft(act(s, "clinician", { type: "reject-plan", reason: "Revise" }));
+  deny(s, "clinician", { type: "approve-plan", draftId, version: 1 });
+  assert.equal(approved(s).plans[0].approver, "Demo clinician D01");
+});
+test("Count today's records at midnight Pakistan time", () => {
+  let s = approved();
+  s = act(s, "guardian", { type: "log", text: "Test" });
+  s.observations[0].at = "2027-01-02T18:59:50Z";
+  assert.equal(homeToday(s, "2027-01-02T18:59:59Z"), 1);
+  assert.equal(homeToday(s, "2027-01-02T19:00:00Z"), 0);
+});
+test("Only clinician can label a finding and every label is required", () => {
+  let s = act(finish(intake()), "coordinator", {
+    type: "book",
+    slot: slots[0],
+  });
+  const c = {
+    type: "finding",
+    job: s.jobNumber,
+    id: s.evidence[0].id,
+    result: "edit",
+    text: "Change",
+    reason: "",
+  };
+  deny(s, "clinician", c);
+  deny(s, "guardian", { ...c, reason: "test" });
+  s = label(s, s.evidence[0], "edit", "Change", "Clarified");
+  s = label(s, s.evidence[1], "reject", "", "Unverified");
+  deny(s, "clinician", { type: "review", note: "Missing one label" });
+  s = label(s, s.evidence[2]);
+  assert.equal(s.feedback[0].original, s.intake.history);
+  assert.equal(s.feedback[1].text, "");
+  s = act(s, "clinician", { type: "review", note: "Complete" });
+  assert.equal(s.reviewed, true);
+  s = label(s, s.evidence[0]);
+  assert.equal(s.reviewed, false);
+});
+
 test("Reject forged evidence and permit explicit manual review", () => {
   let s = intake();
-  s = act(s,"coordinator",{type:"queue"});
-  s = act(s,"coordinator",{type:"worker-start"});
-  s = act(s,"coordinator",{type:"worker-complete"});
-  s = act(s,"coordinator",{type:"book",slot:"Demo"});
+
+  s = act(s, "coordinator", { type: "worker-start" });
+  s = act(s, "coordinator", { type: "worker-complete" });
+  s = act(s, "coordinator", { type: "book", slot: slots[0] });
   s.evidence[0].quote = "Invented statement";
   s.evidence[0].statement = "Invented statement";
-  deny(s,"clinician",{type:"review",note:"Demo"});
-  s = act(s,"clinician",{type:"review",manual:true,note:"Verified original intake manually"});
-  assert.equal(s.reviewed,true);
+  deny(s, "clinician", { type: "review", note: "Demo" });
+  s = act(s, "clinician", {
+    type: "review",
+    manual: true,
+    note: "Verified original intake manually",
+  });
+  assert.equal(s.reviewed, true);
 });
 test("Stale worker completion cannot process replacement job", () => {
   let s = intake();
-  s = act(s,"coordinator",{type:"queue",mode:"automatic"});
-  const oldId=s.jobId;
-  s = act(s,"coordinator",{type:"worker-start"});
-  s = act(s,"admin",{type:"assign",assigned:false});
-  assert.equal(s.job,"cancelled");
-  s = act(s,"admin",{type:"assign",assigned:true});
-  s = act(s,"coordinator",{type:"queue"});
-  s = act(s,"coordinator",{type:"worker-start"});
-  deny(s,"coordinator",{type:"worker-complete",jobId:oldId});
-  s = act(s,"coordinator",{type:"worker-complete"});
-  assert.equal(s.job,"ready");
+
+  const oldId = s.jobNumber;
+  s = act(s, "coordinator", { type: "worker-start" });
+  s = act(s, "admin", { type: "assign", assigned: false });
+  assert.equal(s.job, "cancelled");
+  s = act(s, "admin", { type: "assign", assigned: true });
+  s = act(s, "coordinator", { type: "queue" });
+  s = act(s, "coordinator", { type: "worker-start" });
+  deny(s, "coordinator", { type: "worker-complete", job: oldId });
+  s = act(s, "coordinator", { type: "worker-complete" });
+  assert.equal(s.job, "ready");
 });
 test("Appointment cancellation invalidates assessment review; coordinator can rebook", () => {
-  let s=ready();
-  deny(s,"therapist",{type:"cancel-booking",reason:"Demo"});
-  s=act(s,"coordinator",{type:"cancel-booking",reason:"Demo change"});
-  assert.equal(s.appointment,"");
-  deny(s,"clinician",{type:"decide",outcome:"asd",reason:"Stale review"});
-  s=ready(s);
-  assert.equal(s.reviewed,true);
+  let s = ready();
+  deny(s, "therapist", { type: "cancel-booking", reason: "Demo" });
+  s = act(s, "coordinator", { type: "cancel-booking", reason: "Demo change" });
+  assert.equal(s.appointment, "");
+  deny(s, "clinician", {
+    type: "decide",
+    outcome: "asd",
+    reason: "Stale review",
+  });
+  s = ready(s);
+  assert.equal(s.reviewed, true);
 });
 test("Repeat trend review cannot revalidate a stale draft", () => {
-  let s=approved();
-  s=act(s,"therapist",{type:"log",text:"Session"});
-  s=act(s,"therapist",{type:"review-trend",note:"Progress"});
-  s=draft(s);
-  s=act(s,"guardian",{type:"log",text:"New home note"});
-  s=act(s,"therapist",{type:"review-trend",note:"Updated progress"});
-  deny(s,"clinician",{type:"approve-plan",version:2});
+  let s = approved();
+  s = act(s, "therapist", { type: "log", text: "Session" });
+  s = act(s, "therapist", { type: "review-trend", note: "Progress" });
+  s = draft(s);
+  s = act(s, "guardian", { type: "log", text: "New home note" });
+  s = act(s, "therapist", { type: "review-trend", note: "Updated progress" });
+  deny(s, "clinician", {
+    type: "approve-plan",
+    version: 2,
+    draftId: s.draft.draftId,
+  });
 });
 test("Plan approval rejects altered library content", () => {
-  const s=draft();
-  s.draft.goal="Unsupported goal";
-  deny(s,"clinician",{type:"approve-plan",version:1});
+  const s = draft();
+  s.draft.goal = "Unsupported goal";
+  deny(s, "clinician", {
+    type: "approve-plan",
+    version: 1,
+    draftId: s.draft.draftId,
+  });
+});
+test("A shortened source cannot remove a negation", () => {
+  let s = ready();
+  const e = s.evidence[1];
+  e.quote = e.statement = e.quote.slice(3);
+  deny(s, "clinician", { type: "review", note: "Missing negation" });
 });

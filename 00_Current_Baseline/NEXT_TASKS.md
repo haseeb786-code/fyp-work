@@ -1,4 +1,10 @@
 # Development plan — milestone Tuesday 5 Jan 2027 (PKT)
+
+## 2 January checkpoint
+- [x] Reconcile supervisor workflow, queue timing, clinician labels, approvals and role actions with January Pages changes.
+- [ ] Haseeb and team — [rehearse](TUESDAY.md) on the actual laptop. Check projection, keyboard focus, live hosting and backup. Record supervisor feedback on 5 January.
+- [ ] Confirm proposed E04–06 ownership, clinical gates, screening licence and deployment approach before moving to real data.
+
 The user approved continuation in the existing repository, latest architecture precedence, responsive web, all six human roles, simulated backend/AI for Tuesday, and workstream restructuring as needed. The team split below is a proposed implementation assignment preserving Haseeb/ Mustafa/ Taha E01/E02/E03 ownership intent; supervisor confirmation still pending.
 
 | Date | Goal | Owner(s) | Proof |

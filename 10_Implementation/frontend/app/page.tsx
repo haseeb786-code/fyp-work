@@ -2,19 +2,23 @@
 import { useEffect, useState, type ReactNode } from "react";
 import {
   dispatch,
+  slots,
+  currentLabel,
+  homeToday,
+  pktDay,
+  sourceValid,
   initialState,
   demoIntake,
   roles,
   library,
   currentPlan,
-  sourceMatches,
   type DemoState,
   type Command,
   type Role,
   type Intake,
   type Scope,
 } from "../lib/demo";
-import { loadDemo, saveDemo } from "../lib/storage";
+import { loadDemo, saveDemo, episodes, seed } from "../lib/storage";
 
 const roleOrder: Role[] = [
   "guardian",
@@ -118,13 +122,153 @@ function Empty({ children }: { children: ReactNode }) {
   return <div className="empty">{children}</div>;
 }
 
+function Finding({
+  s,
+  id,
+  run,
+}: {
+  s: DemoState;
+  id: string;
+  run: (cmd: Command) => boolean;
+}) {
+  const [text, setText] = useState(""),
+    [reason, setReason] = useState("");
+  const f = currentLabel(s, id);
+  return (
+    <div className="finding">
+      {f && (
+        <p className="task">
+          {f.result === "reject"
+            ? "Excluded"
+            : f.result === "edit"
+              ? "Corrected"
+              : "Accepted"}{" "}
+          {f.text} · {f.by}
+        </p>
+      )}
+      <Action
+        secondary
+        onClick={() =>
+          run({
+            type: "finding",
+            job: s.jobNumber,
+            id,
+            result: "accept",
+            text: "",
+            reason: "",
+          })
+        }
+      >
+        Accept finding
+      </Action>
+      <details>
+        <summary>Edit or reject</summary>
+        <Field label="Revised finding" value={text} onChange={setText} />
+        <Field label="Correction reason" value={reason} onChange={setReason} />
+        <div className="actions">
+          {(["edit", "reject"] as const).map((result) => (
+            <Action
+              key={result}
+              secondary
+              onClick={() => {
+                if (
+                  run({
+                    type: "finding",
+                    job: s.jobNumber,
+                    id,
+                    result,
+                    text,
+                    reason,
+                  })
+                ) {
+                  setText("");
+                  setReason("");
+                }
+              }}
+            >
+              {result === "edit" ? "Save correction" : "Reject finding"}
+            </Action>
+          ))}
+        </div>
+      </details>
+    </div>
+  );
+}
+function Trends({ s }: { s: DemoState }) {
+  const version = currentPlan(s)?.version;
+  const records = s.observations.filter((o) => o.version === version);
+  const days = Array.from({ length: 7 }, (_, i) =>
+    pktDay(new Date(Date.now() - (6 - i) * 86400000).toISOString()),
+  );
+  const data = days.map((day) => {
+    let items = records.filter((o) => pktDay(o.at) === day);
+    return [
+      items.filter((o) => o.actor !== "therapist").length,
+      items.filter((o) => o.actor === "therapist").length,
+    ];
+  });
+  const max = Math.max(1, ...data.flat());
+  return (
+    <figure className="trend">
+      <figcaption>Last 7 days in Pakistan · activity logs</figcaption>
+      <div className="bars">
+        {data.map(([a, b], i) => (
+          <div
+            key={i}
+            aria-label={
+              days[i] + ": " + a + " home and " + b + " session records"
+            }
+          >
+            <small>
+              {a} / {b}
+            </small>
+            <div>
+              <i style={{ height: (76 * a) / max }} />
+              <i style={{ height: (76 * b) / max }} />
+            </div>
+            <small>{days[i].slice(5)}</small>
+          </div>
+        ))}
+      </div>
+      <small>Home (teal) / session (blue) · 0 means no log</small>
+    </figure>
+  );
+}
 export default function Home() {
+  const [episode, select] = useState(episodes[0]);
+  const [startRole, setStart] = useState<Role>("guardian");
+  return (
+    <Workspace
+      key={episode}
+      episode={episode}
+      startRole={startRole}
+      select={(id, r) => {
+        setStart(r);
+        select(id);
+      }}
+    />
+  );
+}
+function Workspace({
+  episode,
+  select,
+  startRole,
+}: {
+  episode: string;
+  startRole: Role;
+  select: (id: string, r: Role) => void;
+}) {
+  const [paused, setPaused] = useState(false);
+  const [stored, setStored] = useState(true);
+  const [clock, tick] = useState(() => new Date().toISOString());
+  useEffect(() => {
+    const timer = setInterval(() => tick(new Date().toISOString()), 30000);
+    return () => clearInterval(timer);
+  }, []);
+
   const [s, setS] = useState<DemoState>(initialState);
-  const [role, setRole] = useState<Role>("guardian");
+  const [role, setRole] = useState<Role>(startRole);
   const [loaded, setLoaded] = useState(false);
-  const [storageWarning, setStorageWarning] = useState(false);
-  const [cancelReason, setCancelReason] = useState("");
-  const [auditFilter, setAuditFilter] = useState("");
   const [notice, setNotice] = useState<{ ok: boolean; text: string } | null>(
     null,
   );
@@ -148,33 +292,61 @@ export default function Home() {
   const [decisionReason, setDecisionReason] = useState("");
   const [libraryId, setLibraryId] = useState(library[0].id);
   const [planReason, setPlanReason] = useState("");
+  const [cancelReason, setCancelReason] = useState(""),
+    [auditFilter, setAuditFilter] = useState("");
   const [log, setLog] = useState("");
   const [trend, setTrend] = useState("");
   const [preference, setPreference] = useState("");
   useEffect(() => {
-    const value = loadDemo();
+    const value = loadDemo(episode);
     setS(value);
+    if (value.intake.conflict && !value.intake.gaps)
+      setRequest("Please clarify the different activity reports.");
     setChild(value.child);
     setRelationship(value.relationship || "Parent");
     setIntake(value.intake);
     setLoaded(true);
   }, []);
   useEffect(() => {
-    if (loaded) setStorageWarning(!saveDemo(s));
+    if (loaded) setStored(saveDemo(s));
   }, [s, loaded]);
   useEffect(() => {
-    if (!loaded || s.jobMode !== "automatic" || !s.jobId || !["queued", "processing"].includes(s.job)) return;
-    const jobId = s.jobId;
-    const stage = s.job;
-    const timer = window.setTimeout(() => {
-      setS(previous => {
-        const command: Command = stage === "queued" ? { type: "worker-start", jobId } : { type: "worker-complete", jobId };
-        return dispatch(previous, "coordinator", command).state;
-      });
-    }, stage === "queued" ? 650 : 1400);
-    return () => window.clearTimeout(timer);
-  }, [loaded, s.jobMode, s.jobId, s.job]);
+    if (
+      !loaded ||
+      paused ||
+      !s.consent.care ||
+      !s.staffAssigned ||
+      !["queued", "processing"].includes(s.job)
+    )
+      return;
+    const timer = setTimeout(
+      () =>
+        setS((prev) => {
+          if (prev.job !== s.job || s.jobNumber !== prev.jobNumber) return prev;
+          return dispatch(
+            prev,
+            "coordinator",
+            prev.job === "queued"
+              ? { type: "worker-start", job: s.jobNumber }
+              : { type: "worker-complete", job: s.jobNumber },
+          ).state;
+        }),
+      s.job === "queued" ? 800 : 1200,
+    );
+    return () => clearTimeout(timer);
+  }, [loaded, paused, s.job, s.jobNumber, s.consent.care, s.staffAssigned]);
   function run(cmd: Command) {
+    if (
+      cmd.type === "book" &&
+      episodes.some((id) => {
+        if (id === episode) return false;
+        const x = loadDemo(id);
+        return x.appointment === cmd.slot && x.decision === "pending";
+      })
+    ) {
+      setNotice({ ok: false, text: "Another case has this slot." });
+      return false;
+    }
     const result = dispatch(s, role, cmd);
     if (result.ok) setS(result.state);
     setNotice({ ok: result.ok, text: result.message.replaceAll("-", " ") });
@@ -194,7 +366,9 @@ export default function Home() {
     window.scrollTo(0, 0);
     setRole(next);
     setPreference(s.preference);
-    if (s.intake.conflict)
+    setCancelReason("");
+    setAuditFilter("");
+    if (s.intake.conflict && !s.intake.gaps)
       setRequest("Please clarify the different activity reports.");
     setNotice(null);
     setLog("");
@@ -204,6 +378,13 @@ export default function Home() {
   const update = (key: keyof Intake, value: string | boolean) =>
     setIntake((old) => ({ ...old, [key]: value }));
   const plan = currentPlan(s);
+  const today = homeToday(s, clock);
+  const others = loaded
+    ? episodes.map((id) => (id === episode ? s : loadDemo(id)))
+    : [s];
+  const occupied = others
+    .filter((x) => x.episode !== episode && x.decision === "pending")
+    .map((x) => x.appointment);
   const isStaff = ["coordinator", "clinician", "therapist"].includes(role);
   const access = s.linked && s.consent.care && (!isStaff || s.staffAssigned);
   const records = s.observations.filter((o) => o.version === plan?.version);
@@ -221,24 +402,26 @@ export default function Home() {
             ? s.request
               ? "Waiting for the family response"
               : "Request the missing report"
-            : !s.appointment
-              ? "Schedule the assessment"
-              : s.decision === "pending"
-                ? "Review evidence and sign the assessment"
-                : s.decision !== "asd"
-                  ? "Episode closed"
-                  : s.draft && role === "clinician"
-                    ? "Review the proposed plan"
-                    : !plan
-                      ? "Awaiting the first approved plan"
-                      : s.trendReviewed
-                        ? "Follow-up review complete"
-                        : "Record home and session activities";
+            : ["queued", "processing"].includes(s.job)
+              ? "Checking intake in the background"
+              : !s.appointment
+                ? "Schedule the assessment"
+                : s.decision === "pending"
+                  ? "Review evidence and sign the assessment"
+                  : s.decision !== "asd"
+                    ? "Episode closed"
+                    : s.draft && role === "clinician"
+                      ? "Review the proposed plan"
+                      : !plan
+                        ? "Awaiting the first approved plan"
+                        : s.trendReviewed
+                          ? "Follow-up review complete"
+                          : "Record home and session activities";
   const gates = [
     ["Guardian consent", s.linked && s.consent.care],
     ["Clinician decision", access && s.decision !== "pending"],
-    ["Care plan release", access && !!plan],
-    ["Plan change", access && !!plan && s.plans.length > 1],
+    ["Care plan release", access && s.plans.length > 0],
+    ["Plan change", access && s.plans.length > 1],
   ] as const;
   function planView() {
     return plan ? (
@@ -255,14 +438,30 @@ export default function Home() {
         <small>Example library · {plan.libraryRef}</small>
         {role !== "therapist" && (
           <p className="task">
-            {home ? "Completed today" : "Due today"} · {home} home records
+            {today ? "Completed today" : "Due today"} · {today} today · {home}{" "}
+            this plan
           </p>
         )}
         <hr />
-        {role === "patient" && <div className="patient-choices" aria-label="Quick activity response">
-          <Action onClick={() => run({ type: "log", text: "Fictional activity completed" })}>I completed it</Action>
-          <Action secondary onClick={() => run({ type: "log", text: "Fictional activity: help requested" })}>I need help</Action>
-        </div>}
+        {role === "patient" && (
+          <div className="patient-choices" aria-label="Quick activity response">
+            <Action
+              onClick={() =>
+                run({ type: "log", text: "Fictional activity completed" })
+              }
+            >
+              I completed it
+            </Action>
+            <Action
+              secondary
+              onClick={() =>
+                run({ type: "log", text: "Fictional activity: help requested" })
+              }
+            >
+              I need help
+            </Action>
+          </div>
+        )}
         <Field
           label={
             role === "therapist"
@@ -321,13 +520,16 @@ export default function Home() {
         desc="Simulated document processing. Open a source to verify each statement."
       >
         <div className="job">
+          <small>
+            JOB-{s.jobNumber} ·{" "}
+            {s.appointment ? "B6 evidence review" : "B3 intake check"}
+          </small>
           <Status value={s.job} good={s.job === "ready"} />
-          <small aria-live="polite">{s.jobId ?? "No job yet"} · {s.jobMode === "automatic" ? "Automatic simulation" : "Manual demonstration"}</small>
           <div className="pipeline">
             {[
               "Consent check",
               "De-identify (mock)",
-              "Normalize / tokenize (mock)",
+              "Normalize / tokenize",
               "T1 extract / T2 tag",
               "T3 cited draft",
               "T4 gaps / conflicts",
@@ -348,47 +550,77 @@ export default function Home() {
           </div>
         </div>
         <div className="actions">
-          <Action onClick={() => run({ type: "queue", mode: "automatic" })} disabled={["queued", "processing", "ready"].includes(s.job)}>Run automatic NLP simulation</Action>
-          <Action secondary
-            onClick={() => run({ type: "queue", mode: "manual" })}
+          <Action
+            onClick={() => run({ type: "queue" })}
             disabled={["queued", "processing", "ready"].includes(s.job)}
           >
-            Queue document job
+            Retry document job
           </Action>
           <Action
             secondary
-            onClick={() => run({ type: "worker-start", jobId: s.jobId ?? "" })}
+            onClick={() => run({ type: "worker-start", job: s.jobNumber })}
             disabled={s.job !== "queued"}
           >
             Start mock worker
           </Action>
           <Action
             secondary
-            onClick={() => run({ type: "worker-complete", jobId: s.jobId ?? "" })}
+            onClick={() => run({ type: "worker-complete", job: s.jobNumber })}
             disabled={s.job !== "processing"}
           >
             Finish simulation
           </Action>
           <Action
             secondary
-            onClick={() => run({ type: "worker-complete", jobId: s.jobId ?? "", fail: true })}
+            onClick={() =>
+              run({ type: "worker-complete", job: s.jobNumber, fail: true })
+            }
             disabled={s.job !== "processing"}
           >
             Simulate failure
           </Action>
         </div>
+        {s.job === "ready" && !s.appointment && (
+          <p>
+            Intake check complete. Book the assessment to prepare the
+            clinician’s brief.
+          </p>
+        )}
+        {role === "clinician" && s.feedback.length > 0 && (
+          <details className="feedback">
+            <summary>Feedback history ({s.feedback.length})</summary>
+            <p>Demo label store only. No training takes place.</p>
+            {s.feedback.map((f, i) => (
+              <article key={i}>
+                <strong>
+                  {f.job} / {f.finding} · {f.result}
+                </strong>
+                <p>Source: {f.original}</p>
+                <p>
+                  {f.text || "Excluded"} {f.reason}
+                </p>
+                <small>
+                  {f.by} · {new Date(f.at).toLocaleString()}
+                </small>
+              </article>
+            ))}
+          </details>
+        )}
         {s.job === "failed" && (
           <p className="warning">
             Simulated service unavailable. The clinician can continue with
             manual source review.
           </p>
         )}
-        {s.job === "ready" && (
+        {s.job === "ready" && s.appointment && role === "clinician" && (
           <div className="records">
-            <p className={s.gap ? "warning" : "success-text"}>{s.gap ? "T4: Follow-up evidence requires clarification." : "T4: No seeded gap remains."} · INTAKE-001 checklist</p>
-            {s.evidence.some(e => !sourceMatches(s, e)) && <p className="warning">Unsupported evidence withheld. Use manual source review.</p>}
+            {s.evidence.some((e) => !sourceValid(s, e)) && (
+              <p className="warning">
+                Unsupported evidence withheld. Review raw sources manually.
+              </p>
+            )}
             {s.evidence
-              .filter((e) => sourceMatches(s, e))
+              .filter((e) => sourceValid(s, e))
               .map((e) => (
                 <article key={e.id}>
                   <div className="evidence-top">
@@ -399,7 +631,21 @@ export default function Home() {
                   <details>
                     <summary>View source · {e.sourceId}</summary>
                     <blockquote>{e.quote}</blockquote>
+                    <small>Original field</small>
+                    <p>
+                      {e.tag === "Report reference (not content)"
+                        ? s.intake.reports
+                        : e.sourceId.endsWith("history")
+                          ? s.intake.history
+                          : s.intake.concerns}
+                    </p>
                   </details>
+                  <Finding
+                    key={s.jobNumber + "-" + e.id}
+                    s={s}
+                    id={e.id}
+                    run={run}
+                  />
                 </article>
               ))}
           </div>
@@ -441,7 +687,8 @@ export default function Home() {
             className="reset"
             onClick={() => {
               if (window.confirm("Reset the fictional demonstration record?")) {
-                const start = initialState();
+                const start = seed(episode);
+                setPaused(false);
                 setS(start);
                 setIntake(start.intake);
                 setChild(start.child);
@@ -454,8 +701,6 @@ export default function Home() {
                 setTrend("");
                 setDecisionReason("");
                 setUrgentReason("");
-                setCancelReason("");
-                setAuditFilter("");
                 setRequest(
                   "Please provide the missing synthetic report reference.",
                 );
@@ -492,7 +737,66 @@ export default function Home() {
             for clinical use.
           </span>
         </div>
-        {storageWarning && <p className="warning" role="alert">Browser storage is unavailable. Changes are temporary until storage is restored.</p>}
+        <div className="casebar">
+          <label>
+            Demo case{" "}
+            <select
+              aria-label="Demo case"
+              value={episode}
+              onChange={(e) => select(e.target.value, role)}
+            >
+              {episodes.map((id, i) => (
+                <option key={id} value={id}>
+                  {id} · {["Intake", "Urgent review", "Conflicting notes"][i]}
+                </option>
+              ))}
+            </select>
+          </label>
+          {s.consent.care && s.submitted && s.decision === "pending" && (
+            <Status value={"Intake job " + s.job} good={s.job === "ready"} />
+          )}
+          <label className="check">
+            <input
+              type="checkbox"
+              checked={paused}
+              onChange={(e) => setPaused(e.target.checked)}
+            />
+            Pause worker for testing
+          </label>
+        </div>
+        {!stored && (
+          <p className="warning">
+            Storage unavailable. Keep this case open to retain changes.
+          </p>
+        )}
+        {role === "coordinator" && (
+          <Card title="Referral worklist">
+            <div className="worklist">
+              {others.map((x) => (
+                <button
+                  key={x.episode}
+                  aria-current={episode === x.episode}
+                  onClick={() => select(x.episode, role)}
+                >
+                  <strong>{x.episode}</strong>
+                  <small>
+                    {!x.consent.care || !x.staffAssigned
+                      ? "Restricted"
+                      : !x.submitted
+                        ? "Intake"
+                        : x.decision !== "pending"
+                          ? "Assessed"
+                          : x.urgent && !x.urgentReviewed
+                            ? "Urgent review"
+                            : x.gap
+                              ? "Information needed"
+                              : x.appointment || "Awaiting visit"}
+                  </small>
+                </button>
+              ))}
+            </div>
+          </Card>
+        )}
         <section
           className="journey"
           hidden={role === "admin" || (!access && role !== "guardian")}
@@ -500,7 +804,7 @@ export default function Home() {
         >
           <div className="journey-header">
             <div>
-              <span className="eyebrow">CASE DEMO-EP-001</span>
+              <span className="eyebrow">CASE {episode}</span>
               <h2>Care pathway</h2>
               <p className="step">
                 {role === "admin" ? "Review access and events" : next}
@@ -705,6 +1009,48 @@ export default function Home() {
                       <option>Unsure</option>
                     </select>
                   </label>
+                  <fieldset className="practice">
+                    <legend>Screening walkthrough · unscored</legend>
+                    <small>
+                      Fictional practice questions only. Licensed screening is
+                      pending.
+                    </small>
+                    {(["setting", "support"] as const).map((k) => (
+                      <label key={k} className="field">
+                        <span>
+                          {k === "setting"
+                            ? "Where does the child practise?"
+                            : "Who helps with the activity?"}
+                        </span>
+                        <select
+                          value={intake[k] || ""}
+                          onChange={(e) => update(k, e.target.value)}
+                        >
+                          <option value="">Select</option>
+                          {(k === "setting"
+                            ? ["Home", "Clinic", "Both"]
+                            : [
+                                "With a caregiver",
+                                "With a therapist",
+                                "Independently",
+                              ]
+                          ).map((a) => (
+                            <option key={a}>{a}</option>
+                          ))}
+                        </select>
+                      </label>
+                    ))}
+                    <small>
+                      {
+                        [
+                          intake.setting,
+                          intake.support,
+                          intake.questionnaire,
+                        ].filter(Boolean).length
+                      }{" "}
+                      of 3 answered
+                    </small>
+                  </fieldset>
                   <label className="check">
                     <input
                       type="checkbox"
@@ -747,13 +1093,21 @@ export default function Home() {
               {access && s.request ? (
                 <>
                   <p>{s.request}</p>
+                  <small>
+                    {s.intake.gaps
+                      ? "Use a new reference such as DEMO-REPORT-02."
+                      : "Explain the discrepancy in at least three words and 12 characters."}
+                  </small>
                   <Field
                     label="Missing item response"
                     value={response}
                     onChange={setResponse}
                   />
                   <Action
-                    onClick={() => run({ type: "resolve-info", response })}
+                    onClick={() => {
+                      if (run({ type: "resolve-info", response }))
+                        setResponse("");
+                    }}
                   >
                     Submit response
                   </Action>
@@ -856,7 +1210,13 @@ export default function Home() {
                           ? "Urgent · clinician action"
                           : s.gap
                             ? "Missing item"
-                            : "Ready to schedule"
+                            : s.decision !== "pending"
+                              ? "Assessed"
+                              : s.appointment
+                                ? "Booked"
+                                : s.job === "ready" || s.job === "failed"
+                                  ? "Ready to schedule"
+                                  : "Checking intake"
                       }
                       good={!s.gap && (!s.urgent || s.urgentReviewed)}
                     />
@@ -864,7 +1224,7 @@ export default function Home() {
                   <p>Submitted report: {s.intake.reports}</p>
                   {s.gap && (
                     <p className="warning">
-                      {s.intake.conflict
+                      {s.intake.conflict && !s.intake.gaps
                         ? "Conflict · Family log says completed. Session note says incomplete. Ask the family to clarify."
                         : "Intake checklist · Follow-up report missing"}
                     </p>
@@ -874,31 +1234,72 @@ export default function Home() {
                       Send task reminder
                     </Action>
                   )}
-                  <Field
-                    label="Missing item request"
-                    value={request}
-                    onChange={setRequest}
-                  />
-                  <Action
-                    secondary
-                    onClick={() =>
-                      run({ type: "request-info", reason: request })
-                    }
-                  >
-                    Request information
-                  </Action>
-                  {s.request && (
-                    <p className="warning">Sent to guardian: {s.request}</p>
-                  )}
-                  <Field
-                    label="Assessment appointment slot"
-                    value={slot}
-                    onChange={setSlot}
-                  />
-                  <Action disabled={s.decision !== "pending"} onClick={() => run({ type: "book", slot })}>
-                    {s.appointment ? "Reschedule assessment" : "Book assessment"}
-                  </Action>
-                  {s.appointment && s.decision === "pending" && <><Field label="Cancellation reason" value={cancelReason} onChange={setCancelReason} /><Action secondary onClick={() => { if (run({type:"cancel-booking", reason:cancelReason})) setCancelReason(""); }}>Cancel appointment</Action></>}
+                  {s.decision === "pending" && (
+                    <>
+                      <Field
+                        label="Missing item request"
+                        value={request}
+                        onChange={setRequest}
+                      />
+                      <Action
+                        secondary
+                        onClick={() =>
+                          run({ type: "request-info", reason: request })
+                        }
+                      >
+                        Request information
+                      </Action>
+                      {s.request && (
+                        <p className="warning">Sent to guardian: {s.request}</p>
+                      )}
+                      <label className="field">
+                        <span>Assessment appointment slot</span>
+                        <select
+                          value={slot}
+                          onChange={(e) => setSlot(e.target.value)}
+                        >
+                          {slots.map((v) => (
+                            <option
+                              key={v}
+                              disabled={occupied.includes(v)}
+                              value={v}
+                            >
+                              {v}
+                              {occupied.includes(v) ? " · Taken" : ""}
+                            </option>
+                          ))}
+                        </select>
+                      </label>
+                      <Action onClick={() => run({ type: "book", slot })}>
+                        {s.appointment
+                          ? "Reschedule assessment"
+                          : "Book assessment"}
+                      </Action>
+                      {s.appointment && (
+                        <>
+                          <Field
+                            label="Cancellation reason"
+                            value={cancelReason}
+                            onChange={setCancelReason}
+                          />
+                          <Action
+                            secondary
+                            onClick={() => {
+                              if (
+                                run({
+                                  type: "cancel-booking",
+                                  reason: cancelReason,
+                                })
+                              )
+                                setCancelReason("");
+                            }}
+                          >
+                            Cancel appointment
+                          </Action>
+                        </>
+                      )}
+                    </>
+                  )}{" "}
                   {s.appointment && (
                     <p className="success-text">Booked: {s.appointment}</p>
                   )}
@@ -977,7 +1378,18 @@ export default function Home() {
                       >
                         Record evidence review
                       </Action>
-                      <Action secondary onClick={() => run({ type: "review", note: assessment, manual: true })}>Review raw sources manually</Action>
+                      <Action
+                        secondary
+                        onClick={() =>
+                          run({
+                            type: "review",
+                            note: assessment,
+                            manual: true,
+                          })
+                        }
+                      >
+                        Review raw sources manually
+                      </Action>
                       {s.reviewed && <Status value="Reviewed" good />}
                       <Field
                         label="Reason / signed demo outcome"
@@ -1041,7 +1453,13 @@ export default function Home() {
                     <>
                       <Status value={"Signed · " + s.decision} good />
                       <p>{s.assessment}</p>
-                      {s.signedDecision && <small>{s.signedDecision.actor} · {new Date(s.signedDecision.at).toLocaleString()} · {s.signedDecision.reason}</small>}
+                      {s.signedDecision && (
+                        <small>
+                          {s.signedDecision.actor} ·{" "}
+                          {new Date(s.signedDecision.at).toLocaleString()} ·{" "}
+                          {s.signedDecision.reason}
+                        </small>
+                      )}
                     </>
                   )}
                 </>
@@ -1092,7 +1510,8 @@ export default function Home() {
                       <h3>{s.draft.activity}</h3>
                       <p>{s.draft.goal}</p>
                       <small>
-                        Source: {s.draft.libraryRef} · {s.draft.id ?? "Legacy draft — reject and prepare again"} · {s.draft.reason}
+                        Source: {s.draft.libraryRef} · {s.draft.draftId} ·{" "}
+                        {s.draft.reason}
                       </small>
                       <div className="actions">
                         <Action
@@ -1100,7 +1519,7 @@ export default function Home() {
                             run({
                               type: "approve-plan",
                               version: s.draft!.version,
-                              draftId: s.draft!.id,
+                              draftId: s.draft!.draftId,
                             })
                           }
                         >
@@ -1150,6 +1569,16 @@ export default function Home() {
               )}
             </Card>
             <Card title="Progress observations">
+              {s.feedback.length > 0 && s.decision !== "pending" && (
+                <details>
+                  <summary>Feedback history</summary>
+                  {s.feedback.map((f, i) => (
+                    <p key={i}>
+                      {f.by} · {f.original} · {f.result} · {f.text} {f.reason}
+                    </p>
+                  ))}
+                </details>
+              )}
               {s.reviewNote && (
                 <p className="task">Therapist review · {s.reviewNote}</p>
               )}
@@ -1204,6 +1633,7 @@ export default function Home() {
               </div>
               {plan && (
                 <>
+                  <Trends s={s} />
                   <p className="task">
                     Home activity baseline 0 · Goal 1 · Recorded {home}
                   </p>
@@ -1269,23 +1699,43 @@ export default function Home() {
               title="Audit history"
               desc="Append-only in the demo service. Browser persistence is not tamper-proof or a real audit system."
             >
-              <Field label="Filter audit events" value={auditFilter} onChange={setAuditFilter} placeholder="Actor, action, source or version" />
+              <Field
+                label="Filter audit events"
+                value={auditFilter}
+                onChange={setAuditFilter}
+              />
               {s.audit.length ? (
                 <div className="records audit">
-                  {[...s.audit].reverse().filter(a => [a.actor,a.action,a.source,a.approval,String(a.version)].some(v => v.toLowerCase().includes(auditFilter.trim().toLowerCase()))).map((a) => (
-                    <article key={a.id}>
-                      <strong>
-                        {a.actor} · {a.action}
-                      </strong>
-                      <p>
-                        #{a.id} · {a.episode} · version {a.version} ·{" "}
-                        {a.approval}
-                      </p>
-                      <small>
-                        {a.source} · {new Date(a.at).toLocaleString()}
-                      </small>
-                    </article>
-                  ))}
+                  {[...s.audit]
+                    .reverse()
+                    .filter((a) =>
+                      [
+                        a.actor,
+                        a.identity,
+                        a.action,
+                        a.source,
+                        a.approval,
+                        String(a.version),
+                      ]
+                        .join(" ")
+                        .toLowerCase()
+                        .includes(auditFilter.toLowerCase().trim()),
+                    )
+                    .map((a) => (
+                      <article key={a.id}>
+                        <strong>
+                          {a.actor} · {a.action}
+                        </strong>
+                        <p>
+                          #{a.id} · {a.episode} · version {a.version} ·{" "}
+                          {a.approval}
+                        </p>
+                        <small>
+                          {a.identity} · {a.source} · {a.detail} ·{" "}
+                          {new Date(a.at).toLocaleString()}
+                        </small>
+                      </article>
+                    ))}
                 </div>
               ) : (
                 <Empty>No audit events yet.</Empty>
